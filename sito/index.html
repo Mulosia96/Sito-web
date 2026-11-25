@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simone Mulonia — Siti web, landing page e automazioni</title>
+<meta name="description" content="Siti web, landing page, correzione bug e automazioni, con la testa di chi fa marketing. In italiano o in inglese, di persona o da remoto.">
+<meta property="og:title" content="Simone Mulonia — Siti web con la testa del marketing">
+<meta property="og:description" content="Siti, landing page, correzione bug e automazioni. Con minigiochi da sbloccare.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://simonemulonia.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simone Mulonia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://simonemulonia.netlify.app/">
+<meta property="og:image" content="https://simonemulonia.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simone Mulonia: siti web con la testa del marketing. Quattro tasti colorati A, B, X e Y come su un gamepad.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+  // Intro arcade: solo se la home è la prima pagina aperta (non arrivando da un'altra pagina del sito), senza ancore e senza "riduci movimento"
+  try {
+    const fromSite = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (!fromSite && !sessionStorage.getItem("sm-session") && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("intro-pending");
+      history.scrollRestoration = "manual"; // l'intro parte sempre dall'inizio della pagina
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/fonts/site.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* ---------- Hero ---------- */
+  .hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3.5rem, 8vw, 6rem); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .hero h1 { font-weight: 900; font-variation-settings: "wdth" 125; font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: .96; letter-spacing: -.035em; margin: 0 0 1.5rem; }
+  .hero .intro { font-size: 1.2rem; color: var(--ink-soft); max-width: 33rem; margin: 0 0 2rem; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+
+  /* Caccia ai bug */
+  .hud { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: .9rem; }
+  .hud-count { font-family: var(--pixel); font-size: 1.25rem; font-weight: 600; background: var(--ink); color: #fff; padding: .2rem .8rem; border-radius: 8px; display: inline-flex; align-items: center; gap: .5rem; }
+  .hud-count svg { width: 20px; height: 20px; }
+  .hud-hint { font-size: .95rem; color: var(--ink-soft); flex: 1; min-width: 10rem; }
+  .mock { position: relative; background: var(--shell); border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; box-shadow: 8px 8px 0 var(--ink); }
+  .mock-body { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 26px 24px 24px 9px 9px 28px 70px; gap: 12px; padding: 18px; }
+  .blk { border-radius: 6px; transition: transform .9s var(--spring), background-color .4s, outline-color .4s; transition-delay: calc(var(--i, 0) * 60ms); outline: 2px dashed transparent; outline-offset: 2px; }
+  .b-nav { grid-column: 1 / -1; grid-row: 1; background: var(--ink); display: flex; align-items: center; gap: 10px; padding: 0 10px; }
+  .b-nav i { display: block; height: 6px; width: 38px; background: var(--plastic); border-radius: 3px; transition: opacity .3s; }
+  .b-nav i:first-child { width: 14px; height: 14px; border-radius: 3px; background: var(--y); margin-right: auto; }
+  .b-h1 { grid-column: 1 / 5; grid-row: 2; background: var(--ink); }
+  .b-h2 { grid-column: 1 / 4; grid-row: 3; background: var(--ink); }
+  .b-p { grid-column: 1 / 5; grid-row: 4; background: #C9C7D6; }
+  .b-p2 { grid-column: 1 / 4; grid-row: 5; background: #C9C7D6; }
+  .b-btn { grid-column: 1 / 3; grid-row: 6; background: var(--purple); border-radius: 8px; }
+  .b-img { grid-column: 5 / 7; grid-row: 2 / 7; background: linear-gradient(170deg, var(--x), var(--purple)); position: relative; overflow: hidden; }
+  .b-img .sun { position: absolute; width: 38%; aspect-ratio: 1; border-radius: 4px; background: var(--y); right: 16%; top: 16%; }
+  .b-img .hill { position: absolute; left: -10%; right: -10%; bottom: -30%; height: 60%; background: var(--a); border-radius: 50% 50% 0 0; }
+  .b-img .sun, .b-img .hill { transition: transform .8s var(--spring) .3s, opacity .3s; }
+  .b-c1, .b-c2, .b-c3 { grid-row: 7; grid-column: span 2; }
+  .b-c1 { background: color-mix(in srgb, var(--a) 20%, #fff); border-top: 6px solid var(--a); }
+  .b-c2 { background: color-mix(in srgb, var(--b) 18%, #fff); border-top: 6px solid var(--b); }
+  .b-c3 { background: color-mix(in srgb, var(--x) 18%, #fff); border-top: 6px solid var(--x); }
+  .blk.is-broken { transform: translate(var(--bx), var(--by)) rotate(var(--br)); background: transparent; outline-color: var(--b); border-top-color: transparent; }
+  .b-nav.is-broken i { opacity: 0; }
+  .b-img.is-broken .sun, .b-img.is-broken .hill { transform: translateY(160%); opacity: 0; }
+  .bug { position: absolute; z-index: 3; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 6px; border: 0; background: transparent; cursor: var(--cur-hand); border-radius: 50%; animation: crawl var(--dur, 3.2s) ease-in-out infinite alternate; }
+  .bug svg { width: 100%; height: 100%; display: block; animation: wiggle .35s steps(2) infinite; filter: drop-shadow(0 2px 0 rgba(35, 33, 58, .25)); }
+  .bug:hover svg { transform: scale(1.15); }
+  .bug.is-squashed { pointer-events: none; animation: squash .45s ease-out forwards; }
+  @keyframes crawl { from { translate: -14px 0; rotate: -8deg; } to { translate: 14px 6px; rotate: 10deg; } }
+  @keyframes wiggle { 50% { transform: rotate(6deg); } }
+  @keyframes squash { 40% { transform: scale(1.4, .5); opacity: 1; } to { transform: scale(1.6, .1); opacity: 0; } }
+  .game.is-idle .bug svg { animation: wiggle .35s steps(2) infinite, nudge 1.2s ease-in-out infinite; }
+  @keyframes nudge { 50% { filter: drop-shadow(0 0 8px var(--y)); } }
+  .console { margin-top: 1rem; background: var(--ink); color: #E7E6F2; border-radius: 12px; padding: .8rem 1rem; font-family: var(--mono); font-size: .8rem; line-height: 1.75; }
+  .console ul { list-style: none; margin: 0; padding: 0; }
+  .console .err { color: #FF9A97; }
+  .console .ok { color: #7EE2A8; }
+  .console li.flip { animation: rise .4s ease-out; }
+  .level-clear { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: rgba(88, 71, 201, .92); color: #fff; text-align: center; padding: 1.5rem; animation: pop-in .5s var(--spring); }
+  .level-clear strong { display: block; font-family: var(--pixel); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; line-height: 1.1; margin-bottom: .4rem; }
+  .level-clear p { margin: 0 0 1rem; }
+
+  /* ---------- Servizi: i quattro tasti di un gamepad ---------- */
+  /* Colonna centrale larga quanto un tasto: Y sopra, A sotto, X e B ai lati, i testi escono verso l'esterno */
+  .pad { position: relative; display: grid; grid-template-columns: 1fr 8rem 1fr; align-items: center; row-gap: 2rem; max-width: 70rem; margin: 0 auto; padding: 1.5rem 0; }
+  .pad-disc { position: absolute; left: 50%; top: 50%; width: 26rem; height: 26rem; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff, var(--plastic) 70%); box-shadow: inset 0 -12px 0 rgba(35, 33, 58, .06), 0 0 0 14px rgba(88, 71, 201, .05); }
+  .pad-key { position: relative; z-index: 1; display: flex; align-items: center; gap: 1.1rem; text-decoration: none; color: inherit; border-radius: 18px; }
+  .pad-key .face { width: 6rem; height: 6rem; font-size: 2.6rem; box-shadow: inset 0 -7px 0 rgba(0, 0, 0, .22), 0 6px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+  .pad-key:hover .face, .pad-key:focus-visible .face { transform: translateY(3px); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .22), 0 3px 0 var(--ink); }
+  .pad-key:active .face { transform: translateY(6px); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .22), 0 0 0 var(--ink); }
+  .pad-txt { max-width: 20rem; }
+  .pad-key h3 { margin: 0 0 .3rem; font-size: 1.45rem; font-weight: 800; font-variation-settings: "wdth" 112; line-height: 1.1; text-decoration: underline 3px transparent; text-underline-offset: 5px; transition: text-decoration-color .2s; }
+  .pad-key:hover h3, .pad-key:focus-visible h3 { text-decoration-color: var(--c); }
+  .pad-key p { margin: 0; font-size: .98rem; line-height: 1.45; color: var(--ink-soft); text-wrap: pretty; }
+  /* Y e A allineano il testo verso l'esterno (in alto e in basso) per non toccare quelli di X e B */
+  .k-y { grid-row: 1; grid-column: 2 / 4; justify-self: start; padding-left: 1rem; align-items: flex-start; }
+  .k-x { grid-row: 2; grid-column: 1; justify-self: end; flex-direction: row-reverse; text-align: right; }
+  .k-b { grid-row: 2; grid-column: 3; justify-self: start; }
+  .k-a { grid-row: 3; grid-column: 1 / 3; justify-self: end; flex-direction: row-reverse; text-align: right; padding-right: 1rem; align-items: flex-end; }
+  /* Accensione in sequenza la prima volta che il pad entra nello schermo */
+  .pad.is-booting .face { animation: boot .5s ease-out both; }
+  .pad.is-booting .k-b .face { animation-delay: .12s; }
+  .pad.is-booting .k-x .face { animation-delay: .24s; }
+  .pad.is-booting .k-y .face { animation-delay: .36s; }
+  @keyframes boot { 45% { transform: translateY(6px); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .22), 0 0 0 var(--ink), 0 0 0 8px color-mix(in srgb, var(--c) 35%, transparent); } }
+  body.retro .pad-key .face { border-radius: 8px; }
+
+  /* ---------- Tabellone obiettivi ---------- */
+  .board { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  .progress-blocks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-bottom: .6rem; }
+  .progress-blocks i { height: 18px; border: 2px solid var(--plastic); border-radius: 3px; }
+  .progress-blocks i.on { background: var(--y); border-color: var(--y); }
+  .progress-label { font-family: var(--pixel); font-weight: 600; font-size: 1.1rem; margin: 0 0 1.5rem; }
+  .board .ach-list { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+  .board .ach-list li { background: rgba(255, 255, 255, .06); border: 2px solid rgba(230, 229, 236, .2); border-radius: 12px; padding: .7rem; }
+  .board .ach-list li small { color: #B9B6D3; }
+  .board .ach-list li.locked { opacity: .6; }
+  .prize { background: var(--purple); border: 2px solid var(--y); border-radius: 20px; padding: 1.75rem; text-align: center; position: sticky; top: 6rem; }
+  .prize svg { width: 84px; height: 84px; margin: 0 auto 1rem; display: block; }
+  .prize h3 { font-family: var(--pixel); font-weight: 600; color: var(--y); font-size: 1.6rem; margin: 0 0 .5rem; line-height: 1.1; }
+  .prize p { margin: 0 0 1rem; color: #E6E3FF; }
+  .prize .reward-code { color: var(--ink); }
+  .prize.locked svg { filter: grayscale(1) opacity(.6); }
+
+  @media (max-width: 960px) {
+    .hero .wrap, .board { grid-template-columns: 1fr; }
+    .game { max-width: 560px; }
+    .prize { position: static; }
+  }
+  @media (max-width: 820px) {
+    .pad { grid-template-columns: 1fr; gap: 1.5rem; padding: 0; }
+    .pad-disc { display: none; }
+    .pad-key, .k-x, .k-a, .k-y { align-items: center; grid-row: auto; grid-column: 1; justify-self: stretch; flex-direction: row; text-align: left; padding: 0; }
+    .pad-key .face { width: 4.5rem; height: 4.5rem; font-size: 2rem; }
+    .pad-txt { max-width: none; }
+  }
+  @media (max-width: 560px) { .board .ach-list { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 data-i18n="hero.title">Siti web con la testa del marketing.</h1>
+        <p class="intro" data-i18n="hero.intro">Di lavoro faccio marketing, per passione scrivo codice. Così nascono siti, landing page, script e automazioni pensati per farti trovare, farti scegliere e farti risparmiare tempo. In italiano o in inglese, di persona o da remoto.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#servizi" data-i18n="hero.cta1">Scopri i servizi</a>
+          <a class="btn btn-light" href="contatti.html" data-i18n="hero.cta2">Chiedi un preventivo</a>
+        </div>
+      </div>
+
+      <div class="game" id="game" data-calm>
+        <div class="hud">
+          <span class="hud-count" id="hudCount" aria-live="polite"></span>
+          <span class="hud-hint" id="hudHint"></span>
+          <button class="btn btn-light btn-sm" id="autoFix" type="button"></button>
+        </div>
+        <div class="mock">
+          <div class="stage-bar" aria-hidden="true"><span></span><span></span><span></span><div class="stage-url">tuaattivita.it</div></div>
+          <div class="mock-body">
+            <div class="blk b-nav" data-g="1" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="blk b-h1" data-g="2" style="--i:0" aria-hidden="true"></div>
+            <div class="blk b-h2" data-g="2" style="--i:1" aria-hidden="true"></div>
+            <div class="blk b-p" data-g="2" style="--i:2" aria-hidden="true"></div>
+            <div class="blk b-p2" data-g="2" style="--i:3" aria-hidden="true"></div>
+            <div class="blk b-img" data-g="3" aria-hidden="true"><span class="hill"></span><span class="sun"></span></div>
+            <div class="blk b-btn" data-g="4" style="--i:0" aria-hidden="true"></div>
+            <div class="blk b-c1" data-g="4" style="--i:1" aria-hidden="true"></div>
+            <div class="blk b-c2" data-g="4" style="--i:2" aria-hidden="true"></div>
+            <div class="blk b-c3" data-g="4" style="--i:3" aria-hidden="true"></div>
+            <button class="bug" data-g="1" type="button" style="top:6%;left:66%;--dur:2.6s"></button>
+            <button class="bug" data-g="2" type="button" style="top:34%;left:34%;--dur:3.4s"></button>
+            <button class="bug" data-g="3" type="button" style="top:42%;left:82%;--dur:2.9s"></button>
+            <button class="bug" data-g="4" type="button" style="top:84%;left:18%;--dur:3.8s"></button>
+            <div class="level-clear" id="levelClear" hidden>
+              <div>
+                <strong data-i18n="game.clear">Livello completato!</strong>
+                <p id="clearTime"></p>
+                <button class="btn btn-light btn-sm" id="replay" type="button" data-i18n="game.replay">Gioca ancora</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="console" aria-live="polite"><ul id="consoleLines"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="servizi">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="types" aria-hidden="true"></svg></span><h2 data-i18n="sv.title">Quattro servizi, quattro tasti.</h2></div>
+        <p data-i18n="sv.lead">Premi un tasto: ogni servizio ha la sua pagina, con il lavoro spiegato tappa per tappa. Il preventivo è sempre gratuito.</p>
+      </div>
+      <div class="pad" id="pad">
+        <span class="pad-disc" aria-hidden="true"></span>
+        <a class="pad-key k-a" href="siti.html" style="--c: var(--a)">
+          <span class="face" aria-hidden="true">A</span>
+          <span class="pad-txt"><h3 data-i18n="t1.t">Siti web</h3><p data-i18n="t1.d">Per un'attività, un professionista, un evento o un progetto tuo: il sito su misura per la tua idea.</p></span>
+        </a>
+        <a class="pad-key k-b" href="landing.html" style="--c: var(--b)">
+          <span class="face" aria-hidden="true">B</span>
+          <span class="pad-txt"><h3 data-i18n="t2.t">Landing page</h3><p data-i18n="t2.d">Una pagina, un obiettivo: vendere, raccogliere contatti o riempire un evento.</p></span>
+        </a>
+        <a class="pad-key k-x" href="bug.html" style="--c: var(--x)">
+          <span class="face" aria-hidden="true">X</span>
+          <span class="pad-txt"><h3 data-i18n="t3.t">Correzione bug</h3><p data-i18n="t3.d">Pulsanti muti, moduli che non inviano, pagine rotte da telefono: trovo la causa e la sistemo.</p></span>
+        </a>
+        <a class="pad-key k-y" href="automazioni.html" style="--c: var(--y)">
+          <span class="face dark" aria-hidden="true">Y</span>
+          <span class="pad-txt"><h3 data-i18n="t4.t">Script e automazioni</h3><p data-i18n="t4.d">Il lavoro ripetitivo su Excel, Google Sheets e file diventa un clic.</p></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-dark" id="obiettivi" style="--c: var(--y)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="game" data-pxcolor="#23213A" aria-hidden="true"></svg></span><h2 data-i18n="ob.title">Dodici obiettivi, un premio.</h2></div>
+        <p data-i18n="ob.lead">Ogni pagina nasconde qualcosa da sbloccare. Completali tutti e ricevi un codice da usare quando mi chiedi un preventivo.</p>
+      </div>
+      <div class="board">
+        <div>
+          <div class="progress-blocks" id="progressBlocks" aria-hidden="true"></div>
+          <p class="progress-label" id="progressLabel"></p>
+          <ul class="ach-list" id="boardList"></ul>
+        </div>
+        <div class="prize" id="prize">
+          <svg class="px" id="chest" viewBox="0 0 12 10" aria-hidden="true"></svg>
+          <h3 id="prizeTitle"></h3>
+          <p id="prizeText"></p>
+          <div id="prizeAction"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-clear">
+    <div class="wrap">
+      <div class="quote-band">
+        <div>
+          <h2 data-i18n="qb.title">Hai un progetto in mente?</h2>
+          <p data-i18n="qb.text">Raccontamelo in due righe. Ti rispondo entro 24 ore e la prima bozza è gratuita.</p>
+        </div>
+        <a class="btn btn-yellow" href="contatti.html" data-i18n="qb.cta">Richiedi un preventivo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+// I quattro tasti si accendono in sequenza la prima volta che il pad entra nello schermo
+(() => {
+  const pad = document.getElementById("pad");
+  if (!pad || Site.reduceMotion || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    pad.classList.add("is-booting");
+    setTimeout(() => pad.classList.remove("is-booting"), 1200);
+  }, { threshold: .5 });
+  io.observe(pad);
+})();
+// Passaggio animato: solo il tasto premuto prende il nome che lo collega al tasto grande della pagina servizio
+(() => {
+  const pad = document.getElementById("pad");
+  if (!pad) return;
+  pad.addEventListener("click", (e) => {
+    const key = e.target.closest(".pad-key");
+    if (key) key.querySelector(".face").style.viewTransitionName = "key-" + key.className.match(/k-([abxy])/)[1];
+  });
+  // Tornando indietro col browser la pagina può riaprirsi dalla cache: tolgo il nome rimasto
+  addEventListener("pageshow", () => pad.querySelectorAll(".face").forEach(f => f.style.viewTransitionName = ""));
+})();
+</script>
+<script>
+Site.page({
+  id: "home",
+  title: { it: "Simone Mulonia — Siti web, landing page e automazioni", en: "Simone Mulonia — Websites, landing pages and automations" },
+  en: {
+    "hero.title": "Websites with a marketer's mind.",
+    "hero.intro": "Marketing is my day job, code is my passion. That's how I build websites, landing pages, scripts and automations designed to get you found, get you chosen and save you time. In English or Italian, in person or remotely.",
+    "hero.cta1": "Explore the services", "hero.cta2": "Get a quote",
+    "game.clear": "Level complete!", "game.replay": "Play again",
+    "sv.title": "Four services, four buttons.",
+    "sv.lead": "Press a button: each service has its own page, with the work explained step by step. Quotes are always free.",
+    "t1.t": "Websites", "t1.d": "For a business, a professional, an event or a project of yours: the website made for your idea.",
+    "t2.t": "Landing pages", "t2.d": "One page, one goal: sell, collect leads or fill an event.",
+    "t3.t": "Bug fixing", "t3.d": "Dead buttons, forms that won't send, pages that break on mobile: I find the cause and fix it.",
+    "t4.t": "Scripts and automations", "t4.d": "Repetitive work in Excel, Google Sheets and files becomes one click.",
+    "ob.title": "Twelve achievements, one prize.",
+    "ob.lead": "Every page hides something to unlock. Get them all and receive a code to use when you ask me for a quote.",
+    "qb.title": "Got a project in mind?", "qb.text": "Tell me about it in a couple of lines. I reply within 24 hours and the first draft is free.", "qb.cta": "Get a quote"
+  },
+  str: {
+    it: {
+      bugsLeft: (n) => `Bug: ${n}`, hint: "Clicca sui bug per sistemare la pagina.", hintDone: "Pagina sistemata. Sui siti veri funziona allo stesso modo.",
+      autoFix: "Sistemali tutti", rebreak: "Rompi di nuovo",
+      errs: { 1: "✕ Il menu copre il logo", 2: "✕ Testo illeggibile da telefono", 3: "✕ Immagine da 4,2 MB, caricamento lento", 4: "✕ Il pulsante Prenota non risponde" },
+      oks: { 1: "✓ Menu sistemato", 2: "✓ Testi leggibili su ogni schermo", 3: "✓ Immagine ottimizzata: 180 KB", 4: "✓ Pulsante Prenota funzionante" },
+      clearTime: (s) => `4 bug sistemati in ${s} secondi.`, clearAuto: "Sistemati in automatico. Prova a mano per sbloccare l'obiettivo!",
+      bugAria: (n) => `Schiaccia il bug ${n}`,
+      progress: (n, tot) => `${n} su ${tot} sbloccati`,
+      prizeLockedTitle: "Premio bloccato", prizeOpenTitle: "Premio sbloccato!",
+      prizeLocked: (txt) => `In palio: ${txt.charAt(0).toLowerCase()}${txt.slice(1)} Il codice compare qui quando completi tutti gli obiettivi.`,
+      prizeUse: "Usa il premio"
+    },
+    en: {
+      bugsLeft: (n) => `Bugs: ${n}`, hint: "Click the bugs to fix the page.", hintDone: "Page fixed. It works the same way on real sites.",
+      autoFix: "Fix them all", rebreak: "Break it again",
+      errs: { 1: "✕ Menu covers the logo", 2: "✕ Text unreadable on mobile", 3: "✕ 4.2 MB image, slow loading", 4: "✕ Book button doesn't respond" },
+      oks: { 1: "✓ Menu fixed", 2: "✓ Text readable on every screen", 3: "✓ Image optimised: 180 KB", 4: "✓ Book button working" },
+      clearTime: (s) => `4 bugs fixed in ${s} seconds.`, clearAuto: "Fixed automatically. Try by hand to unlock the achievement!",
+      bugAria: (n) => `Squash bug ${n}`,
+      progress: (n, tot) => `${n} of ${tot} unlocked`,
+      prizeLockedTitle: "Prize locked", prizeOpenTitle: "Prize unlocked!",
+      prizeLocked: (txt) => `Up for grabs: ${txt.charAt(0).toLowerCase()}${txt.slice(1)} The code appears here once you complete every achievement.`,
+      prizeUse: "Claim the prize"
+    }
+  },
+  init(S) {
+    /* ---------- Caccia ai bug ---------- */
+    const game = document.getElementById("game");
+    const blocks = [...document.querySelectorAll(".blk")];
+    const bugs = [...document.querySelectorAll(".bug")];
+    const consoleLines = document.getElementById("consoleLines");
+    const autoFixBtn = document.getElementById("autoFix");
+    const levelClear = document.getElementById("levelClear");
+    let fixed = new Set(), startTime = null, manual = true, autoTimer = null, idleTimer = null;
+    bugs.forEach(b => { b.innerHTML = S.BUG_SVG; });
+
+    function scatter(el) {
+      const r = (min, max) => Math.round(min + Math.random() * (max - min));
+      el.style.setProperty("--bx", `${r(-50, 50)}px`);
+      el.style.setProperty("--by", `${r(-26, 34)}px`);
+      el.style.setProperty("--br", `${r(-13, 13)}deg`);
+    }
+    function renderGame(flip) {
+      document.getElementById("hudCount").innerHTML = `${S.BUG_SVG}${S.esc(S.t("bugsLeft")(4 - fixed.size))}`;
+      document.getElementById("hudHint").textContent = fixed.size === 4 ? S.t("hintDone") : S.t("hint");
+      autoFixBtn.textContent = fixed.size === 4 ? S.t("rebreak") : S.t("autoFix");
+      bugs.forEach(b => b.setAttribute("aria-label", S.t("bugAria")(b.dataset.g)));
+      consoleLines.innerHTML = [1, 2, 3, 4].map(g => {
+        const ok = fixed.has(g);
+        return `<li class="${ok ? "ok" : "err"}${g === flip ? " flip" : ""}">${S.esc(ok ? S.t("oks")[g] : S.t("errs")[g])}</li>`;
+      }).join("");
+    }
+    function breakAll() {
+      clearInterval(autoTimer);
+      fixed = new Set(); startTime = null; manual = true;
+      levelClear.hidden = true;
+      blocks.forEach(b => { scatter(b); b.classList.add("is-broken"); });
+      bugs.forEach(b => { b.hidden = false; b.classList.remove("is-squashed"); });
+      renderGame();
+      clearTimeout(idleTimer);
+      game.classList.remove("is-idle");
+      idleTimer = setTimeout(() => { if (fixed.size === 0) game.classList.add("is-idle"); }, 6000);
+    }
+    function fixGroup(g, viaClick) {
+      if (fixed.has(g)) return;
+      if (!startTime) startTime = performance.now();
+      if (!viaClick) manual = false;
+      game.classList.remove("is-idle");
+      fixed.add(g);
+      blocks.filter(b => Number(b.dataset.g) === g).forEach(b => b.classList.remove("is-broken"));
+      const bug = bugs.find(b => Number(b.dataset.g) === g);
+      S.burstAt(bug, 10, ["#E5484D", "#23213A", "#F2BE00"]);
+      bug.classList.add("is-squashed");
+      setTimeout(() => { bug.hidden = true; }, S.reduceMotion ? 0 : 450);
+      renderGame(g);
+      if (fixed.size === 4) {
+        const secs = ((performance.now() - startTime) / 1000).toFixed(1).replace(".", S.lang === "it" ? "," : ".");
+        document.getElementById("clearTime").textContent = manual ? S.t("clearTime")(secs) : S.t("clearAuto");
+        setTimeout(() => { levelClear.hidden = false; S.burstAt(levelClear, 36); if (manual) S.unlock("hunter"); }, 700);
+      }
+    }
+    bugs.forEach(b => b.addEventListener("click", () => fixGroup(Number(b.dataset.g), true)));
+    autoFixBtn.addEventListener("click", () => {
+      if (fixed.size === 4) { breakAll(); return; }
+      const left = [1, 2, 3, 4].filter(g => !fixed.has(g));
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => { const g = left.shift(); if (g) fixGroup(g, false); else clearInterval(autoTimer); }, 380);
+    });
+    document.getElementById("replay").addEventListener("click", breakAll);
+    breakAll();
+    S.onLang(() => renderGame());
+
+    /* ---------- Tabellone e premio ---------- */
+    S.drawPixels(document.getElementById("chest"), [
+      "..YYYYYYYY..",
+      ".YBBBBBBBBY.",
+      "YBBBBBBBBBBY",
+      "YYYYYYYYYYYY",
+      "YBBBBWWBBBBY",
+      "YBBBBWWBBBBY",
+      "YBBBBBBBBBBY",
+      "YBBBBBBBBBBY",
+      "YYYYYYYYYYYY",
+      ".D........D."
+    ], { Y: "#F2BE00", B: "#8A5A2B", W: "#FFFFFF", D: "#23213A" });
+
+    function renderBoard() {
+      const n = S.unlockedCount(), tot = S.ACH.length, done = n === tot;
+      document.getElementById("progressBlocks").innerHTML = S.ACH.map((_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("");
+      document.getElementById("progressLabel").textContent = S.t("progress")(n, tot);
+      document.getElementById("boardList").innerHTML = S.achItems();
+      const prize = document.getElementById("prize");
+      const reward = S.CONFIG.reward || {};
+      prize.classList.toggle("locked", !done);
+      document.getElementById("prizeTitle").textContent = done ? S.t("prizeOpenTitle") : S.t("prizeLockedTitle");
+      document.getElementById("prizeText").textContent = done ? (reward[S.lang] || "") : S.t("prizeLocked")(reward[S.lang] || "");
+      document.getElementById("prizeAction").innerHTML = done
+        ? `<div class="reward-code">${S.esc(reward.code)}</div><br><a class="btn btn-yellow" href="contatti.html?premio=${encodeURIComponent(reward.code)}">${S.esc(S.t("prizeUse"))}</a>`
+        : "";
+    }
+    S.onAch(renderBoard);
+    S.onLang(renderBoard);
+  }
+});
+</script>
+</body>
+</html>

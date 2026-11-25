@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informativa privacy — Simone Mulonia</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Siti web, landing page, correzione bug e automazioni. Di persona o da remoto.">
+<link rel="canonical" href="https://simonemulonia.netlify.app/privacy.html">
+<meta property="og:title" content="Informativa privacy — Simone Mulonia">
+<meta property="og:description" content="Siti web, landing page, correzione bug e automazioni. Di persona o da remoto.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simone Mulonia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://simonemulonia.netlify.app/privacy.html">
+<meta property="og:image" content="https://simonemulonia.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simone Mulonia: siti web con la testa del marketing. Quattro tasti colorati A, B, X e Y come su un gamepad.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/site.css">
+<style>
+  :root {
+    --plastic: #E6E5EC;
+    --shell: #FFFFFF;
+    --ink: #23213A;
+    --ink-soft: #5F5C78;
+    --purple: #5847C9;
+    --rule: #CFCDDB;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--plastic); color: var(--ink); font-family: "Archivo", system-ui, sans-serif; font-size: 1.05rem; line-height: 1.65; }
+  a { color: var(--purple); }
+  :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+  header { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  header a.back { font-weight: 700; text-decoration: none; }
+  header a.back:hover { text-decoration: underline; }
+  .lang { font: inherit; font-weight: 700; font-size: .9rem; background: none; border: 2px solid var(--ink); color: var(--ink); border-radius: 999px; padding: .3rem .8rem; cursor: var(--cur-hand); }
+  main { max-width: 46rem; margin: 1.5rem auto 4rem; padding: clamp(1.25rem, 4vw, 3rem); background: var(--shell); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); }
+  @media (max-width: 760px) { main { margin: 1rem; } }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 900; font-variation-settings: "wdth" 125; letter-spacing: -.02em; line-height: 1.05; margin: 0 0 .5rem; }
+  .updated { color: var(--ink-soft); margin: 0 0 2rem; }
+  h2 { font-size: 1.25rem; font-weight: 800; margin: 2.25rem 0 .5rem; }
+  p, li { max-width: 40rem; }
+  ul { padding-left: 1.2rem; }
+  li { margin-bottom: .35rem; }
+  .summary { background: #EEECFB; border-left: 6px solid var(--purple); padding: 1rem 1.25rem; border-radius: 0 12px 12px 0; margin: 0 0 1.5rem; }
+  /* Solo dentro body: l'attributo lang di <html> non deve nascondere la pagina */
+  body [lang="en"] { display: none; }
+  body.en [lang="en"] { display: revert; }
+  body.en [lang="it"] { display: none; }
+/* =========================================================
+   Cursore "mangia-bug" (solo con mouse: telefoni e tablet non hanno cursore).
+   Bocca chiusa di base, bocca aperta su ciò che si può cliccare.
+   Il punto di clic è la bocca: 4px da sinistra, 19px dall'alto.
+   ========================================================= */
+:root { --cur-arrow: auto; --cur-hand: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --cur-arrow: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%23FFFFFF' d='M10 0h1v1H10zM13 0h1v1H13zM6 1h5v1H6zM12 1h2v1H12zM3 2h4v1H3zM11 2h3v1H11zM2 3h2v1H2zM13 3h2v1H13zM2 4h1v1H2zM14 4h2v1H14zM1 5h2v1H1zM9 5h2v1H9zM15 5h1v1H15zM1 6h1v1H1zM9 6h1v1H9zM15 6h1v1H15zM1 7h1v1H1zM15 7h1v1H15zM1 8h1v1H1zM15 8h1v1H15zM1 9h1v1H1zM15 9h1v1H15zM1 10h2v1H1zM15 10h1v1H15zM2 11h1v1H2zM15 11h1v1H15zM2 12h1v1H2zM14 12h2v1H14zM2 13h3v1H2zM13 13h2v1H13zM4 14h10v1H4zM5 15h1v1H5zM8 15h1v1H8zM10 15h1v1H10zM13 15h1v1H13z'/><path fill='%23F2BE00' d='M11 0h2v1H11z'/><path fill='%2323213A' d='M11 1h1v1H11zM7 2h4v1H7zM4 3h3v1H4zM11 3h2v1H11zM3 4h1v1H3zM13 4h1v1H13zM3 5h1v1H3zM14 5h1v1H14zM2 6h1v1H2zM10 6h1v1H10zM14 6h1v1H14zM2 7h1v1H2zM14 7h1v1H14zM2 8h1v1H2zM8 8h1v1H8zM14 8h1v1H14zM2 9h6v1H2zM14 9h1v1H14zM3 10h1v1H3zM14 10h1v1H14zM3 11h1v1H3zM14 11h1v1H14zM3 12h2v1H3zM13 12h1v1H13zM5 13h8v1H5zM6 15h2v1H6zM11 15h2v1H11z'/><path fill='%235847C9' d='M7 3h1v1H7zM9 3h2v1H9zM4 4h3v1H4zM8 4h5v1H8zM4 5h5v1H4zM11 5h3v1H11zM3 6h6v1H3zM11 6h3v1H11zM3 7h11v1H3zM3 8h5v1H3zM9 8h5v1H9zM8 9h6v1H8zM4 10h10v1H4zM4 11h10v1H4zM5 12h8v1H5z'/><path fill='%238E81EA' d='M8 3h1v1H8zM7 4h1v1H7z'/></svg>") 4 19, auto;
+    --cur-hand: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%23FFFFFF' d='M10 0h1v1H10zM13 0h1v1H13zM6 1h5v1H6zM12 1h2v1H12zM3 2h4v1H3zM11 2h3v1H11zM3 3h1v1H3zM13 3h2v1H13zM14 4h2v1H14zM9 5h2v1H9zM15 5h1v1H15zM9 6h1v1H9zM15 6h1v1H15zM15 7h1v1H15zM15 8h1v1H15zM15 9h1v1H15zM15 10h1v1H15zM15 11h1v1H15zM14 12h2v1H14zM4 13h1v1H4zM13 13h2v1H13zM4 14h10v1H4zM5 15h1v1H5zM8 15h1v1H8zM10 15h1v1H10zM13 15h1v1H13z'/><path fill='%23F2BE00' d='M11 0h2v1H11z'/><path fill='%2323213A' d='M11 1h1v1H11zM7 2h4v1H7zM4 3h3v1H4zM11 3h2v1H11zM4 4h1v1H4zM13 4h1v1H13zM5 5h1v1H5zM14 5h1v1H14zM6 6h1v1H6zM10 6h1v1H10zM14 6h1v1H14zM7 7h2v1H7zM14 7h1v1H14zM9 8h1v1H9zM14 8h1v1H14zM9 9h1v1H9zM14 9h1v1H14zM7 10h2v1H7zM14 10h1v1H14zM6 11h1v1H6zM14 11h1v1H14zM5 12h1v1H5zM13 12h1v1H13zM5 13h8v1H5zM6 15h2v1H6zM11 15h2v1H11z'/><path fill='%235847C9' d='M7 3h1v1H7zM9 3h2v1H9zM5 4h2v1H5zM8 4h5v1H8zM6 5h3v1H6zM11 5h3v1H11zM7 6h2v1H7zM11 6h3v1H11zM9 7h5v1H9zM10 8h4v1H10zM10 9h4v1H10zM9 10h5v1H9zM10 11h4v1H10zM6 12h7v1H6z'/><path fill='%238E81EA' d='M8 3h1v1H8zM7 4h1v1H7z'/><path fill='%23E5484D' d='M7 11h3v1H7z'/></svg>") 4 19, pointer;
+  }
+}
+html { cursor: var(--cur-arrow); }
+a[href], button, summary, select, label[for], [role="button"], input[type="checkbox"], input[type="radio"], input[type="range"], input[type="submit"] { cursor: var(--cur-hand); }
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"]), textarea { cursor: text; }
+button:disabled { cursor: not-allowed; }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="./" id="back"><span lang="it">Torna al sito</span><span lang="en">Back to the site</span></a>
+  <button class="lang" id="lang" type="button">EN</button>
+</header>
+
+<main>
+  <!-- ===================== ITALIANO ===================== -->
+  <article lang="it">
+    <h1>Informativa privacy</h1>
+    <p class="updated">Ultimo aggiornamento: 14 ottobre 2026</p>
+
+    <p class="summary">In breve: uso i dati che mi mandi con il modulo contatti solo per risponderti e prepararti un preventivo. Non li vendo, non li uso per pubblicità e il sito non usa cookie di profilazione o statistiche.</p>
+
+    <h2>Chi tratta i dati</h2>
+    <p>Il titolare del trattamento è <strong class="cfg-name">Simone Mulonia</strong>, <span class="cfg-city">Milano</span>. Per qualsiasi domanda sui tuoi dati puoi scrivere a <span class="cfg-contact"></span>.</p>
+
+    <h2>Quali dati raccolgo</h2>
+    <ul>
+      <li><strong>Dati che inserisci nel modulo contatti:</strong> nome, email, tipo di servizio, budget indicativo, il testo del messaggio e l'eventuale codice premio.</li>
+      <li><strong>Dati tecnici di navigazione:</strong> il server che ospita il sito registra in automatico dati come l'indirizzo IP, il browser e l'orario della visita. Servono a far funzionare il sito e a proteggerlo da abusi.</li>
+    </ul>
+    <p>Nome, email e messaggio sono necessari per risponderti. Senza questi dati non posso dare seguito alla richiesta. Ti chiedo di non inserire nel messaggio dati particolari, come informazioni sulla salute.</p>
+
+    <h2>Perché li uso e su quale base</h2>
+    <ul>
+      <li><strong>Rispondere alla tua richiesta e mandarti un preventivo.</strong> La base giuridica sono le misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b del GDPR). Per questo non serve una casella di consenso.</li>
+      <li><strong>Sicurezza del sito.</strong> La base giuridica è il legittimo interesse a proteggere il sito (art. 6, par. 1, lett. f).</li>
+      <li><strong>Obblighi di legge.</strong> Se nasce una collaborazione, alcuni dati vanno conservati per obblighi fiscali e contabili (art. 6, par. 1, lett. c).</li>
+    </ul>
+    <p>Non uso i tuoi dati per newsletter o pubblicità e non prendo decisioni automatizzate che ti riguardano.</p>
+
+    <h2>Chi altro li vede</h2>
+    <p>I dati non vengono venduti né ceduti. Li trattano per mio conto solo i fornitori tecnici necessari:</p>
+    <ul>
+      <li><strong>Netlify, Inc.</strong>: ospita il sito e riceve i messaggi del modulo contatti.</li>
+      <li><strong>Google (Gmail)</strong>: la mia casella email, dove ricevo la notifica del messaggio e le email che mi scrivi direttamente.</li>
+      <li><strong>WhatsApp (Meta)</strong>: solo se scegli di scrivermi su WhatsApp. In quel caso vale anche l'informativa di WhatsApp.</li>
+    </ul>
+    <p>Alcuni di questi fornitori hanno sede negli Stati Uniti. Il trasferimento avviene con le garanzie previste dal GDPR, cioè l'EU-U.S. Data Privacy Framework o le clausole contrattuali standard della Commissione europea.</p>
+
+    <h2>Per quanto tempo</h2>
+    <ul>
+      <li>Messaggi del modulo contatti: fino a <strong>12 mesi</strong> dall'ultimo scambio, se non nasce una collaborazione.</li>
+      <li>Se diventi cliente: per tutta la durata del lavoro e poi per il tempo richiesto dalla legge per i documenti fiscali, in genere 10 anni.</li>
+      <li>Dati tecnici di navigazione: per il tempo previsto dal fornitore di hosting, di solito poche settimane.</li>
+    </ul>
+
+    <h2>Cookie e memoria del browser</h2>
+    <p>Il sito non usa cookie di profilazione, pubblicità o statistiche. Usa solo la memoria locale del browser (localStorage) per ricordare la lingua scelta, gli obiettivi sbloccati, le pagine già visitate e i record dei minigiochi. Queste informazioni restano sul tuo dispositivo, non mi vengono inviate e puoi cancellarle quando vuoi dalle impostazioni del browser. Trattandosi di strumenti tecnici, non serve il consenso.</p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedermi in qualsiasi momento di:</p>
+    <ul>
+      <li>sapere quali dati ho su di te e riceverne una copia;</li>
+      <li>correggerli o aggiornarli;</li>
+      <li>cancellarli;</li>
+      <li>limitarne l'uso o opporti al trattamento basato sul legittimo interesse;</li>
+      <li>riceverli in un formato leggibile da un computer (portabilità).</li>
+    </ul>
+    <p>Per farlo basta scrivere a <span class="cfg-contact"></span>. Ti rispondo entro 30 giorni. Se ritieni che i tuoi dati siano trattati in modo non corretto, puoi presentare un reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+
+    <h2>Modifiche</h2>
+    <p>Se cambio il modo in cui tratto i dati, aggiorno questa pagina e la data in alto.</p>
+  </article>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <article lang="en">
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated: 14 October 2026</p>
+
+    <p class="summary">In short: I use the data you send through the contact form only to reply to you and prepare a quote. I don't sell it, I don't use it for advertising, and this site uses no profiling or analytics cookies.</p>
+
+    <h2>Who handles your data</h2>
+    <p>The data controller is <strong class="cfg-name">Simone Mulonia</strong>, <span class="cfg-city">Milan</span>, Italy. For any question about your data, write to <span class="cfg-contact"></span>.</p>
+
+    <h2>What data I collect</h2>
+    <ul>
+      <li><strong>Data you enter in the contact form:</strong> name, email, type of service, rough budget, your message and any prize code.</li>
+      <li><strong>Technical browsing data:</strong> the server hosting the site automatically logs data such as IP address, browser and time of visit. It's needed to run the site and protect it from abuse.</li>
+    </ul>
+    <p>Name, email and message are required to reply to you. Without them I can't follow up on your request. Please don't include special categories of data, such as health information, in your message.</p>
+
+    <h2>Why I use it and on what legal basis</h2>
+    <ul>
+      <li><strong>Replying to your request and sending a quote.</strong> The legal basis is pre-contractual steps taken at your request (Art. 6(1)(b) GDPR), so no consent checkbox is needed.</li>
+      <li><strong>Site security.</strong> The legal basis is the legitimate interest in protecting the site (Art. 6(1)(f)).</li>
+      <li><strong>Legal obligations.</strong> If we start working together, some data must be kept for tax and accounting purposes (Art. 6(1)(c)).</li>
+    </ul>
+    <p>I don't use your data for newsletters or advertising and I don't make automated decisions about you.</p>
+
+    <h2>Who else sees it</h2>
+    <p>Your data is never sold or handed over. Only the technical providers I need process it on my behalf:</p>
+    <ul>
+      <li><strong>Netlify, Inc.</strong>: hosts the site and receives contact form messages.</li>
+      <li><strong>Google (Gmail)</strong>: my email inbox, where I receive form notifications and the emails you send me directly.</li>
+      <li><strong>WhatsApp (Meta)</strong>: only if you choose to message me on WhatsApp. In that case WhatsApp's privacy policy also applies.</li>
+    </ul>
+    <p>Some of these providers are based in the United States. Transfers rely on the safeguards set out in the GDPR: the EU-U.S. Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+
+    <h2>How long I keep it</h2>
+    <ul>
+      <li>Contact form messages: up to <strong>12 months</strong> after our last exchange, if we don't start working together.</li>
+      <li>If you become a client: for the duration of the work and then for the period required by law for tax records, usually 10 years.</li>
+      <li>Technical browsing data: for the period set by the hosting provider, usually a few weeks.</li>
+    </ul>
+
+    <h2>Cookies and browser storage</h2>
+    <p>This site uses no profiling, advertising or analytics cookies. It only uses your browser's local storage (localStorage) to remember your language, the achievements you unlocked, the pages you visited and your mini-game high scores. This information stays on your device, is never sent to me, and you can delete it at any time from your browser settings. Since these are technical tools, no consent is required.</p>
+
+    <h2>Your rights</h2>
+    <p>At any time you can ask me to:</p>
+    <ul>
+      <li>tell you what data I hold about you and give you a copy;</li>
+      <li>correct or update it;</li>
+      <li>delete it;</li>
+      <li>restrict its use or object to processing based on legitimate interest;</li>
+      <li>receive it in a machine-readable format (portability).</li>
+    </ul>
+    <p>Just write to <span class="cfg-contact"></span>. I'll reply within 30 days. If you believe your data is being handled improperly, you can lodge a complaint with the Italian Data Protection Authority (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>) or the authority in your country.</p>
+
+    <h2>Changes</h2>
+    <p>If I change how I handle data, I'll update this page and the date at the top.</p>
+  </article>
+</main>
+
+<script src="config.js"></script>
+<script>
+  const C = window.CONFIG || {};
+  document.querySelectorAll(".cfg-name").forEach(el => { if (C.name) el.textContent = C.name; });
+  document.querySelectorAll('article[lang="it"] .cfg-city').forEach(el => { if (C.city) el.textContent = C.city; });
+
+  function fillContact(lang) {
+    document.querySelectorAll(`article[lang="${lang}"] .cfg-contact`).forEach(el => {
+      el.textContent = "";
+      if (C.email) {
+        const a = document.createElement("a");
+        a.href = `mailto:${C.email}`;
+        a.textContent = C.email;
+        el.append(a);
+      } else {
+        const a = document.createElement("a");
+        a.href = "contatti.html";
+        a.textContent = lang === "en" ? "the contact form on this site" : "il modulo contatti del sito";
+        el.append(a);
+      }
+    });
+  }
+  fillContact("it");
+  fillContact("en");
+
+  let lang = "it";
+  try {
+    lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || "it";
+  } catch (e) {}
+
+  const btn = document.getElementById("lang");
+  function setLang(l) {
+    lang = l === "en" ? "en" : "it";
+    document.body.classList.toggle("en", lang === "en");
+    document.documentElement.lang = lang;
+    document.title = lang === "en" ? "Privacy policy — Simone Mulonia" : "Informativa privacy — Simone Mulonia";
+    btn.textContent = lang === "en" ? "IT" : "EN";
+    btn.setAttribute("aria-label", lang === "en" ? "Passa all'italiano" : "Switch to English");
+    document.getElementById("back").href = lang === "en" ? "./?lang=en" : "./";
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+  btn.addEventListener("click", () => setLang(lang === "it" ? "en" : "it"));
+  setLang(lang);
+</script>
+</body>
+</html>

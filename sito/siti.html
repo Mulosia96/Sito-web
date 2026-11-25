@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siti web — Simone Mulonia</title>
+<meta name="description" content="Siti web su misura per attività, professionisti, progetti personali, eventi e associazioni. Dalla bozza gratuita alla messa online.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://simonemulonia.netlify.app/siti.html">
+<meta property="og:title" content="Siti web — Simone Mulonia">
+<meta property="og:description" content="Siti web su misura per attività, professionisti, progetti personali, eventi e associazioni. Dalla bozza gratuita alla messa online.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simone Mulonia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://simonemulonia.netlify.app/siti.html">
+<meta property="og:image" content="https://simonemulonia.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simone Mulonia: siti web con la testa del marketing. Quattro tasti colorati A, B, X e Y come su un gamepad.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/site.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* Memory */
+  .memory { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; perspective: 900px; }
+  .mcard { position: relative; aspect-ratio: 4 / 3; border: 0; padding: 0; background: none; cursor: var(--cur-hand); font: inherit; transform-style: preserve-3d; transition: transform .45s var(--spring); }
+  .mcard.is-open, .mcard.is-done { transform: rotateY(180deg); }
+  .mcard .face-f, .mcard .face-b { position: absolute; inset: 0; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; place-items: center; text-align: center; padding: .5rem; border: 2px solid #3A3760; }
+  .mcard .face-b { background: repeating-linear-gradient(45deg, #2C2950 0 10px, #33305C 10px 20px); color: var(--lavender); font-family: var(--pixel); font-size: 1.8rem; font-weight: 600; }
+  .mcard .face-f { transform: rotateY(180deg); font-weight: 700; font-size: clamp(.78rem, 1.6vw, .98rem); line-height: 1.2; }
+  .mcard .face-f.biz { background: var(--lavender); color: var(--ink); }
+  .mcard .face-f.feat { background: var(--y); color: var(--ink); }
+  .mcard .face-f small { display: block; font-family: var(--pixel); font-weight: 400; font-size: .72rem; opacity: .7; margin-bottom: .2rem; }
+  .mcard.is-done .face-f { border-color: var(--a); box-shadow: 0 0 0 3px var(--a); }
+  .mcard.is-wrong .face-f { animation: shake .4s; }
+  @keyframes shake { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+  .mcard:focus-visible { outline: 3px solid var(--y); outline-offset: 3px; border-radius: 12px; }
+  .goal-list { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .goal-list span { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .9rem; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: .55rem .7rem; }
+  .goal-list span::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--a); flex: none; }
+  @media (max-width: 560px) { .memory { grid-template-columns: repeat(3, 1fr); } .goal-list { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero" style="--c: var(--a)">
+    <div class="wrap ph-grid">
+      <span class="face big" aria-hidden="true" style="view-transition-name: key-a">A</span>
+      <div>
+        <h1 data-i18n="h.title">Siti web</h1>
+        <p class="intro" data-i18n="h.intro">Per un'attività, un professionista, un progetto personale, un evento o un'associazione. Qualunque sia la tua idea, costruisco il sito che le serve: veloce, chiaro e facile da aggiornare.</p>
+      </div>
+      <div class="ph-price">
+        <span class="free" data-i18n="h.free">Preventivo gratuito</span>
+        <span class="launch" data-i18n="h.launch">Prezzi di lancio per i primi clienti</span>
+        <a class="btn btn-primary" href="contatti.html?servizio=sito" data-i18n="cta.quote">Richiedi un preventivo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="per-chi" data-sub="types" data-sub-color="var(--a)" style="--c: var(--a)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="types" aria-hidden="true"></svg></span><h2 data-i18n="ty.title">Un sito per ogni idea.</h2></div>
+        <p data-i18n="ty.lead">Non serve avere un'azienda. Serve sapere cosa vuoi ottenere: al resto penso io.</p>
+      </div>
+      <div class="types">
+        <div class="type" style="--tc: var(--a)"><svg data-pxicon="shop" data-pxcolor="#22A45D" aria-hidden="true"></svg><h3 data-i18n="ty.1t">Attività e negozi</h3><p data-i18n="ty.1d">Orari, prodotti, mappa e un modo semplice per contattarti.</p></div>
+        <div class="type" style="--tc: var(--x)"><svg data-pxicon="briefcase" data-pxcolor="#2E6BE0" aria-hidden="true"></svg><h3 data-i18n="ty.2t">Professionisti</h3><p data-i18n="ty.2d">Servizi, prezzi chiari e prenotazione degli appuntamenti.</p></div>
+        <div class="type" style="--tc: var(--purple)"><svg data-pxicon="camera" data-pxcolor="#5847C9" aria-hidden="true"></svg><h3 data-i18n="ty.3t">Portfolio e curriculum</h3><p data-i18n="ty.3d">I tuoi lavori in vetrina, per clienti o selezioni.</p></div>
+        <div class="type" style="--tc: var(--b)"><svg data-pxicon="cone" data-pxcolor="#E5484D" aria-hidden="true"></svg><h3 data-i18n="ty.4t">Ristoranti, bar e gelaterie</h3><p data-i18n="ty.4d">Menù sempre aggiornato, ordina e ritira, tessera fedeltà.</p></div>
+        <div class="type" style="--tc: var(--y)"><svg data-pxicon="bed" data-pxcolor="#C99A00" aria-hidden="true"></svg><h3 data-i18n="ty.5t">B&amp;B e case vacanza</h3><p data-i18n="ty.5d">Camere, zona e prenotazioni dirette senza commissioni.</p></div>
+        <div class="type" style="--tc: var(--b)"><svg data-pxicon="heart" data-pxcolor="#E5484D" aria-hidden="true"></svg><h3 data-i18n="ty.6t">Eventi e matrimoni</h3><p data-i18n="ty.6d">Programma, conferme di partecipazione e foto da condividere.</p></div>
+        <div class="type" style="--tc: var(--a)"><svg data-pxicon="people" data-pxcolor="#22A45D" aria-hidden="true"></svg><h3 data-i18n="ty.7t">Associazioni e sport</h3><p data-i18n="ty.7d">Calendario, iscrizioni e novità per i soci.</p></div>
+        <div class="type" style="--tc: var(--x)"><svg data-pxicon="cart" data-pxcolor="#2E6BE0" aria-hidden="true"></svg><h3 data-i18n="ty.8t">Piccoli shop online</h3><p data-i18n="ty.8d">Pochi prodotti, pagamento semplice, nessun abbonamento caro.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-clear" id="processo" data-sub="process" data-sub-color="var(--a)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title" style="--c: var(--a)"><span class="sec-icon"><svg data-pxicon="process" aria-hidden="true"></svg></span><h2 data-i18n="p.title">Come nasce un sito, tappa per tappa.</h2></div>
+        <p data-i18n="p.lead">Le tappe sono le stesse per ogni progetto. Qui le segui con l'esempio del sito di uno studio fotografico.</p>
+      </div>
+
+      <div class="process" id="process" style="--c: var(--a)">
+        <ol class="steps-bar"></ol>
+        <div class="stage">
+          <div class="stage-bar" aria-hidden="true"><span></span><span></span><span></span><div class="stage-url"></div></div>
+          <div class="stage-body" aria-live="polite"></div>
+        </div>
+        <div class="step-info">
+          <p class="step-count"></p>
+          <h3></h3>
+          <p class="step-desc"></p>
+          <div class="step-nav"></div>
+        </div>
+
+        <div class="step-src">
+          <div data-step data-url="brief">
+            <span class="s-title" data-i18n="s1.t">Obiettivo</span>
+            <span class="s-desc" data-i18n="s1.d">Prima di tutto capisco cosa deve fare il sito. Presentarti, mostrare i tuoi lavori, ricevere richieste, vendere: ogni scelta successiva dipende da questa risposta.</span>
+            <div class="s-visual">
+              <span class="label-ui" data-i18n="s1.q">Cosa deve fare il sito?</span>
+              <div class="goal-list">
+                <span data-i18n="s1.g1">Presentare chi sei</span><span data-i18n="s1.g2">Mostrare i tuoi lavori</span>
+                <span data-i18n="s1.g3">Ricevere richieste</span><span data-i18n="s1.g4">Gestire prenotazioni</span>
+                <span data-i18n="s1.g5">Vendere online</span><span data-i18n="s1.g6">Raccontare un evento</span>
+              </div>
+              <span class="chip-ui info" data-i18n="s1.c">Nell'esempio: mostrare i lavori e ricevere richieste di preventivo</span>
+            </div>
+          </div>
+
+          <div data-step data-url="bozza.studiolumen.it">
+            <span class="s-title" data-i18n="s2.t">Bozza gratuita</span>
+            <span class="s-desc" data-i18n="s2.d">Ti preparo una prima struttura della pagina, gratis e senza impegno. Vedi subito dove andranno titolo, foto e pulsanti, prima di spendere un euro.</span>
+            <div class="s-visual">
+              <div class="card-ui soft stack"><span class="sk dark t w70"></span><span class="sk w90"></span><span class="sk w50"></span><span class="sk btn-sk"></span></div>
+              <div class="row"><span class="sk img grow"></span><span class="sk img grow"></span><span class="sk img grow"></span></div>
+              <div class="row"><span class="chip-ui good" data-i18n="s2.c1">Gratis</span><span class="chip-ui good" data-i18n="s2.c2">Senza impegno</span></div>
+            </div>
+          </div>
+
+          <div data-step data-url="bozza.studiolumen.it">
+            <span class="s-title" data-i18n="s3.t">Testi e foto</span>
+            <span class="s-desc" data-i18n="s3.d">Scrivo i testi pensando a chi visita: cosa trova, perché scegliere te, cosa fare dopo. Tu li rileggi e mi mandi le foto migliori. Se non ne hai, ti consiglio come ottenerle.</span>
+            <div class="s-visual">
+              <div class="card-ui stack">
+                <b style="font-size:1.25rem;line-height:1.2" data-i18n="s3.h">Foto di matrimonio spontanee, senza pose rigide.</b>
+                <span style="color:var(--ink-soft)" data-i18n="s3.sub">Racconto la vostra giornata come l'avete vissuta.</span>
+                <span class="btn btn-primary btn-sm" style="width:max-content" data-i18n="s3.btn">Chiedi disponibilità</span>
+              </div>
+              <div class="row"><div class="photo grow" data-i18n="s3.p1">Cerimonia</div><div class="photo b grow" data-i18n="s3.p2">Ritratti</div><div class="photo c grow" data-i18n="s3.p3">Festa</div></div>
+            </div>
+          </div>
+
+          <div data-step data-url="anteprima.studiolumen.it">
+            <span class="s-title" data-i18n="s4.t">Sviluppo</span>
+            <span class="s-desc" data-i18n="s4.d">Costruisco il sito a mano, leggero e veloce, e lo provo su computer e telefono. Aggiungo le funzioni che servono: qui una galleria e un modulo per chiedere la disponibilità di una data.</span>
+            <div class="s-visual">
+              <div class="split">
+                <pre class="code-ui" data-typing>&lt;form id="disponibilita"&gt;
+  &lt;input type="date" name="data"&gt;
+  &lt;input name="luogo"&gt;
+  &lt;button&gt;Chiedi disponibilità&lt;/button&gt;
+&lt;/form&gt;</pre>
+                <div class="phone-ui"><div class="stack" style="padding:.8rem">
+                  <span class="sk dark t"></span><span class="sk w90"></span>
+                  <div class="row" style="gap:.3rem"><span class="photo grow" style="height:44px"></span><span class="photo b grow" style="height:44px"></span></div>
+                  <span class="card-ui soft label-ui" data-i18n="s4.d1">Data: 6 giugno</span>
+                  <span class="sk btn-sk" style="width:100%;background:var(--a)"></span>
+                </div></div>
+              </div>
+            </div>
+          </div>
+
+          <div data-step data-url="https://www.studiolumen.it">
+            <span class="s-title" data-i18n="s5.t">Online</span>
+            <span class="s-desc" data-i18n="s5.d">Pubblico il sito sul tuo dominio, intestato a te, e lo preparo per farsi trovare su Google con le ricerche giuste.</span>
+            <div class="s-visual">
+              <div class="card-ui stack">
+                <span class="label-ui" data-i18n="s5.q">Ricerca Google: fotografo matrimoni spontaneo</span>
+                <span class="serp-url">www.studiolumen.it</span>
+                <span class="serp-title" data-i18n="s5.st">Studio Lumen: foto di matrimonio spontanee</span>
+                <span style="font-size:.92rem;color:var(--ink-soft)" data-i18n="s5.sd">Racconto la vostra giornata come l'avete vissuta. Guarda i lavori e chiedi la disponibilità per la tua data.</span>
+              </div>
+              <div class="row"><span class="chip-ui good" data-i18n="s5.c1">Connessione sicura</span><span class="chip-ui good" data-i18n="s5.c2">Veloce da telefono</span><span class="chip-ui good" data-i18n="s5.c3">Pronto per Google</span></div>
+            </div>
+          </div>
+
+          <div data-step data-url="https://www.studiolumen.it">
+            <span class="s-title" data-i18n="s6.t">Manutenzione</span>
+            <span class="s-desc" data-i18n="s6.d">Dopo la consegna il sito non resta abbandonato. Se vuoi, aggiorno testi, foto e prezzi quando serve e controllo che tutto funzioni. Oppure mi chiami solo quando ti serve.</span>
+            <div class="s-visual">
+              <div class="card-ui stack">
+                <span class="label-ui" data-i18n="s6.m">Controllo del mese</span>
+                <ul class="checklist" data-checklist>
+                  <li data-i18n="s6.l1">Backup completo del sito</li>
+                  <li data-i18n="s6.l2">Nuova galleria pubblicata</li>
+                  <li data-i18n="s6.l3">Date disponibili aggiornate</li>
+                  <li data-i18n="s6.l4">Velocità e sicurezza verificate</li>
+                </ul>
+              </div>
+              <span class="chip-ui info" data-i18n="s6.c">Facoltativa, disdici quando vuoi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-tint" id="demo" data-sub="demo" data-sub-color="var(--a)" style="--c: var(--a)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="demo" aria-hidden="true"></svg></span><h2 data-i18n="d.title">Le demo, da usare davvero.</h2></div>
+        <p data-i18n="d.lead">Due siti completi per attività diverse. Scegli quale aprire, prova le funzioni e passa alla vista da telefono.</p>
+      </div>
+      <div class="preview" data-src="lavori/gelateria/" data-title="Nuvola">
+        <div class="demo-tabs" role="group" aria-label="Scegli la demo" data-i18n-aria="d.pick">
+          <button type="button" aria-pressed="true" data-src="lavori/gelateria/" data-title="Nuvola"><span data-i18n="d.t1">Gelateria</span> <small data-i18n="d.s1">ordina e ritira, tessera fedeltà</small></button>
+          <button type="button" aria-pressed="false" data-src="lavori/casa-sullo-stretto/" data-title="Casa sullo Stretto"><span data-i18n="d.t2">B&amp;B</span> <small data-i18n="d.s2">camere e prenotazione su WhatsApp</small></button>
+        </div>
+        <div class="preview-head">
+          <h3>Nuvola</h3>
+          <div class="seg" role="group" aria-label="Dispositivo" data-i18n-aria="dev.label">
+            <button type="button" data-device="desktop" aria-pressed="true" data-i18n="dev.desktop">Computer</button>
+            <button type="button" data-device="phone" aria-pressed="false" data-i18n="dev.phone">Telefono</button>
+          </div>
+          <a class="preview-link" href="#" target="_blank" rel="noopener" data-i18n="dev.newTab">Apri in una nuova scheda</a>
+          <p data-i18n="d.note">Attività di fantasia, codice vero.</p>
+        </div>
+        <div class="frame-stage"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-dark" id="gioco" data-sub="game" data-sub-color="var(--a)" style="--c: var(--a)">
+    <div class="wrap">
+      <div class="game-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="game" aria-hidden="true"></svg></span><h2 class="h2" data-i18n="g.title">Minigioco: Memory</h2></div>
+        <p data-i18n="g.lead">Ogni progetto ha bisogno di una funzione diversa. Abbina ciascuno alla sua, con meno mosse possibile.</p>
+      </div>
+      <div class="arcade">
+        <div class="arcade-hud">
+          <span class="title">MEMORY</span>
+          <span class="stat"><span data-i18n="g.moves">Mosse</span>: <span id="moves">0</span></span>
+          <span class="stat"><span data-i18n="g.pairs">Coppie</span>: <span id="pairs">0</span>/6</span>
+        </div>
+        <div class="arcade-screen">
+          <div class="memory" id="memory"></div>
+          <div class="arcade-overlay" id="memOverlay">
+            <div>
+              <strong id="memOverTitle"></strong>
+              <p id="memOverText"></p>
+              <button class="btn btn-yellow" id="memStart" type="button"></button>
+            </div>
+          </div>
+        </div>
+        <p class="arcade-foot" data-i18n="g.foot">Le funzioni sono quelle che inserisco più spesso in questi tipi di sito.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-clear" id="preventivo" data-sub="quote" data-sub-color="var(--a)">
+    <div class="wrap">
+      <div class="quote-band" style="--c: var(--a)">
+        <div>
+          <h2 data-i18n="q.title">Hai un'idea per un sito?</h2>
+          <p data-i18n="q.text">Raccontamela in due righe, anche se è ancora confusa. Ti preparo una bozza gratuita prima di parlare di prezzi.</p>
+        </div>
+        <a class="btn btn-yellow" href="contatti.html?servizio=sito" data-i18n="cta.quote">Richiedi un preventivo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Site.page({
+  id: "siti",
+  title: { it: "Siti web — Simone Mulonia", en: "Websites — Simone Mulonia" },
+  en: {
+    "h.title": "Websites",
+    "h.intro": "For a business, a professional, a personal project, an event or an association. Whatever your idea, I build the site it needs: fast, clear and easy to update.",
+    "h.free": "Free quote", "h.launch": "Launch prices for the first clients", "cta.quote": "Get a quote",
+    "ty.title": "A website for every idea.", "ty.lead": "You don't need a company. You need to know what you want to achieve: I'll take care of the rest.",
+    "ty.1t": "Businesses and shops", "ty.1d": "Opening hours, products, map and an easy way to get in touch.",
+    "ty.2t": "Professionals", "ty.2d": "Services, clear prices and appointment booking.",
+    "ty.3t": "Portfolio and CV", "ty.3d": "Your work on display, for clients or job applications.",
+    "ty.4t": "Restaurants, bars and ice cream shops", "ty.4d": "Always up-to-date menu, order and pick up, loyalty card.",
+    "ty.5t": "B&Bs and holiday homes", "ty.5d": "Rooms, area and direct bookings with no commission.",
+    "ty.6t": "Events and weddings", "ty.6d": "Schedule, RSVPs and photos to share.",
+    "ty.7t": "Associations and sports clubs", "ty.7d": "Calendar, sign-ups and news for members.",
+    "ty.8t": "Small online shops", "ty.8d": "A few products, simple payments, no expensive subscriptions.",
+    "p.title": "How a website comes to life, step by step.", "p.lead": "The steps are the same for every project. Here you follow them with the example of a photo studio's website.",
+    "s1.t": "Goal", "s1.d": "First I figure out what the site has to do. Introduce you, show your work, get enquiries, sell: every later choice depends on this answer.",
+    "s1.q": "What should the site do?", "s1.g1": "Introduce who you are", "s1.g2": "Show your work", "s1.g3": "Get enquiries", "s1.g4": "Handle bookings", "s1.g5": "Sell online", "s1.g6": "Tell the story of an event",
+    "s1.c": "In the example: show the work and get quote requests",
+    "s2.t": "Free draft", "s2.d": "I prepare a first layout of the page, free and with no commitment. You see right away where the headline, photos and buttons will go, before spending a cent.",
+    "s2.c1": "Free", "s2.c2": "No commitment",
+    "s3.t": "Copy and photos", "s3.d": "I write the copy with the visitor in mind: what they'll find, why choose you, what to do next. You review it and send your best photos. If you have none, I'll suggest how to get them.",
+    "s3.h": "Candid wedding photos, no stiff poses.", "s3.sub": "I tell the story of your day as you lived it.", "s3.btn": "Check availability", "s3.p1": "Ceremony", "s3.p2": "Portraits", "s3.p3": "Party",
+    "s4.t": "Development", "s4.d": "I build the site by hand, light and fast, and test it on desktop and mobile. I add the features it needs: here a gallery and a form to check availability for a date.",
+    "s4.d1": "Date: 6 June",
+    "s5.t": "Live", "s5.d": "I publish the site on your own domain, registered in your name, and prepare it to be found on Google with the right searches.",
+    "s5.q": "Google search: candid wedding photographer", "s5.st": "Studio Lumen: candid wedding photos", "s5.sd": "I tell the story of your day as you lived it. See the work and check availability for your date.",
+    "s5.c1": "Secure connection", "s5.c2": "Fast on mobile", "s5.c3": "Ready for Google",
+    "s6.t": "Maintenance", "s6.d": "After delivery the site isn't left alone. If you want, I update copy, photos and prices when needed and check everything works. Or just call me when you need me.",
+    "s6.m": "Monthly check", "s6.l1": "Full site backup", "s6.l2": "New gallery published", "s6.l3": "Available dates updated", "s6.l4": "Speed and security checked", "s6.c": "Optional, cancel any time",
+    "d.title": "The demos, ready to use.", "d.lead": "Two complete websites for different businesses. Pick one, try the features and switch to the phone view.",
+    "d.pick": "Choose the demo", "d.t1": "Ice cream shop", "d.s1": "order and pick up, loyalty card", "d.t2": "B&B", "d.s2": "rooms and WhatsApp booking",
+    "dev.label": "Device", "dev.desktop": "Desktop", "dev.phone": "Phone", "dev.newTab": "Open in a new tab", "d.note": "Fictional businesses, real code.",
+    "g.title": "Mini-game: Memory", "g.lead": "Every project needs a different feature. Match each one to its feature in as few moves as possible.",
+    "g.moves": "Moves", "g.pairs": "Pairs", "g.foot": "These are the features I add most often to these kinds of websites.",
+    "q.title": "Got an idea for a website?", "q.text": "Tell me in a couple of lines, even if it's still fuzzy. I'll make a free draft before we talk about prices."
+  },
+  str: {
+    it: {
+      pairs: [["B&B", "Prenotazione diretta"], ["Ristorante", "Menù digitale con QR"], ["Fotografo", "Galleria dei lavori"], ["Gelateria", "Ordina e ritira"], ["Associazione", "Calendario eventi"], ["Professionista", "Appuntamenti online"]],
+      biz: "Progetto", feat: "Funzione",
+      startTitle: "Pronto?", startText: "Gira due carte alla volta: un progetto e la funzione che gli serve.", start: "Gioca",
+      win: "Tutte le coppie!", winText: (m) => `Completato in ${m} mosse. Il minimo possibile è 6.`, again: "Gioca ancora",
+      cardAria: (n) => `Carta ${n}, coperta`
+    },
+    en: {
+      pairs: [["B&B", "Direct booking"], ["Restaurant", "QR digital menu"], ["Photographer", "Work gallery"], ["Ice cream shop", "Order and pick up"], ["Association", "Events calendar"], ["Professional", "Online appointments"]],
+      biz: "Project", feat: "Feature",
+      startTitle: "Ready?", startText: "Flip two cards at a time: a project and the feature it needs.", start: "Play",
+      win: "All pairs found!", winText: (m) => `Done in ${m} moves. The minimum is 6.`, again: "Play again",
+      cardAria: (n) => `Card ${n}, face down`
+    }
+  },
+  init(S) {
+    S.stepper(document.getElementById("process"), { quoteHref: "contatti.html?servizio=sito" });
+    S.preview(document.querySelector(".preview"));
+
+    /* ---------- Memory ---------- */
+    const grid = document.getElementById("memory");
+    const overlay = document.getElementById("memOverlay");
+    let deck = [], open = [], moves = 0, found = 0, lock = false, state = "start";
+
+    function overlayTexts() {
+      const tt = document.getElementById("memOverTitle"), tx = document.getElementById("memOverText"), bt = document.getElementById("memStart");
+      if (state === "start") { tt.textContent = S.t("startTitle"); tx.textContent = S.t("startText"); bt.textContent = S.t("start"); }
+      if (state === "win") { tt.textContent = S.t("win"); tx.textContent = S.t("winText")(moves); bt.textContent = S.t("again"); }
+    }
+    function build() {
+      deck = [];
+      for (let p = 0; p < 6; p++) deck.push({ p, kind: "biz" }, { p, kind: "feat" });
+      for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+      grid.innerHTML = deck.map((c, i) => `<button class="mcard" type="button" data-i="${i}"><span class="face-b" aria-hidden="true">?</span><span class="face-f ${c.kind}"></span></button>`).join("");
+      open = []; moves = 0; found = 0; lock = false;
+      paint(); hud();
+    }
+    function paint() {
+      const pairs = S.t("pairs");
+      grid.querySelectorAll(".mcard").forEach((b, i) => {
+        const c = deck[i], txt = pairs[c.p][c.kind === "biz" ? 0 : 1];
+        b.querySelector(".face-f").innerHTML = `<span><small>${S.esc(c.kind === "biz" ? S.t("biz") : S.t("feat"))}</small>${S.esc(txt)}</span>`;
+        const visible = b.classList.contains("is-open") || b.classList.contains("is-done");
+        b.setAttribute("aria-label", visible ? txt : S.t("cardAria")(i + 1));
+      });
+    }
+    function hud() { document.getElementById("moves").textContent = moves; document.getElementById("pairs").textContent = found; }
+    grid.addEventListener("click", (e) => {
+      const b = e.target.closest(".mcard");
+      if (!b || lock || b.classList.contains("is-open") || b.classList.contains("is-done")) return;
+      b.classList.add("is-open"); open.push(b); paint();
+      if (open.length < 2) return;
+      moves++; hud();
+      const [a, c] = open.map(x => deck[Number(x.dataset.i)]);
+      if (a.p === c.p && a.kind !== c.kind) {
+        open.forEach(x => { x.classList.remove("is-open"); x.classList.add("is-done"); });
+        S.burstAt(open[1], 10, ["#22A45D", "#F2BE00"]);
+        open = []; found++; hud(); paint();
+        if (found === 6) setTimeout(() => { state = "win"; overlayTexts(); overlay.hidden = false; S.burstAt(overlay, 40); S.unlock("memory"); }, 600);
+      } else {
+        lock = true;
+        open.forEach(x => x.classList.add("is-wrong"));
+        setTimeout(() => { open.forEach(x => x.classList.remove("is-open", "is-wrong")); open = []; lock = false; paint(); }, 850);
+      }
+    });
+    document.getElementById("memStart").addEventListener("click", () => { build(); state = "play"; overlay.hidden = true; grid.querySelector(".mcard").focus(); });
+    build(); overlayTexts();
+    S.onLang(() => { paint(); overlayTexts(); });
+  }
+});
+</script>
+</body>
+</html>

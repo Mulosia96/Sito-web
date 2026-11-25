@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Verza — Nutrizionista a Milano Isola</title>
+<meta name="description" content="Biologa nutrizionista a Isola, Milano. Piani alimentari su misura, in studio o online.">
+<link rel="stylesheet" href="../../assets/fonts/studio-verza.css">
+<style>
+  :root {
+    --bg: #F4F8EE;
+    --ink: #22301F;
+    --ink-soft: #586653;
+    --verza: #4E7A3A;
+    --leaf: #B8D78A;
+    --beet: #8C2F4B;
+    --grain: #E9C46A;
+    --line: #D6E2CB;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Figtree", system-ui, sans-serif; font-size: 1.1rem; line-height: 1.6; }
+  h1, h2, h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.1; margin: 0; }
+  a { color: var(--verza); }
+  :focus-visible { outline: 3px solid var(--beet); outline-offset: 3px; }
+  .demo-note { background: var(--ink); color: var(--bg); text-align: center; font-size: .85rem; padding: .45rem 1rem; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
+  .logo { font-family: "Young Serif", serif; font-size: 1.35rem; color: var(--ink); text-decoration: none; }
+  .logo span { color: var(--verza); }
+  .btn { display: inline-block; background: var(--beet); color: #fff; font-weight: 700; padding: .8rem 1.4rem; border-radius: 999px; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  .btn:hover { background: #73223B; }
+  .btn-small { padding: .55rem 1.1rem; font-size: .95rem; }
+
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; padding: clamp(2rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 6rem); }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin-bottom: 1.25rem; }
+  .hero p { font-size: 1.2rem; color: var(--ink-soft); max-width: 30rem; margin: 0 0 2rem; }
+  .meta { margin-top: 1.5rem; font-size: .95rem; color: var(--ink-soft); }
+
+  /* Il piatto */
+  .plate { position: relative; max-width: 420px; justify-self: center; width: 100%; }
+  .plate svg { width: 100%; height: auto; display: block; }
+  .plate figcaption { text-align: center; font-size: .9rem; color: var(--ink-soft); margin-top: .75rem; }
+  .slice { transition: transform .35s cubic-bezier(.34,1.56,.64,1); transform-origin: 200px 200px; cursor: default; }
+  .slice:hover { transform: scale(1.04); }
+
+  section { padding: clamp(3rem, 8vw, 5.5rem) 0; }
+  h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+  .lead { color: var(--ink-soft); max-width: 36rem; margin: 0 0 2.5rem; }
+
+  .services { background: #fff; }
+  .price-list { list-style: none; margin: 0; padding: 0; }
+  .price-list li { display: grid; grid-template-columns: 1fr auto; gap: .25rem 2rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .price-list li:first-child { border-top: 1px solid var(--line); }
+  .price-list h3 { font-size: 1.45rem; }
+  .price-list p { margin: 0; color: var(--ink-soft); grid-column: 1; max-width: 34rem; }
+  .price-list .amount { grid-row: 1 / span 2; grid-column: 2; font-family: "Young Serif", serif; font-size: 1.8rem; color: var(--verza); align-self: center; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; counter-reset: s; }
+  .steps li { counter-increment: s; border-top: 3px solid var(--verza); padding-top: 1rem; }
+  .steps li::before { content: counter(s); font-family: "Young Serif", serif; font-size: 2.6rem; color: var(--leaf); display: block; line-height: 1; margin-bottom: .5rem; }
+  .steps h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+  .steps p { margin: 0; color: var(--ink-soft); }
+
+  /* Prenotazione */
+  .booking { background: var(--verza); color: #fff; }
+  .booking h2 { color: #fff; }
+  .booking .lead { color: #DCEACB; }
+  .booker { background: var(--bg); color: var(--ink); border-radius: 22px; padding: clamp(1.25rem, 3vw, 2rem); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .booker h3 { font-size: 1.15rem; font-family: "Figtree", sans-serif; font-weight: 700; margin-bottom: .75rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip { font: inherit; font-size: .95rem; padding: .55rem .9rem; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; text-align: center; }
+  .chip:hover { border-color: var(--verza); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip:disabled { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
+  .chip small { display: block; font-size: .78rem; opacity: .75; }
+  .type-row { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+  .summary { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .summary p { margin: 0; }
+  .summary .btn:disabled { background: #B9B9B9; cursor: not-allowed; }
+  .confirm { grid-column: 1 / -1; background: var(--leaf); border-radius: 14px; padding: 1rem 1.25rem; margin: 0; }
+
+  .where .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .where dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.5rem; }
+  .where dt { font-weight: 700; }
+  .where dd { margin: 0; color: var(--ink-soft); }
+
+  footer { padding: 2.5rem 0; font-size: .9rem; color: var(--ink-soft); border-top: 1px solid var(--line); }
+
+  @media (max-width: 800px) {
+    .hero, .booker, .where .wrap { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .plate { max-width: 300px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .slice { transition: none; } }
+</style>
+</head>
+<body>
+<div class="demo-note">Sito dimostrativo: studio, nomi e contatti sono di fantasia.</div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">Studio <span>Verza</span></a>
+    <a class="btn btn-small" href="#prenota">Prenota</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Mangiare bene, senza diete impossibili.</h1>
+      <p>Sono una biologa nutrizionista a Isola, Milano. Costruisco piani alimentari attorno alle tue giornate vere: pranzi in ufficio, cene fuori, allenamenti.</p>
+      <a class="btn" href="#prenota">Prenota la prima visita</a>
+      <p class="meta">In studio o in videochiamata. Prima visita 90 €.</p>
+    </div>
+    <figure class="plate">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Piatto diviso in metà verdure, un quarto proteine e un quarto cereali integrali">
+        <circle cx="200" cy="200" r="196" fill="#fff" stroke="#D6E2CB" stroke-width="4"/>
+        <circle cx="200" cy="200" r="160" fill="#F4F8EE"/>
+        <g class="slice"><path d="M200 200 L200 48 A152 152 0 0 0 200 352 Z" fill="#B8D78A"/><text x="128" y="206" font-family="Figtree" font-weight="700" font-size="20" fill="#22301F" text-anchor="middle">Verdure</text><text x="128" y="230" font-family="Figtree" font-size="15" fill="#22301F" text-anchor="middle">metà piatto</text></g>
+        <g class="slice"><path d="M204 196 L204 48 A152 152 0 0 1 352 196 Z" fill="#E9C46A"/><text x="268" y="146" font-family="Figtree" font-weight="700" font-size="18" fill="#22301F" text-anchor="middle">Cereali</text><text x="268" y="168" font-family="Figtree" font-size="14" fill="#22301F" text-anchor="middle">integrali</text></g>
+        <g class="slice"><path d="M204 204 L352 204 A152 152 0 0 1 204 352 Z" fill="#8C2F4B"/><text x="268" y="270" font-family="Figtree" font-weight="700" font-size="18" fill="#fff" text-anchor="middle">Proteine</text></g>
+      </svg>
+      <figcaption>Il punto di partenza: il piatto bilanciato. Poi lo adattiamo a te.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section class="services">
+  <div class="wrap">
+    <h2>Visite e prezzi</h2>
+    <p class="lead">Gli stessi prezzi valgono in studio e online. Ricevi sempre fattura detraibile come spesa sanitaria.</p>
+    <ul class="price-list">
+      <li><h3>Prima visita</h3><p>60 minuti: abitudini, esami, misure. Ricevi il piano alimentare entro 5 giorni.</p><span class="amount">90 €</span></li>
+      <li><h3>Controllo</h3><p>30 minuti per vedere come va e correggere quello che non funziona.</p><span class="amount">50 €</span></li>
+      <li><h3>Percorso di 3 mesi</h3><p>Prima visita, 3 controlli e messaggi su WhatsApp tra un incontro e l'altro.</p><span class="amount">220 €</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Come funziona</h2>
+    <p class="lead">Niente liste di cibi vietati. Si parte da quello che mangi già.</p>
+    <ol class="steps">
+      <li><h3>Ci conosciamo</h3><p>Mi racconti orari, gusti e obiettivi. Porta gli esami del sangue recenti, se li hai.</p></li>
+      <li><h3>Ricevi il piano</h3><p>Menù settimanali, lista della spesa e alternative per quando mangi fuori.</p></li>
+      <li><h3>Lo aggiustiamo</h3><p>Ai controlli vediamo cosa è stato facile e cosa no, e cambiamo di conseguenza.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="prenota" class="booking">
+  <div class="wrap">
+    <h2>Prenota la prima visita</h2>
+    <p class="lead">Scegli giorno e orario. Ti confermo l'appuntamento con un messaggio entro qualche ora.</p>
+    <div class="booker">
+      <div>
+        <h3>Dove</h3>
+        <div class="type-row chips" id="types">
+          <button class="chip" type="button" aria-pressed="true" data-type="In studio">In studio</button>
+          <button class="chip" type="button" aria-pressed="false" data-type="Online">Online</button>
+        </div>
+        <h3>Giorno</h3>
+        <div class="chips" id="days"></div>
+      </div>
+      <div>
+        <h3>Orario</h3>
+        <div class="chips" id="times"><p style="margin:0;color:var(--ink-soft)">Scegli prima un giorno.</p></div>
+      </div>
+      <div class="summary">
+        <p id="summary">Nessun orario scelto.</p>
+        <button class="btn" id="confirm" type="button" disabled>Invia la richiesta</button>
+      </div>
+      <p class="confirm" id="done" hidden role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="where">
+  <div class="wrap">
+    <div>
+      <h2>Dove trovarmi</h2>
+      <p class="lead">Lo studio è al piano terra, accessibile anche in carrozzina.</p>
+    </div>
+    <dl>
+      <dt>Zona</dt><dd>Isola, Milano</dd>
+      <dt>Metro</dt><dd>M5 Isola, 3 minuti a piedi. M2 e M5 Garibaldi, 8 minuti.</dd>
+      <dt>Orari</dt><dd>Lunedì–venerdì, 9–19. Sabato mattina su richiesta.</dd>
+      <dt>Contatti</dt><dd>+39 000 000 0000<br>studio@esempio.it</dd>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Studio Verza, biologa nutrizionista. Iscrizione all'Ordine dei Biologi n. XXXXX. P.IVA 00000000000. <a href="#">Privacy</a></div>
+</footer>
+
+<script>
+  const dayBox = document.getElementById("days");
+  const timeBox = document.getElementById("times");
+  const summary = document.getElementById("summary");
+  const confirmBtn = document.getElementById("confirm");
+  const done = document.getElementById("done");
+  const SLOTS = ["9:00", "10:30", "12:00", "14:30", "16:00", "17:30"];
+  const state = { type: "In studio", day: null, time: null };
+
+  // Prossimi 6 giorni lavorativi a partire da domani
+  const days = [];
+  const d = new Date();
+  while (days.length < 6) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() !== 0 && d.getDay() !== 6) days.push(new Date(d));
+  }
+
+  // Orari "occupati" finti ma stabili per giorno, così la demo sembra reale
+  const busy = (day, i) => (day.getDate() * 7 + i * 3) % 5 === 0;
+
+  function press(group, btn) {
+    group.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  }
+
+  function render() {
+    if (state.day && state.time) {
+      const label = state.day.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+      summary.textContent = `${state.type}, ${label} alle ${state.time}`;
+      confirmBtn.disabled = false;
+    } else {
+      summary.textContent = "Nessun orario scelto.";
+      confirmBtn.disabled = true;
+    }
+  }
+
+  document.getElementById("types").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    state.type = b.dataset.type; press(e.currentTarget, b); render();
+  });
+
+  days.forEach((day) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `${day.toLocaleDateString("it-IT", { weekday: "short" })}<small>${day.toLocaleDateString("it-IT", { day: "numeric", month: "short" })}</small>`;
+    b.addEventListener("click", () => {
+      state.day = day; state.time = null; press(dayBox, b);
+      timeBox.innerHTML = "";
+      SLOTS.forEach((t, i) => {
+        const s = document.createElement("button");
+        s.type = "button"; s.className = "chip"; s.textContent = t; s.setAttribute("aria-pressed", "false");
+        if (busy(day, i)) { s.disabled = true; s.title = "Già prenotato"; }
+        s.addEventListener("click", () => { state.time = t; press(timeBox, s); render(); });
+        timeBox.append(s);
+      });
+      render();
+    });
+    dayBox.append(b);
+  });
+
+  confirmBtn.addEventListener("click", () => {
+    done.textContent = `Richiesta inviata: ${summary.textContent}. Nel sito reale arriva una notifica allo studio e una email di conferma a te.`;
+    done.hidden = false;
+  });
+</script>
+</body>
+</html>

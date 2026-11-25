@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Script e automazioni — Simone Mulonia</title>
+<meta name="description" content="Operazioni ripetitive su Excel, Google Sheets, file e dati trasformate in uno script che lavora al posto tuo.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://simonemulonia.netlify.app/automazioni.html">
+<meta property="og:title" content="Script e automazioni — Simone Mulonia">
+<meta property="og:description" content="Operazioni ripetitive su Excel, Google Sheets, file e dati trasformate in uno script che lavora al posto tuo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simone Mulonia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://simonemulonia.netlify.app/automazioni.html">
+<meta property="og:image" content="https://simonemulonia.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simone Mulonia: siti web con la testa del marketing. Quattro tasti colorati A, B, X e Y come su un gamepad.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/site.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+  .tasks li { display: flex; justify-content: space-between; gap: 1rem; font-size: .92rem; font-weight: 600; border-bottom: 1px dashed var(--rule); padding-bottom: .4rem; }
+  .tasks li span:last-child { font-family: var(--mono); color: var(--b); white-space: nowrap; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; }
+  .total .big-num { color: var(--b); }
+  .steps-ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; font-size: .95rem; }
+  .steps-ol code { font-family: var(--mono); font-size: .85em; background: var(--plastic); padding: .05rem .35rem; border-radius: 4px; }
+  .calc input[type="range"] { width: 100%; accent-color: var(--purple); }
+  .calc output { font-family: var(--pixel); font-weight: 600; }
+
+  /* Report vendite */
+  .rep-out { display: grid; gap: 1rem; margin-top: 1.25rem; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+  .kpi { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: .8rem 1rem; animation: rise .5s var(--spring) both; }
+  .kpi:nth-child(2) { animation-delay: .1s; } .kpi:nth-child(3) { animation-delay: .2s; }
+  .kpi small { display: block; color: var(--ink-soft); font-weight: 700; font-size: .82rem; }
+  .kpi b { font-family: var(--pixel); font-weight: 600; font-size: 1.6rem; line-height: 1.2; }
+  .rep-mail { margin: 0; background: #fff; border: 2px dashed var(--ink); border-radius: 14px; padding: 1rem 1.1rem; font-family: var(--font); font-size: .98rem; white-space: pre-wrap; }
+  @media (max-width: 640px) { .kpis { grid-template-columns: 1fr; } }
+
+  /* Tu contro lo script */
+  .emails { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
+  .em { font: inherit; font-family: var(--mono); font-size: clamp(.72rem, 1.4vw, .88rem); text-align: left; padding: .7rem .75rem; border-radius: 10px; border: 2px solid #3A3760; background: rgba(255, 255, 255, .05); color: #E7E6F2; cursor: var(--cur-hand); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .em:hover:not(:disabled) { border-color: var(--y); }
+  .em.hit { border-color: var(--a); background: rgba(34, 164, 93, .22); text-decoration: line-through; }
+  .em.miss { border-color: var(--b); background: rgba(229, 72, 77, .2); animation: shake .35s; }
+  .em.reveal { border-color: var(--y); border-style: dashed; }
+  @keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+  .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 auto 1.2rem; max-width: 26rem; text-align: center; }
+  .versus div { background: rgba(255, 255, 255, .08); border-radius: 12px; padding: .8rem; }
+  .versus b { display: block; font-family: var(--pixel); font-size: 1.5rem; color: var(--y); }
+  @media (max-width: 640px) { .emails { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero" style="--c: var(--y)">
+    <div class="wrap ph-grid">
+      <span class="face big dark" aria-hidden="true" style="view-transition-name: key-y">Y</span>
+      <div>
+        <h1 data-i18n="h.title">Script e automazioni</h1>
+        <p class="intro" data-i18n="h.intro">Copiare dati tra file Excel, pulire liste, rinominare documenti, preparare lo stesso report ogni settimana. Se è ripetitivo, uno script può farlo al posto tuo in pochi secondi.</p>
+      </div>
+      <div class="ph-price">
+        <span class="free" data-i18n="h.free">Preventivo gratuito</span>
+        <span class="launch" data-i18n="h.launch">Prezzi di lancio per i primi clienti</span>
+        <a class="btn btn-primary" href="contatti.html?servizio=script" data-i18n="cta.quote">Richiedi un preventivo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="processo" data-sub="process" data-sub-color="var(--y)" style="--c: var(--y)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="process" data-pxcolor="#23213A" aria-hidden="true"></svg></span><h2 data-i18n="p.title">Da due ore a un doppio clic.</h2></div>
+        <p data-i18n="p.lead">Esempio: una catena di tre negozi unisce ogni lunedì i contatti dei clienti in un unico file. A mano ci vogliono due ore.</p>
+      </div>
+
+      <div class="process" id="process" style="--c: var(--y)">
+        <ol class="steps-bar"></ol>
+        <div class="stage">
+          <div class="stage-bar" aria-hidden="true"><span></span><span></span><span></span><div class="stage-url"></div></div>
+          <div class="stage-body" aria-live="polite"></div>
+        </div>
+        <div class="step-info">
+          <p class="step-count"></p>
+          <h3></h3>
+          <p class="step-desc"></p>
+          <div class="step-nav"></div>
+        </div>
+
+        <div class="step-src">
+          <div data-step data-url="lunedì, ore 9:00">
+            <span class="s-title" data-i18n="s1.t">Capisco il processo</span>
+            <span class="s-desc" data-i18n="s1.d">Mi fai vedere come lavori oggi, passo per passo, anche in videochiamata. Annoto ogni operazione e quanto tempo richiede: è da lì che si capisce cosa conviene automatizzare.</span>
+            <div class="s-visual">
+              <span class="label-ui" data-i18n="s1.ex">Esempio: il lunedì di un ufficio</span>
+              <div class="card-ui stack">
+                <ul class="tasks">
+                  <li><span data-i18n="s1.l1">Scarico i file Excel dei 3 negozi</span><span>15 min</span></li>
+                  <li><span data-i18n="s1.l2">Copio i contatti in un unico foglio</span><span>40 min</span></li>
+                  <li><span data-i18n="s1.l3">Tolgo i doppioni e correggo le email</span><span>45 min</span></li>
+                  <li><span data-i18n="s1.l4">Preparo il riepilogo e lo invio</span><span>20 min</span></li>
+                </ul>
+                <div class="total"><span data-i18n="s1.tot">Ogni settimana</span><span class="big-num">2 h</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div data-step data-url="pulisci_contatti.py">
+            <span class="s-title" data-i18n="s2.t">Scrivo lo script</span>
+            <span class="s-desc" data-i18n="s2.d">Scrivo un programma corto e leggibile, di solito in Python o direttamente in Google Sheets. Fa le stesse cose che facevi tu, nello stesso ordine, senza stancarsi e senza errori di distrazione.</span>
+            <div class="s-visual">
+              <pre class="code-ui" data-typing>import pandas as pd
+from pathlib import Path
+
+file = Path("export").glob("*.xlsx")
+dati = pd.concat(pd.read_excel(f) for f in file)
+dati["email"] = dati["email"].str.strip().str.lower()
+dati = dati.drop_duplicates("email")
+dati.to_excel("risultati/contatti_puliti.xlsx")
+print(f"Fatto: {len(dati)} contatti")</pre>
+            </div>
+          </div>
+
+          <div data-step data-url="terminale">
+            <span class="s-title" data-i18n="s3.t">Lo provo sui tuoi dati</span>
+            <span class="s-desc" data-i18n="s3.d">Lo faccio girare su una copia dei tuoi file veri e confronto il risultato con quello fatto a mano. Se qualcosa non torna, lo correggo prima della consegna.</span>
+            <div class="s-visual">
+              <span class="label-ui" data-i18n="s3.ex">Esempio di esecuzione</span>
+              <pre class="code-ui"><span class="cm">$ python pulisci_contatti.py</span>
+<span data-i18n="s3.o1">Letti 3 file: milano.xlsx, vasto.xlsx, reggio.xlsx</span>
+<span data-i18n="s3.o2">1.248 righe trovate</span>
+<span data-i18n="s3.o3">87 doppioni rimossi, 12 email da controllare</span>
+<span class="ok" data-i18n="s3.o4">Fatto: 1.161 contatti in 4,2 secondi</span></pre>
+              <span class="chip-ui good" data-i18n="s3.c">Risultato identico a quello fatto a mano</span>
+            </div>
+          </div>
+
+          <div data-step data-url="LEGGIMI.txt">
+            <span class="s-title" data-i18n="s4.t">Consegna con istruzioni</span>
+            <span class="s-desc" data-i18n="s4.d">Ricevi lo script pronto da usare e istruzioni brevi, scritte per chi non programma. Te lo mostro in una videochiamata e resto disponibile se cambia qualcosa nei file.</span>
+            <div class="s-visual">
+              <div class="card-ui stack">
+                <b data-i18n="s4.h">Come si usa</b>
+                <ol class="steps-ol">
+                  <li data-i18n="s4.l1">Metti i file Excel dei negozi nella cartella <code>export</code>.</li>
+                  <li data-i18n="s4.l2">Fai doppio clic su <code>avvia.bat</code>.</li>
+                  <li data-i18n="s4.l3">Apri <code>contatti_puliti.xlsx</code> nella cartella <code>risultati</code>.</li>
+                </ol>
+              </div>
+              <span class="chip-ui info" data-i18n="s4.c">Videochiamata di 15 minuti per mostrartelo</span>
+            </div>
+          </div>
+
+          <div data-step data-url="calcolatore">
+            <span class="s-title" data-i18n="s5.t">Il tempo che recuperi</span>
+            <span class="s-desc" data-i18n="s5.d">Qui sotto puoi fare il conto per il tuo caso: sposta il cursore sui minuti che spendi ogni settimana in un'attività ripetitiva.</span>
+            <div class="s-visual">
+              <div class="card-ui stack calc">
+                <label class="label-ui" for="calcRange"><span data-i18n="s5.l">Minuti a settimana spesi oggi:</span> <output class="calc-min">120</output></label>
+                <input type="range" id="calcRange" class="calc-range" min="15" max="600" step="15" value="120">
+                <div class="total"><span data-i18n="s5.y">Ore recuperate in un anno</span><span class="big-num calc-hours">96</span></div>
+                <span class="label-ui calc-days"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-tint" id="demo" data-sub="demo" data-sub-color="var(--y)" style="--c: var(--y)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="demo" data-pxcolor="#23213A" aria-hidden="true"></svg></span><h2 data-i18n="d.title">Le demo: provale con i tuoi dati.</h2></div>
+        <p data-i18n="d.lead">Due automazioni che funzionano davvero, qui nel browser. Usa i dati di esempio o incolla i tuoi: non escono dal tuo computer.</p>
+      </div>
+      <div class="demo-stack">
+      <div class="demo-box widget" id="rep">
+        <h3 data-i18n="rp.title">Il report vendite che si scrive da solo</h3>
+        <p data-i18n="rp.lead">Ogni lunedì qualcuno somma le vendite della settimana e scrive il riepilogo per il titolare. Qui lo fa lo script: premi il pulsante, poi prova a cambiare i numeri.</p>
+        <label class="sr-only" for="repIn" data-i18n="rp.label">Vendite della settimana</label>
+        <textarea id="repIn" spellcheck="false" style="min-height:9rem"></textarea>
+        <div class="actions-row">
+          <button class="btn btn-primary btn-sm" type="button" id="repRun" data-i18n="rp.run">Genera il report</button>
+          <button class="btn btn-light btn-sm" type="button" id="repCopy" hidden data-i18n="rp.copy">Copia il testo dell'email</button>
+        </div>
+        <div class="rep-out" id="repOut" hidden>
+          <div class="kpis" id="repKpis"></div>
+          <div class="card-ui stack"><span class="label-ui" data-i18n="rp.byShop">Incasso per negozio</span><div class="bar-chart" id="repChart"></div></div>
+          <pre class="rep-mail" id="repMail"></pre>
+        </div>
+      </div>
+
+      <div class="demo-box widget" id="csv">
+        <h3 data-i18n="cl.title">Lista contatti in ordine</h3>
+        <p data-i18n="cl.lead">Incolla una lista disordinata. Lo strumento sistema maiuscole e spazi, controlla le email, uniforma i telefoni e toglie i doppioni, poi ti fa scaricare il file per Excel. I nomi sono di fantasia.</p>
+        <label class="sr-only" for="csvIn" data-i18n="csv.label">Lista da pulire</label>
+        <textarea id="csvIn" spellcheck="false"></textarea>
+        <div class="actions-row">
+          <button class="btn btn-primary btn-sm" type="button" id="csvRun" data-i18n="csv.run">Pulisci la lista</button>
+          <button class="btn btn-light btn-sm" type="button" id="csvReset" data-i18n="csv.reset">Ripristina l'esempio</button>
+        </div>
+        <div class="csv-stats" id="csvStats"></div>
+        <div class="table-wrap" id="csvTableWrap" hidden>
+          <table class="csv-table">
+            <thead><tr><th data-i18n="csv.h1">Nome</th><th data-i18n="csv.h2">Email</th><th data-i18n="csv.h3">Telefono</th><th data-i18n="csv.h4">Esito</th></tr></thead>
+            <tbody id="csvBody"></tbody>
+          </table>
+        </div>
+        <div class="actions-row"><button class="btn btn-primary btn-sm" type="button" id="csvDownload" hidden data-i18n="csv.download">Scarica il file per Excel</button></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-dark" id="gioco" data-sub="game" data-sub-color="var(--y)" style="--c: var(--y)">
+    <div class="wrap">
+      <div class="game-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="game" data-pxcolor="#23213A" aria-hidden="true"></svg></span><h2 class="h2" data-i18n="g.title">Minigioco: Tu contro lo script</h2></div>
+        <p data-i18n="g.text">Nella lista ci sono 5 email sbagliate. Trovale tutte prima che scada il tempo, poi guarda quanto ci mette lo script.</p>
+      </div>
+      <div class="arcade">
+        <div class="arcade-hud">
+          <span class="title">VS SCRIPT</span>
+          <span class="stat"><span data-i18n="g.time">Tempo</span>: <span id="vsTime">20,0</span></span>
+          <span class="stat"><span data-i18n="g.found">Trovate</span>: <span id="vsFound">0</span>/5</span>
+          <span class="stat"><span data-i18n="g.err">Errori</span>: <span id="vsErr">0</span></span>
+        </div>
+        <div class="arcade-screen">
+          <div class="emails" id="vsList"></div>
+          <div class="arcade-overlay" id="vsOverlay">
+            <div>
+              <strong id="vsOverTitle"></strong>
+              <div class="versus" id="vsVersus" hidden></div>
+              <p id="vsOverText"></p>
+              <button class="btn btn-yellow" id="vsStart" type="button"></button>
+            </div>
+          </div>
+        </div>
+        <p class="arcade-foot" data-i18n="g.foot">Trovale tutte senza errori per sbloccare l'obiettivo <b>Mano svelta</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-clear" id="preventivo" data-sub="quote" data-sub-color="var(--y)">
+    <div class="wrap">
+      <div class="quote-band dark-text" style="--c: var(--y)">
+        <div>
+          <h2 data-i18n="q.title">Cosa ripeti ogni settimana?</h2>
+          <p data-i18n="q.text">Raccontami il lavoro che vorresti toglierti di dosso. Ti dico se si può automatizzare e quanto tempo recuperi.</p>
+        </div>
+        <a class="btn btn-primary" href="contatti.html?servizio=script" data-i18n="cta.quote">Richiedi un preventivo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Site.page({
+  id: "automazioni",
+  title: { it: "Script e automazioni — Simone Mulonia", en: "Scripts and automations — Simone Mulonia" },
+  en: {
+    "h.title": "Scripts and automations",
+    "h.intro": "Copying data between Excel files, cleaning lists, renaming documents, preparing the same report every week. If it's repetitive, a script can do it for you in seconds.",
+    "h.free": "Free quote", "h.launch": "Launch prices for the first clients", "cta.quote": "Get a quote",
+    "rp.title": "The sales report that writes itself", "rp.lead": "Every Monday someone adds up the week's sales and writes a summary for the owner. Here the script does it: press the button, then try changing the numbers.",
+    "rp.label": "This week's sales", "rp.run": "Generate the report", "rp.copy": "Copy the email text", "rp.byShop": "Revenue by shop",
+    "cl.title": "A clean contact list", "cl.lead": "Paste a messy list. The tool fixes capitals and spaces, checks emails, unifies phone numbers and removes duplicates, then lets you download the Excel file. The names are fictional.",
+    "p.title": "From two hours to a double click.", "p.lead": "Example: a chain of three shops merges customer contacts into one file every Monday. By hand it takes two hours.",
+    "s1.t": "Understand the process", "s1.d": "You show me how you work today, step by step, even over a video call. I note every task and how long it takes: that's how we see what's worth automating.",
+    "s1.ex": "Example: an office's Monday", "s1.l1": "Download Excel files from 3 shops", "s1.l2": "Copy contacts into one sheet", "s1.l3": "Remove duplicates and fix emails", "s1.l4": "Prepare and send the summary", "s1.tot": "Every week",
+    "s2.t": "Write the script", "s2.d": "I write a short, readable program, usually in Python or right inside Google Sheets. It does what you did, in the same order, without getting tired or making careless mistakes.",
+    "s3.t": "Test it on your data", "s3.d": "I run it on a copy of your real files and compare the result with the manual one. If something doesn't match, I fix it before delivery.",
+    "s3.ex": "Example run", "s3.o1": "Read 3 files: milano.xlsx, vasto.xlsx, reggio.xlsx", "s3.o2": "1,248 rows found", "s3.o3": "87 duplicates removed, 12 emails to check", "s3.o4": "Done: 1,161 contacts in 4.2 seconds", "s3.c": "Same result as the manual process",
+    "s4.t": "Delivery with instructions", "s4.d": "You get the script ready to use and short instructions written for non-programmers. I show it to you on a video call and I'm available if your files change.",
+    "s4.h": "How to use it", "s4.l1": "Put the shops' Excel files in the <code>export</code> folder.", "s4.l2": "Double-click <code>avvia.bat</code>.", "s4.l3": "Open <code>contatti_puliti.xlsx</code> in the <code>risultati</code> folder.", "s4.c": "15-minute video call to walk you through it",
+    "s5.t": "The time you get back", "s5.d": "Do the maths for your case: move the slider to the minutes you spend each week on a repetitive task.",
+    "s5.l": "Minutes per week today:", "s5.y": "Hours saved in a year",
+    "d.title": "The demos: try them with your data.", "d.lead": "Two automations that really work, right here in the browser. Use the sample data or paste your own: it never leaves your computer.",
+    "csv.label": "List to clean", "csv.run": "Clean the list", "csv.reset": "Restore the example", "csv.h1": "Name", "csv.h2": "Email", "csv.h3": "Phone", "csv.h4": "Result", "csv.download": "Download the Excel file",
+    "g.title": "Mini-game: You vs the script", "g.text": "There are 5 bad emails in the list. Find them all before time runs out, then see how long the script takes.",
+    "g.time": "Time", "g.found": "Found", "g.err": "Errors", "g.foot": "Find them all with no mistakes to unlock the <b>Quick hands</b> achievement.",
+    "q.title": "What do you repeat every week?", "q.text": "Tell me about the task you'd like off your plate. I'll tell you if it can be automated and how much time you'd get back."
+  },
+  str: {
+    it: {
+      days: (h) => `cioè circa ${Math.round(h / 8)} giornate lavorative da 8 ore`,
+      repSample: "negozio;prodotto;pezzi;prezzo\nMilano;Tazza;14;18\nMilano;Piatto;6;32\nMilano;Vaso;9;25\nVasto;Tazza;8;18\nVasto;Piatto;11;32\nVasto;Vaso;4;25\nReggio;Tazza;12;18\nReggio;Piatto;3;32\nReggio;Vaso;7;25",
+      repLabels: { total: "Incasso totale", pieces: "Pezzi venduti", top: "Prodotto più venduto" },
+      repMail: (r) => `Ciao,\necco il riepilogo vendite della settimana:\n\n- Incasso totale: ${r.total}\n- Negozio migliore: ${r.shop} (${r.shopV})\n- Prodotto più venduto: ${r.prod}, ${r.qty} pezzi\n- Pezzi venduti in tutto: ${r.pieces}\n\nBuona settimana!`,
+      repEmpty: "Non trovo righe valide: servono negozio, prodotto, pezzi e prezzo separati da punto e virgola.",
+      copied: "Copiato",
+      st: { ok: "Pulito", bad: "Email non valida", dup: "Doppione rimosso" },
+      stats: (o, d, b) => [`${o} contatti puliti`, `${d} doppioni rimossi`, `${b} email da controllare`],
+      emptyCsv: "La lista è vuota: incolla almeno una riga con nome ed email.",
+      fileName: "contatti-puliti.csv", head: "Nome;Email;Telefono",
+      startTitle: "Tu contro lo script", startText: "Clicca le 5 email sbagliate. Hai 20 secondi.", start: "Via!",
+      endTitle: (win) => win ? "Mano svelta!" : "Tempo scaduto!",
+      you: "Tu", script: "Lo script",
+      endText: (f, e) => `Hai trovato ${f} email sbagliate su 5 con ${e} ${e === 1 ? "errore" : "errori"}. Lo script le trova tutte, ogni volta, senza distrarsi.`,
+      again: "Rivincita", lessMs: "< 1 ms", sec: (s) => `${s} s`
+    },
+    en: {
+      days: (h) => `that's about ${Math.round(h / 8)} eight-hour working days`,
+      repSample: "shop;product;pieces;price\nMilan;Mug;14;18\nMilan;Plate;6;32\nMilan;Vase;9;25\nVasto;Mug;8;18\nVasto;Plate;11;32\nVasto;Vase;4;25\nReggio;Mug;12;18\nReggio;Plate;3;32\nReggio;Vase;7;25",
+      repLabels: { total: "Total revenue", pieces: "Pieces sold", top: "Best-selling product" },
+      repMail: (r) => `Hi,\nhere's this week's sales summary:\n\n- Total revenue: ${r.total}\n- Best shop: ${r.shop} (${r.shopV})\n- Best-selling product: ${r.prod}, ${r.qty} pieces\n- Pieces sold in total: ${r.pieces}\n\nHave a good week!`,
+      repEmpty: "No valid rows found: each line needs shop, product, pieces and price separated by semicolons.",
+      copied: "Copied",
+      st: { ok: "Clean", bad: "Invalid email", dup: "Duplicate removed" },
+      stats: (o, d, b) => [`${o} clean contacts`, `${d} duplicates removed`, `${b} emails to check`],
+      emptyCsv: "The list is empty: paste at least one line with a name and email.",
+      fileName: "clean-contacts.csv", head: "Name;Email;Phone",
+      startTitle: "You vs the script", startText: "Click the 5 bad emails. You have 20 seconds.", start: "Go!",
+      endTitle: (win) => win ? "Quick hands!" : "Time's up!",
+      you: "You", script: "The script",
+      endText: (f, e) => `You found ${f} bad emails out of 5 with ${e} ${e === 1 ? "mistake" : "mistakes"}. The script finds them all, every time, without getting distracted.`,
+      again: "Rematch", lessMs: "< 1 ms", sec: (s) => `${s} s`
+    }
+  },
+  init(S) {
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+    const num = (n, d = 0) => n.toLocaleString(S.lang === "en" ? "en-GB" : "it-IT", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    /* ---------- Processo e calcolatore ---------- */
+    let minutes = 120;
+    S.stepper(document.getElementById("process"), {
+      quoteHref: "contatti.html?servizio=script",
+      onStep(i, body) {
+        const range = body.querySelector(".calc-range");
+        if (!range) return;
+        range.id = "calcRangeLive";
+        body.querySelector("label").setAttribute("for", "calcRangeLive");
+        range.value = minutes;
+        const update = () => {
+          minutes = Number(range.value);
+          const hours = minutes * 48 / 60;
+          body.querySelector(".calc-min").textContent = minutes;
+          body.querySelector(".calc-hours").textContent = num(hours);
+          body.querySelector(".calc-days").textContent = S.t("days")(hours);
+        };
+        range.addEventListener("input", update);
+        update();
+      }
+    });
+
+    /* ---------- Demo: lista contatti ---------- */
+    const SAMPLE = `nome,email,telefono
+  mario ROSSI ,Mario.Rossi@Gmail.com , 333 123 4567
+GIULIA bianchi,giulia.bianchi@libero.it,+39 347 1234567
+mario rossi,mario.rossi@gmail.com,3331234567
+luca d'amico,luca.damico@,02-1234567
+Sara   Conti,SARA.CONTI@outlook.it,0039 320 9876543
+anna  verdi , anna.verdi@yahoo.it,
+giulia BIANCHI,Giulia.Bianchi@Libero.it,347-123-4567
+Paolo de luca,paolo.deluca@gmail,06 1234 5678`;
+    const input = document.getElementById("csvIn"), stats = document.getElementById("csvStats"), body = document.getElementById("csvBody");
+    const tableWrap = document.getElementById("csvTableWrap"), dl = document.getElementById("csvDownload");
+    input.value = SAMPLE;
+    let rows = null;
+    const titleCase = (s) => s.trim().replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (m, sep, ch) => sep + ch.toUpperCase());
+    function cleanPhone(raw) {
+      let d = (raw || "").replace(/\D/g, "");
+      if (!d) return "";
+      if (d.startsWith("0039")) d = d.slice(4); else if (d.startsWith("39") && d.length >= 11) d = d.slice(2);
+      if (/^3\d{9}$/.test(d)) return `+39 ${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`;
+      if (/^0\d{5,10}$/.test(d)) return `+39 ${d}`;
+      return raw.trim();
+    }
+    function parse() {
+      const lines = input.value.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length && /e-?mail/i.test(lines[0])) lines.shift();
+      const seen = new Set();
+      return lines.map(line => {
+        const [n = "", e = "", p = ""] = line.split(/[;,\t]/);
+        const email = e.trim().toLowerCase();
+        let status = "ok";
+        if (!EMAIL_RE.test(email)) status = "bad"; else if (seen.has(email)) status = "dup"; else seen.add(email);
+        return { name: titleCase(n), email, phone: cleanPhone(p), status };
+      });
+    }
+    function render(animate) {
+      if (!rows) return;
+      if (!rows.length) { stats.innerHTML = `<span class="stat-pill">${S.esc(S.t("emptyCsv"))}</span>`; tableWrap.hidden = true; dl.hidden = true; return; }
+      const c = { ok: 0, dup: 0, bad: 0 };
+      rows.forEach(r => c[r.status]++);
+      const [s1, s2, s3] = S.t("stats")(c.ok, c.dup, c.bad);
+      stats.innerHTML = `<span class="stat-pill" style="border-color:var(--a)">${S.esc(s1)}</span><span class="stat-pill" style="border-color:var(--purple)">${S.esc(s2)}</span><span class="stat-pill" style="border-color:var(--b)">${S.esc(s3)}</span>`;
+      body.innerHTML = rows.map((r, i) => {
+        const d = `style="animation-delay:${i * 60}ms"`;
+        return `<tr class="is-${r.status}${animate ? " flash" : ""}"><td ${d}>${S.esc(r.name)}</td><td ${d}>${S.esc(r.email)}</td><td ${d}>${S.esc(r.phone)}</td><td class="st ${r.status}" ${d}>${S.esc(S.t("st")[r.status])}</td></tr>`;
+      }).join("");
+      tableWrap.hidden = false; dl.hidden = c.ok === 0;
+    }
+    document.getElementById("csvRun").addEventListener("click", () => { rows = parse(); render(true); if (rows.length) S.unlock("tourist"); });
+    document.getElementById("csvReset").addEventListener("click", () => { input.value = SAMPLE; rows = null; stats.innerHTML = ""; tableWrap.hidden = true; dl.hidden = true; });
+    // Excel in italiano si aspetta il punto e virgola e il BOM UTF-8 per gli accenti
+    dl.addEventListener("click", () => {
+      const lines = rows.filter(r => r.status === "ok").map(r => [r.name, r.email, r.phone].map(v => `"${v.replace(/"/g, '""')}"`).join(";"));
+      const blob = new Blob(["﻿" + [S.t("head"), ...lines].join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = Object.assign(document.createElement("a"), { href: url, download: S.t("fileName") });
+      document.body.append(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    S.onLang(() => render(false));
+
+    /* ---------- Demo: report vendite ---------- */
+    const repIn = document.getElementById("repIn"), repOut = document.getElementById("repOut"), repCopy = document.getElementById("repCopy");
+    repIn.value = S.t("repSample");
+    let repDone = false;
+    const eur = (n) => n.toLocaleString(S.lang === "en" ? "en-GB" : "it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+    function report() {
+      const rows = repIn.value.split(/\r?\n/).map(l => l.split(/[;\t,]/).map(x => x.trim())).filter(r => r.length >= 4 && r[0]);
+      if (rows.length && isNaN(parseFloat(rows[0][2]))) rows.shift();
+      const shops = {}, prods = {};
+      let total = 0, pieces = 0;
+      rows.forEach(([shop, prod, q, p]) => {
+        const qty = parseFloat(q.replace(",", ".")) || 0, price = parseFloat(p.replace(",", ".")) || 0;
+        shops[shop] = (shops[shop] || 0) + qty * price;
+        prods[prod] = (prods[prod] || 0) + qty;
+        total += qty * price; pieces += qty;
+      });
+      if (!rows.length) { repOut.hidden = false; document.getElementById("repKpis").innerHTML = ""; document.getElementById("repChart").innerHTML = ""; document.getElementById("repMail").textContent = S.t("repEmpty"); repCopy.hidden = true; return; }
+      const shopList = Object.entries(shops).sort((a, b) => b[1] - a[1]);
+      const [topProd, topQty] = Object.entries(prods).sort((a, b) => b[1] - a[1])[0];
+      const max = shopList[0][1] || 1;
+      const L = S.t("repLabels");
+      document.getElementById("repKpis").innerHTML = [[L.total, eur(total)], [L.pieces, pieces.toLocaleString(S.lang === "en" ? "en-GB" : "it-IT")], [L.top, topProd]]
+        .map(([k, v]) => `<div class="kpi"><small>${S.esc(k)}</small><b>${S.esc(v)}</b></div>`).join("");
+      const colors = ["var(--y)", "var(--purple)", "var(--a)", "var(--x)", "var(--b)"];
+      document.getElementById("repChart").innerHTML = shopList.map(([s, v], i) =>
+        `<div><span>${S.esc(s)}</span><i style="width:${Math.max(4, v / max * 100)}%;--c:${colors[i % colors.length]}"></i><span>${S.esc(eur(v))}</span></div>`).join("");
+      document.getElementById("repMail").textContent = S.t("repMail")({ total: eur(total), shop: shopList[0][0], shopV: eur(shopList[0][1]), prod: topProd, qty: topQty, pieces });
+      repOut.hidden = false; repCopy.hidden = false; repDone = true;
+    }
+    document.getElementById("repRun").addEventListener("click", () => { report(); S.unlock("tourist"); });
+    repCopy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(document.getElementById("repMail").textContent); repCopy.textContent = S.t("copied"); } catch (e) {}
+    });
+    // Se il testo è ancora un esempio, lo traduco insieme al resto della pagina
+    let lastSample = repIn.value;
+    S.onLang(() => {
+      if (repIn.value === lastSample) repIn.value = S.t("repSample");
+      lastSample = S.t("repSample");
+      if (repDone) report();
+    });
+
+    /* ---------- Tu contro lo script ---------- */
+    const GOOD = ["mario.rossi@gmail.com", "giulia.bianchi@libero.it", "sara.conti@outlook.it", "anna.verdi@yahoo.it", "luca.ferri@tiscali.it", "elena.gallo@icloud.com", "marco.riva@studio-riva.it", "chiara.costa@gmail.com", "paolo.greco@alice.it", "fede.moretti@hotmail.it", "info@pizzeria-isola.it", "ordini@orto-in-citta.it"];
+    const BAD = ["mario.rossi@gmail", "giulia@@libero.it", "luca.verdi@", "anna verdi@yahoo.it", "paolo.gmail.com", "sara.conti@outlook.", "marco@.it", "chiara..costa@gmail,com"];
+    const list = document.getElementById("vsList"), overlay = document.getElementById("vsOverlay");
+    let items = [], found = 0, errors = 0, timer = null, t0 = 0, left = 20, state = "start", yourTime = 0, scriptMs = 0;
+    const pickN = (arr, n) => [...arr].sort(() => Math.random() - .5).slice(0, n);
+
+    function hud() {
+      document.getElementById("vsTime").textContent = num(Math.max(0, left), 1);
+      document.getElementById("vsFound").textContent = found;
+      document.getElementById("vsErr").textContent = errors;
+    }
+    function overlayTexts() {
+      const tt = document.getElementById("vsOverTitle"), tx = document.getElementById("vsOverText"), bt = document.getElementById("vsStart"), vs = document.getElementById("vsVersus");
+      if (state === "start") { tt.textContent = S.t("startTitle"); tx.textContent = S.t("startText"); bt.textContent = S.t("start"); vs.hidden = true; }
+      if (state === "end") {
+        const win = found === 5 && errors === 0;
+        tt.textContent = S.t("endTitle")(win);
+        tx.textContent = S.t("endText")(found, errors);
+        bt.textContent = S.t("again");
+        vs.innerHTML = `<div>${S.esc(S.t("you"))}<b>${S.esc(S.t("sec")(num(yourTime, 1)))}</b></div><div>${S.esc(S.t("script"))}<b>${scriptMs < 1 ? S.esc(S.t("lessMs")) : S.esc(num(scriptMs, 1) + " ms")}</b></div>`;
+        vs.hidden = false;
+      }
+    }
+    function start() {
+      items = [...pickN(GOOD, 7), ...pickN(BAD, 5)].sort(() => Math.random() - .5);
+      list.innerHTML = items.map((e, i) => `<button class="em" type="button" data-i="${i}">${S.esc(e)}</button>`).join("");
+      found = 0; errors = 0; left = 20; state = "play"; t0 = performance.now();
+      overlay.hidden = true; hud();
+      list.querySelector("button").focus();
+      clearInterval(timer);
+      timer = setInterval(() => { left = 20 - (performance.now() - t0) / 1000; hud(); if (left <= 0) end(); }, 100);
+    }
+    function end() {
+      clearInterval(timer);
+      yourTime = Math.min(20, (performance.now() - t0) / 1000);
+      // Lo script fa lo stesso lavoro: misuriamo davvero quanto ci mette
+      const s0 = performance.now();
+      items.filter(e => !EMAIL_RE.test(e));
+      scriptMs = performance.now() - s0;
+      list.querySelectorAll(".em").forEach((b, i) => { b.disabled = true; if (!EMAIL_RE.test(items[i]) && !b.classList.contains("hit")) b.classList.add("reveal"); });
+      state = "end";
+      setTimeout(() => {
+        overlayTexts(); overlay.hidden = false;
+        const win = found === 5 && errors === 0;
+        S.burstAt(overlay, win ? 40 : 10);
+        if (win) S.unlock("speed");
+      }, 700);
+    }
+    list.addEventListener("click", (e) => {
+      const b = e.target.closest(".em");
+      if (!b || state !== "play" || b.disabled) return;
+      const bad = !EMAIL_RE.test(items[Number(b.dataset.i)]);
+      b.disabled = true;
+      if (bad) { b.classList.add("hit"); found++; S.burstAt(b, 8, ["#22A45D", "#F2BE00"]); }
+      else { b.classList.add("miss"); errors++; }
+      hud();
+      if (found === 5) end();
+    });
+    document.getElementById("vsStart").addEventListener("click", start);
+    overlayTexts(); hud();
+    S.onLang(() => { overlayTexts(); hud(); });
+  }
+});
+</script>
+</body>
+</html>

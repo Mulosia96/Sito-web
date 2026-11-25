@@ -1,0 +1,6 @@
+# Il sito è visibile ai motori di ricerca, tranne le demo in /lavori/:
+# sono attività inventate e non devono comparire su Google come se fossero vere.
+User-agent: *
+Disallow: /lavori/
+
+Sitemap: https://simonemulonia.netlify.app/sitemap.xml

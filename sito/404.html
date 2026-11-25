@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<!-- La 404 può comparire a qualsiasi indirizzo (es. /cartella/pagina): con base="/" link e file puntano sempre alla radice del sito -->
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagina non trovata — Simone Mulonia</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/site.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .go { min-height: calc(100vh - 4.25rem); display: grid; place-items: center; padding: clamp(3rem, 8vw, 6rem) 0; text-align: center; }
+  .go-title { margin: 0 0 1.25rem; font-family: var(--pixel); font-weight: 600; font-size: clamp(3.4rem, 13vw, 8.5rem); line-height: .9; color: var(--b); text-shadow: 5px 5px 0 var(--ink); letter-spacing: .02em; }
+  .go-text { margin: 0 auto 2.25rem; max-width: 32rem; font-size: 1.2rem; color: var(--ink-soft); }
+  .go-continue { display: inline-flex; align-items: baseline; gap: .9rem; margin-bottom: 1.75rem; font-family: var(--pixel); font-weight: 600; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+  .go-count { display: inline-block; min-width: 1.4em; color: var(--y); background: var(--ink); border-radius: 10px; padding: 0 .35em; animation: blink 1s steps(2) infinite; }
+  .go .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; }
+  .go-hint { margin: 1.5rem 0 0; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<main id="top">
+  <section class="go">
+    <div class="wrap">
+      <h1 class="go-title">GAME OVER</h1>
+      <p class="go-text" data-i18n="go.text">Questa pagina non esiste. Forse il link è sbagliato, oppure la pagina è stata spostata.</p>
+      <div class="go-continue" id="continue" aria-hidden="true">CONTINUE? <span class="go-count" id="count">9</span></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="./" data-i18n="go.home">Sì, torna alla home</a>
+        <a class="btn btn-light" href="contatti.html" data-i18n="go.contact">Scrivimi</a>
+      </div>
+      <p class="go-hint" id="hint" hidden></p>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Site.page({
+  id: "404",
+  title: { it: "Pagina non trovata — Simone Mulonia", en: "Page not found — Simone Mulonia" },
+  en: {
+    "go.text": "This page doesn't exist. The link may be wrong, or the page has moved.",
+    "go.home": "Yes, back to the home page", "go.contact": "Write to me"
+  },
+  str: {
+    it: { infinite: "Nessun problema: qui i continue sono infiniti." },
+    en: { infinite: "No worries: continues are unlimited here." }
+  },
+  init(S) {
+    // Conto alla rovescia da sala giochi. A zero non succede niente di brutto: niente reindirizzamenti automatici
+    const count = document.getElementById("count");
+    const hint = document.getElementById("hint");
+    let n = 9;
+    const id = setInterval(() => {
+      n -= 1;
+      count.textContent = n;
+      if (n > 0) return;
+      clearInterval(id);
+      document.getElementById("continue").hidden = true;
+      hint.hidden = false;
+      hint.textContent = S.t("infinite");
+    }, 1000);
+  },
+  refresh() {
+    const hint = document.getElementById("hint");
+    if (!hint.hidden) hint.textContent = Site.t("infinite");
+  }
+});
+</script>
+</body>
+</html>

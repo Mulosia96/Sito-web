@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sei vini, una sera — Cantina sul Mare</title>
+<meta name="description" content="Degustazione di sei vini abruzzesi con abbinamenti locali. Posti limitati, prenota online.">
+<link rel="stylesheet" href="../../assets/fonts/degustazione.css">
+<style>
+  :root { --night: #1E1418; --wine: #5B1A2E; --wine-2: #7A2742; --gold: #D9A441; --paper: #F4ECE1; --soft: #C9B8B0; --line: rgba(244, 236, 225, .16); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--night); color: var(--paper); font-family: "DM Sans", system-ui, sans-serif; font-size: 1.05rem; line-height: 1.6; }
+  h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; line-height: 1; margin: 0; }
+  a { color: var(--gold); }
+  button, input { font: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .demo-note { background: var(--paper); color: var(--night); text-align: center; font-size: .85rem; padding: .45rem 1rem; }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+
+  .hero { position: relative; overflow: hidden; padding: clamp(3rem, 9vw, 6rem) 0 clamp(3rem, 7vw, 5rem); background: radial-gradient(ellipse at 80% 0%, var(--wine-2), transparent 60%), radial-gradient(ellipse at 0% 100%, #1F3C48, transparent 55%); }
+  .brand { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.3rem; color: var(--gold); margin: 0 0 1.5rem; }
+  .hero h1 { font-size: clamp(3rem, 9vw, 6.2rem); letter-spacing: -.01em; margin-bottom: 1rem; }
+  .hero h1 em { color: var(--gold); }
+  .hero p { font-size: 1.2rem; color: var(--soft); max-width: 34rem; margin: 0 0 2rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+  .facts span { border: 1px solid var(--line); border-radius: 999px; padding: .35rem .9rem; font-weight: 500; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; padding: .9rem 1.6rem; font-weight: 700; text-decoration: none; cursor: pointer; background: var(--gold); color: var(--night); }
+  .btn:hover { background: #E8B85A; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .glass { position: absolute; right: 6%; bottom: -10px; width: 170px; opacity: .9; }
+  .glass .wine { animation: slosh 5s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes slosh { 50% { transform: skewY(-3deg); } }
+  @media (prefers-reduced-motion: reduce) { .glass .wine { animation: none; } }
+
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; max-width: 30rem; }
+  .countdown div { background: rgba(244, 236, 225, .06); border: 1px solid var(--line); border-radius: 14px; padding: .7rem; text-align: center; }
+  .countdown b { display: block; font-family: "Cormorant Garamond", serif; font-size: 2.4rem; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .countdown small { color: var(--soft); font-size: .8rem; }
+
+  section { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: .75rem; }
+  .lead { color: var(--soft); max-width: 36rem; margin: 0 0 2rem; }
+
+  .wines { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: w; }
+  .wines li { counter-increment: w; background: rgba(244, 236, 225, .05); border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem; }
+  .wines li::before { content: counter(w); font-family: "Cormorant Garamond", serif; font-size: 2.4rem; color: var(--gold); line-height: 1; display: block; margin-bottom: .3rem; }
+  .wines h3 { font-size: 1.5rem; margin-bottom: .3rem; }
+  .wines p { margin: 0; color: var(--soft); font-size: .95rem; }
+  .wines .pair { display: block; margin-top: .6rem; color: var(--paper); font-size: .9rem; }
+  .wines .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: .4rem; vertical-align: middle; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--gold); }
+  .timeline li { position: relative; padding: 0 0 1.5rem 1.5rem; }
+  .timeline li::before { content: ""; position: absolute; left: -8px; top: .35rem; width: 14px; height: 14px; border-radius: 50%; background: var(--night); border: 2px solid var(--gold); }
+  .timeline b { color: var(--gold); margin-right: .6rem; }
+
+  .book { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .seats { margin-bottom: 1.25rem; }
+  .seats-bar { height: 12px; border-radius: 999px; background: rgba(244, 236, 225, .12); overflow: hidden; margin: .4rem 0; }
+  .seats-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), #F0D08A); transition: width .6s cubic-bezier(.34, 1.56, .64, 1); }
+  form { background: var(--paper); color: var(--night); border-radius: 22px; padding: 1.5rem; display: grid; gap: 1rem; }
+  form label { display: grid; gap: .3rem; font-weight: 700; font-size: .92rem; }
+  form input { padding: .7rem .85rem; border: 2px solid #E2D6C8; border-radius: 12px; background: #fff; color: var(--night); }
+  .stepper { display: flex; align-items: center; gap: .75rem; }
+  .stepper button { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 2px solid var(--night); background: #fff; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+  .stepper output { font-family: "Cormorant Garamond", serif; font-size: 2rem; min-width: 2ch; text-align: center; }
+  .sum { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; border-top: 1px dashed #D8C8B6; padding-top: .8rem; }
+  .err { color: var(--wine); font-weight: 700; margin: 0; }
+  .ok { background: #E7F3E1; border-radius: 14px; padding: 1rem; margin: 0; }
+
+  details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; }
+  details p { color: var(--soft); margin: .6rem 0 0; }
+  footer { padding: 2rem 0; color: var(--soft); font-size: .9rem; border-top: 1px solid var(--line); }
+
+  @media (max-width: 760px) {
+    .wines { grid-template-columns: 1fr; }
+    .book { grid-template-columns: 1fr; }
+    .glass { width: 110px; right: 2%; opacity: .5; }
+    .countdown b { font-size: 1.8rem; }
+  }
+  /* Su un telefono stretto il calice finirebbe sopra il conto alla rovescia: meglio toglierlo */
+  @media (max-width: 560px) {
+    .glass { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-note">Sito dimostrativo: cantina, evento e contatti sono di fantasia.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">Cantina sul Mare presenta</p>
+    <h1>Sei vini, <em>una sera.</em></h1>
+    <p>Una degustazione guidata di vini abruzzesi, dal bianco più fresco al rosso più importante, ognuno con un assaggio di prodotti del territorio.</p>
+    <div class="facts"><span>Sabato 14 novembre, ore 19:30</span><span>Vasto</span><span>25 € a persona</span></div>
+    <div class="countdown" id="countdown" aria-label="Tempo mancante all'evento">
+      <div><b data-u="d">0</b><small>giorni</small></div>
+      <div><b data-u="h">0</b><small>ore</small></div>
+      <div><b data-u="m">0</b><small>minuti</small></div>
+      <div><b data-u="s">0</b><small>secondi</small></div>
+    </div>
+    <p style="margin:2rem 0 0"><a class="btn" href="#prenota">Prenota il tuo posto</a></p>
+  </div>
+  <svg class="glass" viewBox="0 0 100 160" aria-hidden="true">
+    <path d="M20 5h60c0 40-8 62-30 66C28 67 20 45 20 5z" fill="none" stroke="#F4ECE1" stroke-width="3"/>
+    <path class="wine" d="M23 30h54c-2 22-10 36-27 38C33 66 25 52 23 30z" fill="#7A2742"/>
+    <path d="M50 71v62M30 140h40" stroke="#F4ECE1" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>I sei vini</h2>
+      <p class="lead">Li assaggi in quest'ordine, dal più leggero al più strutturato. Il sommelier ti racconta ognuno in cinque minuti, senza paroloni.</p>
+      <ol class="wines">
+        <li><h3>Trebbiano</h3><p>Bianco fresco, agrumato.</p><span class="pair"><span class="swatch" style="background:#E8D98A"></span>con crostino e alici</span></li>
+        <li><h3>Pecorino</h3><p>Bianco sapido, profumo di erbe.</p><span class="pair"><span class="swatch" style="background:#DCC66E"></span>con pecorino di fossa</span></li>
+        <li><h3>Cococciola</h3><p>Bianco leggero, poco conosciuto.</p><span class="pair"><span class="swatch" style="background:#EBE2A8"></span>con verdure in pastella</span></li>
+        <li><h3>Cerasuolo</h3><p>Rosato intenso, colore ciliegia.</p><span class="pair"><span class="swatch" style="background:#D9576F"></span>con brodetto in tazza</span></li>
+        <li><h3>Montepulciano</h3><p>Rosso morbido, frutti rossi.</p><span class="pair"><span class="swatch" style="background:#7A2742"></span>con arrosticini</span></li>
+        <li><h3>Montepulciano riserva</h3><p>Rosso importante, affinato in legno.</p><span class="pair"><span class="swatch" style="background:#4A1426"></span>con cioccolato fondente</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Il programma</h2>
+      <ol class="timeline">
+        <li><b>19:30</b>Accoglienza in terrazza con un calice di benvenuto</li>
+        <li><b>20:00</b>I tre bianchi, con gli assaggi di mare</li>
+        <li><b>21:00</b>Rosato e rossi, con gli assaggi di terra</li>
+        <li><b>22:00</b>Dolce finale e acquisto delle bottiglie con lo sconto della serata</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="prenota">
+    <div class="wrap book">
+      <div>
+        <h2>Prenota</h2>
+        <p class="lead">I posti sono pochi perché il sommelier passa da ogni tavolo. Paghi la sera stessa, all'ingresso.</p>
+        <div class="seats">
+          <strong id="seatsText"></strong>
+          <div class="seats-bar"><i id="seatsBar"></i></div>
+          <small style="color:var(--soft)">Su 40 posti disponibili</small>
+        </div>
+      </div>
+      <form id="bookForm" novalidate>
+        <div>
+          <span style="font-weight:700;font-size:.92rem">Posti</span>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="Un posto in meno">−</button>
+            <output id="qty">2</output>
+            <button type="button" id="plus" aria-label="Un posto in più">+</button>
+          </div>
+        </div>
+        <label>Nome e cognome <input id="bName" autocomplete="name"></label>
+        <label>Email <input id="bEmail" type="email" autocomplete="email"></label>
+        <div class="sum"><span>Totale da pagare all'ingresso</span><span id="sum"></span></div>
+        <button class="btn" type="submit" id="bookBtn">Conferma la prenotazione</button>
+        <p class="err" id="bErr" role="alert" hidden></p>
+        <p class="ok" id="bOk" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Domande</h2>
+      <details><summary>Posso venire anche se non so niente di vino?</summary><p>Certo, è pensata proprio per chi vuole imparare. Niente termini tecnici, solo assaggi e storie.</p></details>
+      <details><summary>Ci sono opzioni senza glutine o vegetariane?</summary><p>Sì, scrivicelo nella prenotazione e prepariamo assaggi alternativi.</p></details>
+      <details><summary>E se non posso più venire?</summary><p>Rispondi alla mail di conferma entro il giorno prima: il posto passa a chi è in lista d'attesa.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Cantina sul Mare, Vasto. Bevi responsabilmente. <a href="#">Privacy</a></div></footer>
+
+<script>
+  // Data dell'evento: il prossimo 14 novembre alle 19:30
+  const now = new Date();
+  let event = new Date(now.getFullYear(), 10, 14, 19, 30);
+  if (event < now) event = new Date(now.getFullYear() + 1, 10, 14, 19, 30);
+  const cd = document.getElementById("countdown");
+  function tick() {
+    let s = Math.max(0, Math.floor((event - new Date()) / 1000));
+    const v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+    cd.querySelectorAll("b").forEach(b => { b.textContent = String(v[b.dataset.u]).padStart(b.dataset.u === "d" ? 1 : 2, "0"); });
+  }
+  tick(); setInterval(tick, 1000);
+
+  const TOTAL = 40, PRICE = 25;
+  let left = 13, qty = 2;
+  const eur = (n) => n.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  function render() {
+    document.getElementById("qty").textContent = qty;
+    document.getElementById("sum").textContent = eur(qty * PRICE);
+    document.getElementById("seatsText").textContent = left > 0 ? `Restano ${left} posti` : "Tutto esaurito: lista d'attesa aperta";
+    document.getElementById("seatsBar").style.width = `${(TOTAL - left) / TOTAL * 100}%`;
+    document.getElementById("minus").disabled = qty <= 1;
+    document.getElementById("plus").disabled = qty >= Math.min(6, left);
+    document.getElementById("bookBtn").disabled = left === 0;
+  }
+  document.getElementById("minus").addEventListener("click", () => { qty = Math.max(1, qty - 1); render(); });
+  document.getElementById("plus").addEventListener("click", () => { qty = Math.min(6, left, qty + 1); render(); });
+  document.getElementById("bookForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const err = document.getElementById("bErr"), ok = document.getElementById("bOk");
+    const name = document.getElementById("bName").value.trim(), mail = document.getElementById("bEmail").value.trim();
+    err.hidden = true; ok.hidden = true;
+    if (!name || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail)) { err.textContent = "Inserisci nome ed email validi: ti mandiamo lì la conferma."; err.hidden = false; return; }
+    left -= qty;
+    ok.textContent = `Prenotazione confermata per ${qty} ${qty === 1 ? "persona" : "persone"}, ${name}. Nel sito reale ricevi subito una mail di conferma.`;
+    ok.hidden = false;
+    qty = Math.min(2, Math.max(1, left));
+    render();
+  });
+  render();
+</script>
+</body>
+</html>

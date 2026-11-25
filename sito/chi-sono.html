@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi sono — Simone Mulonia</title>
+<meta name="description" content="Marketing di lavoro, codice e videogiochi per passione. Il metodo con cui costruisco siti, landing page e automazioni.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://simonemulonia.netlify.app/chi-sono.html">
+<meta property="og:title" content="Chi sono — Simone Mulonia">
+<meta property="og:description" content="Marketing di lavoro, codice e videogiochi per passione. Il metodo con cui costruisco siti, landing page e automazioni.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simone Mulonia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://simonemulonia.netlify.app/chi-sono.html">
+<meta property="og:image" content="https://simonemulonia.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simone Mulonia: siti web con la testa del marketing. Quattro tasti colorati A, B, X e Y come su un gamepad.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/site.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .card { background: var(--shell); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 8px 8px 0 var(--purple); overflow: hidden; }
+  .card-art { background: var(--lavender); display: grid; place-items: center; padding: 1.75rem; border-bottom: 2px solid var(--ink); }
+  .card-art svg { width: min(200px, 60%); height: auto; }
+  .card dl { margin: 0; padding: 1.25rem 1.5rem 1.5rem; display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.25rem; font-size: 1rem; }
+  .card dt { font-weight: 800; }
+  .card dd { margin: 0; color: var(--ink-soft); }
+  .about-text p { max-width: 36rem; margin: 0 0 1.1rem; }
+  .about-text h2 { margin-bottom: 1.5rem; }
+  .about-text h3 { font-size: 1.15rem; font-weight: 800; margin: 2rem 0 .75rem; }
+  .inventory { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .inventory li { background: var(--shell); border: 2px solid var(--ink); border-radius: 8px; padding: .3rem .75rem; font-weight: 600; font-size: .95rem; }
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
+  .principle svg { width: 56px; height: 56px; margin-bottom: 1rem; }
+  .principle h3 { font-size: 1.4rem; font-weight: 800; font-variation-settings: "wdth" 110; margin: 0 0 .5rem; line-height: 1.2; }
+  .principle p { margin: 0; color: #E6E3FF; }
+
+  /* Snake */
+  .snake-wrap { display: grid; justify-items: center; gap: 1rem; }
+  #snake { width: min(100%, 420px); aspect-ratio: 1; image-rendering: pixelated; background: var(--screen); border-radius: 8px; touch-action: none; }
+  .dpad { display: grid; grid-template-columns: repeat(3, 3.2rem); grid-template-rows: repeat(2, 3.2rem); gap: .35rem; }
+  .dpad button { font: inherit; font-size: 1.2rem; border-radius: 10px; border: 2px solid #3A3760; background: rgba(255, 255, 255, .08); color: #fff; cursor: var(--cur-hand); }
+  .dpad button:active { background: var(--purple); }
+  .dpad .up { grid-column: 2; grid-row: 1; }
+  .dpad .left { grid-column: 1; grid-row: 2; }
+  .dpad .down { grid-column: 2; grid-row: 2; }
+  .dpad .right { grid-column: 3; grid-row: 2; }
+  @media (max-width: 900px) { .about, .principles { grid-template-columns: 1fr; } .card { max-width: 420px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 data-i18n="h.title">Chi sono</h1>
+      <p class="intro" data-i18n="h.intro">Marketing di lavoro, codice e videogiochi per passione. Tre mondi diversi che, messi insieme, fanno siti chiari, veloci e facili da usare.</p>
+    </div>
+  </section>
+
+  <section class="band band-white" id="profilo" data-sub="about" style="--c: var(--purple)">
+    <div class="wrap about">
+      <div class="card">
+        <div class="card-art"><svg class="px" id="avatar" viewBox="0 0 12 12" role="img" aria-label="Avatar in pixel art di Simone" data-i18n-aria="card.avatar"></svg></div>
+        <dl>
+          <dt data-i18n="card.name">Nome</dt><dd>Simone Mulonia</dd>
+          <dt data-i18n="card.base">Base</dt><dd data-i18n="card.baseV">Milano, lavoro ovunque</dd>
+          <dt data-i18n="card.class">Classe</dt><dd data-i18n="card.classV">Marketing + sviluppo web</dd>
+          <dt data-i18n="card.lang">Lingue</dt><dd data-i18n="card.langV">Italiano, inglese</dd>
+          <dt data-i18n="card.mode">Modalità</dt><dd data-i18n="card.modeV">Di persona o da remoto</dd>
+        </dl>
+      </div>
+      <div class="about-text">
+        <div class="sec-title" style="margin-bottom:1.5rem"><span class="sec-icon"><svg data-pxicon="about" aria-hidden="true"></svg></span><h2 class="h2" data-i18n="a.title" style="margin:0">La versione breve</h2></div>
+        <p data-i18n="a.p1">Di lavoro mi occupo di marketing. Ogni giorno vedo cosa fa funzionare una comunicazione e cosa la fa ignorare: un messaggio chiaro, un'offerta comprensibile, un pulsante al posto giusto.</p>
+        <p data-i18n="a.p2">Fuori dall'ufficio programmo e gioco ai videogiochi. I giochi fatti bene mi hanno insegnato una cosa che vale anche per i siti: una buona interfaccia non si nota, ti porta dove devi andare e basta.</p>
+        <p data-i18n="a.p3">Per questo ogni pagina che costruisco parte da una domanda semplice: cosa deve fare chi la visita? Il codice viene dopo, ed è al servizio di quella risposta.</p>
+        <h3 data-i18n="a.inv">Inventario</h3>
+        <ul class="inventory">
+          <li>HTML e CSS</li><li>JavaScript</li><li>Python</li><li>Google Sheets</li>
+          <li data-i18n="inv.seo">SEO di base</li><li>Google Business Profile</li><li>Copywriting</li><li>Netlify</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band purple-band" id="metodo" data-sub="method" data-sub-color="var(--y)" style="border-bottom:2px solid var(--ink)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title" style="--c: var(--y)"><span class="sec-icon"><svg data-pxicon="target" data-pxcolor="#23213A" aria-hidden="true"></svg></span><h2 data-i18n="m.title">Il metodo: prima il messaggio, poi il codice.</h2></div>
+        <p data-i18n="m.lead">Tre regole che seguo in ogni progetto, che sia un sito per un B&amp;B o uno script per un ufficio.</p>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <svg class="px" data-icon="target" viewBox="0 0 8 8" aria-hidden="true"></svg>
+          <h3 data-i18n="p1.t">Un obiettivo per pagina</h3>
+          <p data-i18n="p1.d">Chiamare, prenotare, scrivere su WhatsApp. Ogni pagina ha un'azione principale e tutto il resto la aiuta.</p>
+        </div>
+        <div class="principle">
+          <svg class="px" data-icon="pencil" viewBox="0 0 8 8" aria-hidden="true"></svg>
+          <h3 data-i18n="p2.t">Parole dalla parte di chi legge</h3>
+          <p data-i18n="p2.d">Cosa offri, quanto costa, perché sceglierti. Frasi semplici e concrete, scritte da chi lo fa di mestiere.</p>
+        </div>
+        <div class="principle">
+          <svg class="px" data-icon="chart" viewBox="0 0 8 8" aria-hidden="true"></svg>
+          <h3 data-i18n="p3.t">Risultati che puoi vedere</h3>
+          <p data-i18n="p3.d">Statistiche rispettose della privacy e scheda Google in ordine: sai quante persone ti trovano e quante ti contattano.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-dark" id="gioco" data-sub="game" style="--c: var(--purple)">
+    <div class="wrap">
+      <div class="game-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="game" aria-hidden="true"></svg></span><h2 class="h2" data-i18n="g.title">Minigioco: Snake</h2></div>
+        <p data-i18n="g.text">Il classico dei classici. Mangia i bug senza toccare i bordi o la tua coda. Frecce o WASD da tastiera, pulsanti o swipe da telefono.</p>
+      </div>
+      <div class="arcade">
+        <div class="arcade-hud">
+          <span class="title">SNAKE</span>
+          <span class="stat"><span data-i18n="g.score">Punti</span>: <span id="snScore">0</span></span>
+          <span class="stat"><span data-i18n="g.best">Record</span>: <span id="snBest">0</span></span>
+        </div>
+        <div class="arcade-screen">
+          <div class="snake-wrap">
+            <canvas id="snake" width="400" height="400" aria-label="Snake" role="img"></canvas>
+            <div class="dpad" aria-label="Controlli" data-i18n-aria="g.controls" role="group">
+              <button class="up" type="button" data-dir="up" aria-label="Su" data-i18n-aria="g.up">▲</button>
+              <button class="left" type="button" data-dir="left" aria-label="Sinistra" data-i18n-aria="g.left">◀</button>
+              <button class="down" type="button" data-dir="down" aria-label="Giù" data-i18n-aria="g.down">▼</button>
+              <button class="right" type="button" data-dir="right" aria-label="Destra" data-i18n-aria="g.right">▶</button>
+            </div>
+          </div>
+          <div class="arcade-overlay" id="snOverlay">
+            <div>
+              <strong id="snOverTitle"></strong>
+              <p id="snOverText"></p>
+              <button class="btn btn-yellow" id="snStart" type="button"></button>
+            </div>
+          </div>
+        </div>
+        <p class="arcade-foot" data-i18n="g.foot">Arriva a 10 punti per sbloccare l'obiettivo <b>Serpente affamato</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-clear" id="preventivo" data-sub="quote">
+    <div class="wrap">
+      <div class="quote-band">
+        <div>
+          <h2 data-i18n="q.title">Lavoriamo insieme?</h2>
+          <p data-i18n="q.text">Che tu abbia un'idea precisa o solo un problema da risolvere, scrivimi. Ti rispondo entro 24 ore.</p>
+        </div>
+        <a class="btn btn-yellow" href="contatti.html" data-i18n="q.cta">Scrivimi</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Site.page({
+  id: "chi-sono",
+  title: { it: "Chi sono — Simone Mulonia", en: "About — Simone Mulonia" },
+  en: {
+    "h.title": "About me",
+    "h.intro": "Marketing for work, code and video games for passion. Three different worlds that, put together, make websites that are clear, fast and easy to use.",
+    "card.avatar": "Pixel art avatar of Simone", "card.name": "Name", "card.base": "Base", "card.baseV": "Milan, working anywhere", "card.class": "Class", "card.classV": "Marketing + web development",
+    "card.lang": "Languages", "card.langV": "Italian, English", "card.mode": "Mode", "card.modeV": "In person or remote",
+    "a.title": "The short version",
+    "a.p1": "My day job is in marketing. Every day I see what makes communication work and what gets it ignored: a clear message, an offer people understand, a button in the right place.",
+    "a.p2": "Outside the office I code and play video games. Well-made games taught me something that applies to websites too: a good interface goes unnoticed, it just takes you where you need to go.",
+    "a.p3": "That's why every page I build starts from a simple question: what should the visitor do? The code comes after, in service of that answer.",
+    "a.inv": "Inventory", "inv.seo": "SEO basics",
+    "m.title": "The method: message first, code second.", "m.lead": "Three rules I follow in every project, whether it's a website for a B&B or a script for an office.",
+    "p1.t": "One goal per page", "p1.d": "Call, book, send a WhatsApp message. Every page has one main action and everything else supports it.",
+    "p2.t": "Words on the reader's side", "p2.d": "What you offer, what it costs, why choose you. Simple, concrete sentences, written by someone who does it for a living.",
+    "p3.t": "Results you can see", "p3.d": "Privacy-friendly analytics and a tidy Google profile: you know how many people find you and how many get in touch.",
+    "g.title": "Mini-game: Snake", "g.text": "The classic of classics. Eat the bugs without hitting the walls or your tail. Arrows or WASD on a keyboard, buttons or swipe on a phone.",
+    "g.score": "Score", "g.best": "Best", "g.controls": "Controls", "g.up": "Up", "g.left": "Left", "g.down": "Down", "g.right": "Right",
+    "g.foot": "Reach 10 points to unlock the <b>Hungry snake</b> achievement.",
+    "q.title": "Shall we work together?", "q.text": "Whether you have a clear idea or just a problem to solve, write to me. I reply within 24 hours.", "q.cta": "Write to me"
+  },
+  str: {
+    it: { startTitle: "Snake", startText: "Mangia i bug e non toccare i bordi.", start: "Gioca", overTitle: "Game over", overText: (s, b) => `Hai fatto ${s} punti. Il tuo record è ${b}.`, again: "Riprova" },
+    en: { startTitle: "Snake", startText: "Eat the bugs and don't hit the walls.", start: "Play", overTitle: "Game over", overText: (s, b) => `You scored ${s}. Your best is ${b}.`, again: "Try again" }
+  },
+  init(S) {
+    /* ---------- Pixel art ---------- */
+    const ICONS = {
+      target: ["..XXXX..", ".X....X.", "X..XX..X", "X.XYYX.X", "X.XYYX.X", "X..XX..X", ".X....X.", "..XXXX.."],
+      pencil: ["......YY", ".....XYY", "....XXX.", "...XXX..", "..XXX...", ".XXX....", "WXX.....", "WW......"],
+      chart:  ["........", "......Y.", "......Y.", "...X..Y.", "...X..Y.", "W..X..Y.", "W..X..Y.", "XXXXXXXX"]
+    };
+    document.querySelectorAll("[data-icon]").forEach(svg => S.drawPixels(svg, ICONS[svg.dataset.icon], { X: "#FFFFFF", Y: "#F2BE00", W: "#C9C4F2" }));
+    S.drawPixels(document.getElementById("avatar"), [
+      "...HHHHHH...", "..HHHHHHHH..", ".HHHHHHHHHH.", ".HHSSSSSSHH.", ".HSSSSSSSSH.", ".SSESSSSESS.",
+      ".SSSSSSSSSS.", ".SSSSMMSSSS.", "..SSSSSSSS..", "...SSSSSS...", "..PPPPPPPP..", ".PPPPYYPPPP."
+    ], { H: "#3B2E2E", S: "#F1C7A5", E: "#23213A", M: "#C2554F", P: "#5847C9", Y: "#F2BE00" });
+
+    /* ---------- Snake ---------- */
+    const N = 20;
+    const canvas = document.getElementById("snake");
+    const ctx = canvas.getContext("2d");
+    const C = canvas.width / N;
+    const overlay = document.getElementById("snOverlay");
+    const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+    const KEYS = { arrowup: "up", w: "up", arrowdown: "down", s: "down", arrowleft: "left", a: "left", arrowright: "right", d: "right" };
+    let snake, dir, queue, food, score, timer, state = "start";
+    let best = Number(S.store.get("snakeBest") || 0);
+    document.getElementById("snBest").textContent = best;
+
+    function place() {
+      do { food = [Math.floor(Math.random() * N), Math.floor(Math.random() * N)]; }
+      while (snake.some(([x, y]) => x === food[0] && y === food[1]));
+    }
+    function draw() {
+      ctx.fillStyle = "#1B1930"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255,255,255,.035)";
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if ((i + j) % 2 === 0) ctx.fillRect(i * C, j * C, C, C);
+      // Bug da mangiare
+      const [fx, fy] = food, p = C / 6;
+      ctx.fillStyle = "#E5484D"; ctx.fillRect(fx * C + p, fy * C + p * 1.5, C - 2 * p, C - 2.5 * p);
+      ctx.fillStyle = "#23213A"; ctx.fillRect(fx * C + C / 2 - p / 2, fy * C + p * 1.5, p, C - 2.5 * p);
+      ctx.fillRect(fx * C + p * 1.5, fy * C + p * .5, p, p); ctx.fillRect(fx * C + C - p * 2.5, fy * C + p * .5, p, p);
+      // Serpente
+      snake.forEach(([x, y], i) => {
+        ctx.fillStyle = i === 0 ? "#F2BE00" : (i % 2 ? "#5847C9" : "#7A6BE0");
+        ctx.fillRect(x * C + 1, y * C + 1, C - 2, C - 2);
+      });
+      const [hx, hy] = snake[0];
+      ctx.fillStyle = "#23213A";
+      ctx.fillRect(hx * C + C * .25, hy * C + C * .3, C * .15, C * .15);
+      ctx.fillRect(hx * C + C * .6, hy * C + C * .3, C * .15, C * .15);
+    }
+    function tick() {
+      if (queue.length) {
+        const nd = queue.shift();
+        if (DIRS[nd][0] !== -DIRS[dir][0] || DIRS[nd][1] !== -DIRS[dir][1]) dir = nd;
+      }
+      const [dx, dy] = DIRS[dir];
+      const head = [snake[0][0] + dx, snake[0][1] + dy];
+      const hitWall = head[0] < 0 || head[1] < 0 || head[0] >= N || head[1] >= N;
+      const hitSelf = snake.some(([x, y]) => x === head[0] && y === head[1]);
+      if (hitWall || hitSelf) return over();
+      snake.unshift(head);
+      if (head[0] === food[0] && head[1] === food[1]) {
+        score++;
+        document.getElementById("snScore").textContent = score;
+        const r = canvas.getBoundingClientRect();
+        S.burst(r.left + (head[0] + .5) * r.width / N, r.top + (head[1] + .5) * r.height / N, 8, ["#E5484D", "#F2BE00"]);
+        if (score === 10) S.unlock("snake");
+        place();
+        clearInterval(timer);
+        timer = setInterval(tick, Math.max(65, 150 - score * 4));
+      } else snake.pop();
+      draw();
+    }
+    function overlayTexts() {
+      const tt = document.getElementById("snOverTitle"), tx = document.getElementById("snOverText"), bt = document.getElementById("snStart");
+      if (state === "start") { tt.textContent = S.t("startTitle"); tx.textContent = S.t("startText"); bt.textContent = S.t("start"); }
+      if (state === "over") { tt.textContent = S.t("overTitle"); tx.textContent = S.t("overText")(score, best); bt.textContent = S.t("again"); }
+    }
+    function over() {
+      clearInterval(timer);
+      state = "over";
+      if (score > best) { best = score; S.store.set("snakeBest", String(best)); document.getElementById("snBest").textContent = best; }
+      overlayTexts();
+      overlay.hidden = false;
+      document.getElementById("snStart").focus();
+    }
+    function start() {
+      snake = [[9, 10], [8, 10], [7, 10]]; dir = "right"; queue = []; score = 0;
+      document.getElementById("snScore").textContent = 0;
+      place(); draw();
+      state = "play"; overlay.hidden = true;
+      clearInterval(timer);
+      timer = setInterval(tick, 150);
+    }
+    function turn(d) { if (state === "play" && queue.length < 3) queue.push(d); }
+
+    document.addEventListener("keydown", (e) => {
+      if (state !== "play") return;
+      const d = KEYS[(e.key || "").toLowerCase()];
+      if (d) { e.preventDefault(); turn(d); }
+    });
+    document.querySelector(".dpad").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) turn(b.dataset.dir); });
+    let touch = null;
+    canvas.addEventListener("touchstart", (e) => { const t = e.touches[0]; touch = [t.clientX, t.clientY]; }, { passive: true });
+    canvas.addEventListener("touchend", (e) => {
+      if (!touch) return;
+      const t = e.changedTouches[0], dx = t.clientX - touch[0], dy = t.clientY - touch[1];
+      if (Math.max(Math.abs(dx), Math.abs(dy)) > 24) turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
+      touch = null;
+    });
+    document.getElementById("snStart").addEventListener("click", start);
+
+    snake = [[9, 10], [8, 10], [7, 10]]; food = [14, 10]; draw();
+    overlayTexts();
+    S.onLang(overlayTexts);
+  }
+});
+</script>
+</body>
+</html>

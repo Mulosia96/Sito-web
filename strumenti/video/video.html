@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>video</title>
+<style>html, body { margin: 0; background: #15132A; } canvas { display: block; width: 1920px; height: 1080px; }</style>
+</head>
+<body>
+<canvas id="cv" width="1920" height="1080"></canvas>
+<script>
+/* Video del gig Fiverr: ogni fotogramma è una funzione del tempo t (secondi), quindi il risultato è
+   sempre identico. ?t=12.5 disegna un solo fotogramma (per controllarlo), senza ?t registra tutto in MP4. */
+const W = 1920, H = 1080, DUR = 40;
+const C = { ink: "#23213A", soft: "#5F5C78", purple: "#5847C9", a: "#22A45D", b: "#E5484D", x: "#2E6BE0", y: "#F2BE00", night: "#15132A", plastic: "#EEEBFA" };
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const IMG = {};
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const io = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;          // ease in-out
+const out = (x) => 1 - Math.pow(1 - x, 3);                                              // ease out
+const back = (x) => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+async function load() {
+  const fonts = [
+    new FontFace("Archivo", "url(assets/archivo-normal-latin.woff2)", { weight: "100 900", stretch: "62% 125%" }),
+    new FontFace("Pixelify", "url(assets/pixelify-sans-normal-latin.woff2)", { weight: "400 700" }),
+    new FontFace("JBMono", "url(assets/jetbrains-mono-normal-latin.woff2)", { weight: "100 800" }),
+  ];
+  for (const f of fonts) { await f.load(); document.fonts.add(f); }
+  const names = ["cabinet.png", "site.jpg", "nuvola.png", "casa-sullo-stretto.png", "cantina-sul-mare.png", "studio-verza.png", "sales-report.png", "bugs.jpg"];
+  await Promise.all(names.map(n => new Promise((res, rej) => { const i = new Image(); i.onload = () => { IMG[n] = i; res(); }; i.onerror = rej; i.src = "assets/" + n; })));
+  // Sfondo lilla con griglia di punti, preparato una volta sola
+  const bg = document.createElement("canvas"); bg.width = W; bg.height = H;
+  const b = bg.getContext("2d");
+  const g = b.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#ECE8FF"); g.addColorStop(.48, "#FBF6FF"); g.addColorStop(1, "#E3F6EE");
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  const r1 = b.createRadialGradient(200, 0, 0, 200, 0, 900); r1.addColorStop(0, "rgba(88,71,201,.24)"); r1.addColorStop(1, "rgba(88,71,201,0)");
+  b.fillStyle = r1; b.fillRect(0, 0, W, H);
+  b.fillStyle = "rgba(88,71,201,.16)";
+  for (let y = 13; y < H; y += 30) for (let x = 13; x < W; x += 30) { b.beginPath(); b.arc(x, y, 1.8, 0, 7); b.fill(); }
+  IMG.bg = bg;
+}
+
+/* ---------- Mattoncini di disegno ---------- */
+function font(size, weight = 400, family = "Archivo", stretch = "normal") { ctx.font = `${weight} ${size}px ${family}`; ctx.fontStretch = stretch; }
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function wrap(text, x, y, maxW, lh) {
+  const words = text.split(" "); let line = "", yy = y;
+  for (const w of words) { const test = line ? line + " " + w : w; if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lh; } else line = test; }
+  ctx.fillText(line, x, yy); return yy;
+}
+// Tasto colorato del gamepad; press 0..1 lo abbassa
+function face(x, y, r, color, letter, dark, press = 0, glow = 0) {
+  const d = press * r * .1;
+  ctx.save();
+  if (glow) { ctx.beginPath(); ctx.arc(x, y + d, r + 14 * glow, 0, 7); ctx.fillStyle = color + "55"; ctx.fill(); }
+  ctx.beginPath(); ctx.arc(x, y + r * .11, r, 0, 7); ctx.fillStyle = C.ink; ctx.fill();               // ombra "da tasto"
+  ctx.beginPath(); ctx.arc(x, y + d, r, 0, 7); ctx.fillStyle = color; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.beginPath(); ctx.arc(x, y + d - r * .14, r, 0, 7); ctx.rect(x - r * 2, y - r * 2, r * 4, r * 4); ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.fill("evenodd"); ctx.restore();
+  ctx.lineWidth = Math.max(3, r * .05); ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(x, y + d, r, 0, 7); ctx.stroke();
+  font(r * .95, 900, "Archivo", "normal"); ctx.fillStyle = dark ? C.ink : "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(letter, x, y + d + r * .04);
+  ctx.restore();
+}
+function logo(x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s / 8, s / 8);
+  rr(0, 0, 8, 8, 1.4); ctx.fillStyle = C.purple; ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.fill(new Path2D("M2 2h4v1H3v1h3v2H2V5h3V4H2z"));
+  ctx.restore();
+}
+function brand(x, y, size) {
+  logo(x, y - size * .78, size * 1.5);
+  font(size, 900, "Archivo", "semi-expanded"); ctx.fillStyle = C.ink; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.fillText("Simone Mulonia", x + size * 1.95, y);
+}
+function caption(text, t0, t) {
+  const p = out(seg(t, t0, t0 + .5)); if (p <= 0) return;
+  font(46, 700); const w = ctx.measureText(text).width + 90;
+  ctx.save(); ctx.globalAlpha = p; ctx.translate(0, (1 - p) * 40);
+  rr((W - w) / 2, H - 170, w, 96, 48); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, W / 2, H - 121);
+  ctx.restore();
+}
+
+/* ---------- Scene ---------- */
+// 1. Intro arcade: il sito vero dentro lo schermo del cabinato, poi lo zoom fino a riempire il video
+function sceneIntro(t) {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  const S = { x: 690, y: 388, w: 540, h: 304 }, Z = W / S.w;
+  const z = 1 + (Z - 1) * io(seg(t, 1.6, 2.7));
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+  ctx.drawImage(IMG["site.jpg"], S.x, S.y, S.w, S.h);
+  // righe del vecchio schermo e bordi scuri, che spariscono a fine zoom
+  const lines = 1 - seg(t, 2.1, 2.55);
+  if (lines > 0) {
+    ctx.save(); ctx.globalAlpha = lines; ctx.fillStyle = "rgba(20,18,40,.16)";
+    for (let yy = S.y; yy < S.y + S.h; yy += 3) ctx.fillRect(S.x, yy, S.w, 1);
+    const v = ctx.createRadialGradient(W / 2, H / 2, S.w * .3, W / 2, H / 2, S.w * .62); v.addColorStop(0, "rgba(20,18,40,0)"); v.addColorStop(1, "rgba(20,18,40,.45)");
+    ctx.fillStyle = v; ctx.fillRect(S.x, S.y, S.w, S.h); ctx.restore();
+  }
+  // schermo spento che si apre dal centro, come un televisore a tubo
+  const open = io(seg(t, 1.15, 1.5));
+  if (open < 1) {
+    ctx.fillStyle = "#0E0C1E";
+    const half = S.h / 2 * (1 - open);
+    ctx.fillRect(S.x, S.y, S.w, half); ctx.fillRect(S.x, S.y + S.h - half, S.w, half);
+  }
+  if (t > .2 && t < 1.05 && Math.floor((t - .2) / .25) % 2 === 0) {
+    font(26, 600, "Pixelify"); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("P R E S S   S T A R T", W / 2, H / 2);
+  }
+  const fl = seg(t, 1.05, 1.55);
+  if (fl > 0 && fl < 1) {
+    ctx.save(); ctx.globalAlpha = fl < .3 ? 1 : 1 - (fl - .3) / .7; ctx.fillStyle = "#fff"; ctx.shadowColor = "#fff"; ctx.shadowBlur = 16;
+    const lw = S.w * Math.min(1, fl / .3), lh = fl < .3 ? 2 : 2 + (fl - .3) * 60;
+    ctx.fillRect(W / 2 - lw / 2, H / 2 - lh / 2, lw, lh); ctx.restore();
+  }
+  ctx.drawImage(IMG["cabinet.png"], 0, 0, W, H);
+  ctx.restore();
+}
+// 2. Il sito a schermo intero con la prima frase
+function sceneSite(t) {
+  const z = 1 + .05 * io(seg(t, 2.7, 6.8));
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+  ctx.drawImage(IMG["site.jpg"], 0, 0, W, H); ctx.restore();
+  caption("Marketing is my day job. Code is my passion.", 3.3, t);
+}
+const KEYS = [
+  { k: "Y", c: C.y, dark: true, x: 960, y: 452, label: "Automations", side: 1 },
+  { k: "X", c: C.x, x: 770, y: 632, label: "Bug fixing", side: -1 },
+  { k: "B", c: C.b, x: 1150, y: 632, label: "Landing pages", side: 1 },
+  { k: "A", c: C.a, x: 960, y: 812, label: "Websites", side: -1 },
+];
+// 3. I quattro servizi come i quattro tasti di un gamepad
+function scenePad(t) {
+  ctx.drawImage(IMG.bg, 0, 0);
+  const h = out(seg(t, 6.9, 7.4));
+  ctx.save(); ctx.globalAlpha = h; font(96, 900, "Archivo", "expanded"); ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.fillText("Four services. Four buttons.", W / 2, 230 - (1 - h) * 30); ctx.restore();
+  ctx.beginPath(); ctx.arc(960, 632, 290 * out(seg(t, 7.0, 7.5)), 0, 7); ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.fill();
+  // sequenza di accensione A, B, X, Y come nell'intro del sito
+  const order = { A: 0, B: 1, X: 2, Y: 3 };
+  KEYS.forEach((k, i) => {
+    const s = back(seg(t, 7.2 + i * .15, 7.6 + i * .15)); if (s <= 0) return;
+    const pt = seg(t, 8.4 + order[k.k] * .3, 8.7 + order[k.k] * .3), press = Math.sin(pt * Math.PI);
+    ctx.save(); ctx.translate(k.x, k.y); ctx.scale(s, s); ctx.translate(-k.x, -k.y);
+    face(k.x, k.y, 78, k.c, k.k, k.dark, press, press);
+    ctx.restore();
+    const lp = out(seg(t, 7.7 + i * .12, 8.1 + i * .12));
+    ctx.save(); ctx.globalAlpha = lp; font(44, 800, "Archivo", "semi-expanded"); ctx.fillStyle = C.ink; ctx.textBaseline = "middle";
+    ctx.textAlign = k.side > 0 ? "left" : "right"; ctx.fillText(k.label, k.x + k.side * (112 + (1 - lp) * 20), k.y); ctx.restore();
+  });
+}
+// 4–7. Un servizio: tasto, titolo e frase a sinistra, la demo a destra
+function sceneService(t, t0, t1, key, color, dark, title, line, visual) {
+  ctx.drawImage(IMG.bg, 0, 0);
+  const inp = out(seg(t, t0, t0 + .5)), outp = seg(t, t1 - .35, t1), a = inp * (1 - outp);
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.save(); ctx.translate(-(1 - inp) * 60, 0);
+  const pr = Math.sin(seg(t, t0 + .45, t0 + .8) * Math.PI);
+  face(196, 300, 74, color, key, dark, pr, pr);
+  let fs = 100;
+  const longest = title.split(" ").reduce((a, b) => b.length > a.length ? b : a);
+  do { font(fs, 900, "Archivo", "expanded"); fs -= 4; } while (ctx.measureText(longest).width > 660 && fs > 50);
+  ctx.fillStyle = C.ink; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  const yEnd = wrap(title, 120, 500, 660, fs * 1.08);
+  font(40, 400); ctx.fillStyle = C.soft; wrap(line, 122, yEnd + 74, 650, 54);
+  ctx.restore();
+  ctx.save(); ctx.translate((1 - inp) * 120, 0); visual(t, t0, t1); ctx.restore();
+  ctx.restore();
+  brandCorner(a);
+}
+function brandCorner(a) { ctx.save(); ctx.globalAlpha = a * .9; brand(120, 1000, 30); ctx.restore(); }
+// Le demo sono già dentro browser e telefono, su sfondo trasparente: si disegnano così come sono
+function demoPair(img1, img2) {
+  return (t, t0, t1) => {
+    const mid = (t0 + t1) / 2, mix = img2 ? io(seg(t, mid - .3, mid + .3)) : 0;
+    const z = 1 + .03 * seg(t, t0, t1), w = 1100, h = w * IMG[img1].height / IMG[img1].width;
+    ctx.save(); ctx.translate(1340, 540); ctx.scale(z, z); ctx.translate(-1340, -540);
+    ctx.drawImage(IMG[img1], 790, (H - h) / 2 - 20, w, h);
+    if (mix > 0) { ctx.globalAlpha *= mix; ctx.drawImage(IMG[img2], 790, (H - h) / 2 - 20, w, h); }
+    ctx.restore();
+  };
+}
+const BUGS = [["Menu covers the logo", "Menu fixed"], ["Text unreadable on mobile", "Readable on every screen"], ["4.2 MB image, slow loading", "Image optimised: 180 KB"], ["Book button doesn't respond", "Book button works"]];
+function bugVisual(t, t0) {
+  const s = 1.18, img = IMG["bugs.jpg"];
+  ctx.save(); rr(1000, 170, img.width * s, img.height * s, 20); ctx.clip(); ctx.drawImage(img, 1000, 170, img.width * s, img.height * s); ctx.restore();
+}
+// Elenco degli errori che diventano sistemati uno alla volta (sotto il titolo, a sinistra)
+function bugList(t, t0, a) {
+  ctx.save(); ctx.globalAlpha = a;
+  rr(120, 700, 700, 230, 18); ctx.fillStyle = C.ink; ctx.fill();
+  font(27, 600, "JBMono"); ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  BUGS.forEach(([bad, ok], i) => {
+    const p = seg(t, t0 + 1.6 + i * .7, t0 + 1.9 + i * .7), fixed = p >= .5;
+    ctx.fillStyle = fixed ? "#7EE2A8" : "#FF9A97";
+    ctx.globalAlpha = a * (p > 0 && p < 1 ? .5 + Math.abs(p - .5) : 1);
+    ctx.fillText((fixed ? "✓ " : "✕ ") + (fixed ? ok : bad), 150, 748 + i * 46);
+  });
+  ctx.restore();
+}
+// 8. Chiusura con l'invito a scrivere
+function sceneCTA(t) {
+  ctx.drawImage(IMG.bg, 0, 0);
+  const p1 = out(seg(t, 32.9, 33.4)), p2 = out(seg(t, 33.4, 33.9)), p3 = out(seg(t, 33.9, 34.4));
+  ctx.save(); ctx.globalAlpha = p1; ctx.translate(0, (1 - p1) * 30);
+  font(110, 900, "Archivo", "expanded"); ctx.fillStyle = C.ink; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  const yT = wrap("Message me before you order.", 120, 300, 1050, 116); ctx.restore();
+  ctx.save(); ctx.globalAlpha = p2; font(44, 400); ctx.fillStyle = C.soft;
+  wrap("I reply quickly and tell you honestly if I'm the right fit for your project.", 124, yT + 100, 980, 60); ctx.restore();
+  ctx.save(); ctx.globalAlpha = p3; brand(124, 880, 46);
+  font(34, 600); ctx.fillStyle = C.soft; ctx.textAlign = "left"; ctx.fillText("In English or Italian, on-site or remote.", 124, 950); ctx.restore();
+  // pad piccolo a destra che si accende in sequenza
+  const cx = 1500, cy = 560, d = 130;
+  const keys = [["Y", C.y, true, 0, -d], ["X", C.x, false, -d, 0], ["B", C.b, false, d, 0], ["A", C.a, false, 0, d]];
+  ctx.beginPath(); ctx.arc(cx, cy, 250 * out(seg(t, 33.2, 33.7)), 0, 7); ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.fill();
+  keys.forEach(([k, c, dark, dx, dy], i) => {
+    const s = back(seg(t, 33.4 + i * .12, 33.8 + i * .12)); if (s <= 0) return;
+    const loop = (t - 35) % 2.4, pr = t > 35 ? Math.sin(seg(loop, ({ A: 0, B: 1, X: 2, Y: 3 })[k] * .25, ({ A: 0, B: 1, X: 2, Y: 3 })[k] * .25 + .25) * Math.PI) : 0;
+    ctx.save(); ctx.translate(cx + dx, cy + dy); ctx.scale(s, s); ctx.translate(-(cx + dx), -(cy + dy));
+    face(cx + dx, cy + dy, 66, c, k, dark, pr, pr); ctx.restore();
+  });
+}
+
+const SERVICES = [
+  [10.8, 16.3, "A", C.a, false, "Websites", "For a business, a studio, a portfolio or an event.", demoPair("nuvola.png", "casa-sullo-stretto.png")],
+  [16.3, 21.8, "B", C.b, false, "Landing pages", "One page, one goal: sell, collect leads or fill an event.", demoPair("cantina-sul-mare.png", "studio-verza.png")],
+  [21.8, 27.3, "X", C.x, false, "Bug fixing", "HTML, CSS and JavaScript problems, found and fixed.", bugVisual],
+  [27.3, 32.8, "Y", C.y, true, "Automations", "Excel, Google Sheets and CSV work, done in one click.", demoPair("sales-report.png")],
+];
+
+function draw(t) {
+  ctx.globalAlpha = 1;
+  if (t < 2.75) sceneIntro(t);
+  else if (t < 6.8) {
+    sceneSite(t);
+    const f = seg(t, 6.4, 6.8); if (f > 0) { ctx.globalAlpha = f; ctx.drawImage(IMG.bg, 0, 0); ctx.globalAlpha = 1; }
+  }
+  else if (t < 10.8) {
+    scenePad(t);
+    const f = seg(t, 10.45, 10.8); if (f > 0) { ctx.globalAlpha = f; ctx.drawImage(IMG.bg, 0, 0); ctx.globalAlpha = 1; }
+  }
+  else if (t < 32.8) {
+    const s = SERVICES.find(([a, b]) => t >= a && t < b);
+    sceneService(t, ...s);
+    if (s[2] === "X") { const a = out(seg(t, s[0], s[0] + .5)) * (1 - seg(t, s[1] - .35, s[1])); bugList(t, s[0], a); }
+  }
+  else sceneCTA(t);
+}
+
+(async () => {
+  await load();
+  const q = new URLSearchParams(location.search);
+  if (q.has("t")) { draw(parseFloat(q.get("t"))); document.title = "pronto"; return; }
+  // Registrazione in tempo reale. Senza schermo requestAnimationFrame non gira, quindi uso un timer a 30 fps
+  // e consegno io ogni fotogramma al registratore (captureStream(0) + requestFrame).
+  const stream = cv.captureStream(0), track = stream.getVideoTracks()[0];
+  const rec = new MediaRecorder(stream, { mimeType: "video/mp4;codecs=avc1.640028", videoBitsPerSecond: 6000000 });
+  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  rec.onstop = async () => {
+    const blob = new Blob(chunks, { type: "video/mp4" });
+    await fetch("/upload?name=fiverr-gig-video.mp4", { method: "POST", body: blob });
+    document.title = "fatto";
+  };
+  draw(0); rec.start(1000); track.requestFrame();
+  const t0 = performance.now();
+  let n = 0;
+  const tick = () => {
+    n += 1;
+    const t = (performance.now() - t0) / 1000;
+    if (t >= DUR) { draw(DUR); track.requestFrame(); setTimeout(() => rec.stop(), 300); return; }
+    draw(t); track.requestFrame();
+    setTimeout(tick, Math.max(0, t0 + n * 1000 / 30 - performance.now()));
+  };
+  setTimeout(tick, 1000 / 30);
+})();
+</script>
+</body>
+</html>

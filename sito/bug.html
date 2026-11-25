@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correzione bug — Simone Mulonia</title>
+<meta name="description" content="Pulsanti che non rispondono, moduli che non inviano, pagine che si rompono da telefono: trovo la causa, correggo e verifico.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://simonemulonia.netlify.app/bug.html">
+<meta property="og:title" content="Correzione bug — Simone Mulonia">
+<meta property="og:description" content="Pulsanti che non rispondono, moduli che non inviano, pagine che si rompono da telefono: trovo la causa, correggo e verifico.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simone Mulonia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://simonemulonia.netlify.app/bug.html">
+<meta property="og:image" content="https://simonemulonia.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simone Mulonia: siti web con la testa del marketing. Quattro tasti colorati A, B, X e Y come su un gamepad.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/site.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .err-console { background: var(--screen); color: #FF9A97; border-radius: 10px; padding: .7rem .9rem; font-family: var(--mono); font-size: .74rem; line-height: 1.6; }
+  .err-console .dim { color: #8C89A8; }
+  .tap { position: relative; }
+  .tap::after { content: ""; position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--b); right: 18%; top: 50%; margin-top: -13px; animation: tapping 1.4s ease-out 3 both; }
+  @keyframes tapping { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+
+  /* Demo: pagina che scappa di lato */
+  .resp-stage { background: var(--plastic); border: 2px solid var(--ink); border-radius: 14px; padding: 1rem; overflow: hidden; }
+  .resp-screen { width: calc(var(--w, 900) * 1px); max-width: 100%; margin: 0 auto; border: 6px solid var(--ink); border-radius: 16px; background: #fff; overflow-x: auto; }
+  .resp-page { padding: .8rem; }
+  .resp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; font-size: .95rem; }
+  .prods { gap: 12px; }
+  .prod { display: grid; gap: .3rem; font-size: .9rem; background: var(--plastic); border-radius: 10px; padding: .5rem; }
+  .resp-page.before .prods { display: flex; }
+  .resp-page.before .prod { width: 260px; flex: none; }
+  .resp-page.after .prods { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .resp-status { font-weight: 700; margin: .75rem 0 1rem; }
+  .resp-status.bad { color: var(--b); }
+  .resp-status.ok { color: #138A4B; }
+
+  /* Trova la riga sbagliata */
+  .lines { display: grid; gap: 4px; font-family: var(--mono); font-size: clamp(.78rem, 1.6vw, .95rem); }
+  .line-btn { font: inherit; text-align: left; white-space: pre; overflow-x: auto; background: rgba(255, 255, 255, .04); color: #DCDBEE; border: 2px solid transparent; border-radius: 8px; padding: .45rem .7rem; cursor: var(--cur-hand); display: grid; grid-template-columns: 2rem 1fr; }
+  .line-btn .n { color: #6E6B8C; user-select: none; }
+  .line-btn:hover:not(:disabled) { border-color: var(--y); background: rgba(242, 190, 0, .08); }
+  .line-btn:disabled { cursor: var(--cur-arrow); }
+  .line-btn.right { border-color: var(--a); background: rgba(34, 164, 93, .2); }
+  .line-btn.wrong { border-color: var(--b); background: rgba(229, 72, 77, .18); }
+  .lang-tag { display: inline-block; font-family: var(--pixel); font-size: .85rem; color: var(--lavender); margin-bottom: .6rem; }
+  .bug-why { margin: 1rem 0 0; padding: .9rem 1rem; border-radius: 12px; background: rgba(255, 255, 255, .08); color: #E7E6F2; display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: space-between; }
+  .bug-why p { margin: 0; flex: 1; min-width: 14rem; }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero" style="--c: var(--x)">
+    <div class="wrap ph-grid">
+      <span class="face big" aria-hidden="true" style="view-transition-name: key-x">X</span>
+      <div>
+        <h1 data-i18n="h.title">Correzione bug</h1>
+        <p class="intro" data-i18n="h.intro">Il pulsante non risponde, il modulo non invia, la pagina si rompe da telefono. Riproduco il problema, trovo la causa, la correggo e ti spiego in parole semplici cosa è cambiato.</p>
+      </div>
+      <div class="ph-price">
+        <span class="free" data-i18n="h.free">Preventivo gratuito</span>
+        <span class="launch" data-i18n="h.launch">Prezzi di lancio per i primi clienti</span>
+        <a class="btn btn-primary" href="contatti.html?servizio=bug" data-i18n="cta.quote">Richiedi un preventivo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="processo" data-sub="process" data-sub-color="var(--x)" style="--c: var(--x)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="process" aria-hidden="true"></svg></span><h2 data-i18n="p.title">Dalla segnalazione alla soluzione.</h2></div>
+        <p data-i18n="p.lead">Un caso tipico: un ristorante mi scrive perché da telefono il pulsante per prenotare non fa niente.</p>
+      </div>
+
+      <div class="process" id="process" style="--c: var(--x)">
+        <ol class="steps-bar"></ol>
+        <div class="stage">
+          <div class="stage-bar" aria-hidden="true"><span></span><span></span><span></span><div class="stage-url"></div></div>
+          <div class="stage-body" aria-live="polite"></div>
+        </div>
+        <div class="step-info">
+          <p class="step-count"></p>
+          <h3></h3>
+          <p class="step-desc"></p>
+          <div class="step-nav"></div>
+        </div>
+
+        <div class="step-src">
+          <div data-step data-url="WhatsApp">
+            <span class="s-title" data-i18n="s1.t">Segnalazione</span>
+            <span class="s-desc" data-i18n="s1.d">Mi scrivi come preferisci, anche con un messaggio vocale. Ti faccio solo le domande utili: cosa succede, dove, da quale dispositivo.</span>
+            <div class="s-visual">
+              <div class="bubble them"><span data-i18n="s1.m1">Ciao Simone, dal telefono il pulsante Prenota non fa niente. Da computer invece funziona!</span><small data-i18n="s1.who">Ristorante, 9:12</small></div>
+              <div class="bubble me"><span data-i18n="s1.m2">Ricevuto, ci guardo subito. Che telefono usi?</span><small>9:14</small></div>
+              <div class="bubble them"><span data-i18n="s1.m3">Un iPhone. Ma anche mia sorella con Android ha lo stesso problema.</span><small>9:15</small></div>
+            </div>
+          </div>
+
+          <div data-step data-url="ristorante-esempio.it">
+            <span class="s-title" data-i18n="s2.t">Riproduco il problema</span>
+            <span class="s-desc" data-i18n="s2.d">Apro il sito come lo vede il cliente, su un telefono vero e con gli strumenti per sviluppatori. Finché non vedo il problema con i miei occhi, non tocco il codice.</span>
+            <div class="s-visual">
+              <div class="split">
+                <div class="phone-ui"><div class="stack" style="padding:.8rem">
+                  <span class="sk dark t w70"></span><span class="sk w90"></span><span class="sk img" style="height:70px"></span>
+                  <span class="btn btn-primary btn-sm tap" style="width:100%" data-i18n="s2.btn">Prenota</span>
+                </div></div>
+                <div class="err-console"><span class="dim">Console</span><br>✕ Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')<br><span class="dim">at menu-mobile.js:14</span></div>
+              </div>
+              <span class="chip-ui bad" data-i18n="s2.c">Problema riprodotto: solo nel menu da telefono</span>
+            </div>
+          </div>
+
+          <div data-step data-url="menu-mobile.js">
+            <span class="s-title" data-i18n="s3.t">Trovo la causa</span>
+            <span class="s-desc" data-i18n="s3.d">L'errore porta alla riga 14. Il codice cerca un pulsante chiamato prenota-btn, ma nel menu da telefono il pulsante si chiama btn-prenota. Non lo trova, e il clic non fa niente.</span>
+            <div class="s-visual">
+              <pre class="code-ui"><span class="cm">&lt;!-- menu-mobile.html --&gt;</span>
+&lt;button id="btn-prenota"&gt;Prenota&lt;/button&gt;
+
+<span class="cm">// menu-mobile.js</span>
+<span class="hl">const btn = document.getElementById("prenota-btn");</span>btn.addEventListener("click", apriPrenotazione);</pre>
+              <span class="chip-ui info" data-i18n="s3.c">Causa: due nomi diversi per lo stesso pulsante</span>
+            </div>
+          </div>
+
+          <div data-step data-url="menu-mobile.js">
+            <span class="s-title" data-i18n="s4.t">Correggo</span>
+            <span class="s-desc" data-i18n="s4.d">Uso il nome giusto e aggiungo una protezione: se un giorno il pulsante manca, la pagina non va più in errore. Una modifica piccola e mirata, senza riscrivere quello che funziona.</span>
+            <div class="s-visual">
+              <pre class="code-ui"><span class="del">- const btn = document.getElementById("prenota-btn");</span><span class="del">- btn.addEventListener("click", apriPrenotazione);</span><span class="add">+ const btn = document.getElementById("btn-prenota");</span><span class="add">+ btn?.addEventListener("click", apriPrenotazione);</span></pre>
+              <span class="chip-ui good" data-i18n="s4.c">2 righe cambiate</span>
+            </div>
+          </div>
+
+          <div data-step data-url="test">
+            <span class="s-title" data-i18n="s5.t">Verifico</span>
+            <span class="s-desc" data-i18n="s5.d">Riprovo tutto, non solo il pulsante: altri browser, altri telefoni e le parti del sito vicine alla modifica, per essere sicuro di non aver rotto altro.</span>
+            <div class="s-visual">
+              <div class="card-ui">
+                <ul class="checklist" data-checklist>
+                  <li data-i18n="s5.l1">Computer: Chrome, Firefox, Safari</li>
+                  <li data-i18n="s5.l2">Telefono: iPhone e Android</li>
+                  <li data-i18n="s5.l3">Prenotazione di prova inviata</li>
+                  <li data-i18n="s5.l4">Console senza errori</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div data-step data-url="WhatsApp">
+            <span class="s-title" data-i18n="s6.t">Ti spiego cosa è cambiato</span>
+            <span class="s-desc" data-i18n="s6.d">Alla fine ricevi una spiegazione in parole semplici: cosa non andava, cosa ho cambiato e come l'ho verificato. Niente gergo tecnico.</span>
+            <div class="s-visual">
+              <div class="bubble me"><span data-i18n="s6.m1">Fatto! Il pulsante del menu da telefono cercava un nome sbagliato, per questo non rispondeva. L'ho corretto e l'ho provato su iPhone e Android: ora funziona ovunque.</span><small>11:40</small></div>
+              <div class="bubble them"><span data-i18n="s6.m2">Perfetto, è appena arrivata una prenotazione. Grazie!</span><small>11:52</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-tint" id="demo" data-sub="demo" data-sub-color="var(--x)" style="--c: var(--x)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="demo" aria-hidden="true"></svg></span><h2 data-i18n="d.title">Le demo: due bug veri da provare.</h2></div>
+        <p data-i18n="d.lead">Due problemi che capitano spesso. Prova tu a farli succedere, poi guarda come li ho risolti.</p>
+      </div>
+      <div class="demo-stack">
+      <div class="demo-box widget" id="resp">
+        <h3 data-i18n="r.title">La pagina che scappa di lato da telefono</h3>
+        <p data-i18n="r.lead">Un negozio online mostra tre prodotti affiancati, ognuno largo 260 pixel. Da computer va benissimo, da telefono la pagina esce dallo schermo. Stringi lo schermo con il cursore e confronta prima e dopo.</p>
+        <div class="widget-controls">
+          <label style="flex:1;min-width:14rem"><span><span data-i18n="r.width">Larghezza dello schermo</span>: <output id="rW">900</output> px</span><input type="range" id="rRange" min="320" max="900" step="10" value="900"></label>
+          <div class="seg" role="group" aria-label="Versione" data-i18n-aria="r.ver" id="rSeg">
+            <button type="button" data-v="before" aria-pressed="true" data-i18n="bug.before">Prima</button>
+            <button type="button" data-v="after" aria-pressed="false" data-i18n="bug.after">Dopo</button>
+          </div>
+        </div>
+        <div class="resp-stage">
+          <div class="resp-screen" id="rScreen">
+            <div class="resp-page before" id="rPage">
+              <div class="resp-head"><b>Bottega Esempio</b><span class="sk w30" style="width:80px"></span></div>
+              <div class="prods">
+                <div class="prod"><span class="photo" style="height:90px"></span><b data-i18n="r.p1">Tazza in ceramica</b><span>18 €</span></div>
+                <div class="prod"><span class="photo b" style="height:90px"></span><b data-i18n="r.p2">Piatto dipinto</b><span>32 €</span></div>
+                <div class="prod"><span class="photo c" style="height:90px"></span><b data-i18n="r.p3">Vaso piccolo</b><span>25 €</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="resp-status" id="rStatus" aria-live="polite"></p>
+        <div class="compare">
+          <div class="pane before"><div class="pane-head"><span data-i18n="bug.before">Prima</span><span class="tag bad" data-i18n="r.fixed">larghezza fissa</span></div><pre class="code-ui">.prodotti {
+  display: flex;
+}
+.prodotto {
+  <span class="hl" style="display:inline">width: 260px;</span>
+  <span class="hl" style="display:inline">flex: none;</span>
+}</pre></div>
+          <div class="pane after"><div class="pane-head"><span data-i18n="bug.after">Dopo</span><span class="tag good" data-i18n="r.fluid">si adatta</span></div><pre class="code-ui">.prodotti {
+  display: grid;
+  grid-template-columns:
+    <span class="add" style="display:inline">repeat(auto-fit, minmax(160px, 1fr));</span>
+  gap: 12px;
+}</pre></div>
+        </div>
+      </div>
+
+      <div class="demo-box widget" id="dst">
+        <h3 data-i18n="n.title">La notte che spariva</h3>
+        <p data-i18n="n.lead">Un modulo di prenotazione calcola le notti dividendo le ore per 24. Funziona quasi sempre, tranne quando scatta l'ora legale. Prova con le date preimpostate, poi cambiale.</p>
+        <div class="widget-controls">
+          <label><span data-i18n="bug.in">Arrivo</span><input type="date" id="bugA" value="2027-03-27"></label>
+          <label><span data-i18n="bug.out">Partenza</span><input type="date" id="bugB" value="2027-03-29"></label>
+        </div>
+        <div class="compare">
+          <div class="pane before">
+            <div class="pane-head"><span data-i18n="bug.before">Prima</span><span class="tag" id="bugTagA"></span></div>
+            <pre class="code-ui" id="bugCodeA"></pre>
+            <div class="result" id="bugResA"></div>
+          </div>
+          <div class="pane after">
+            <div class="pane-head"><span data-i18n="bug.after">Dopo</span><span class="tag good" data-i18n="bug.correct">corretto</span></div>
+            <pre class="code-ui" id="bugCodeB"></pre>
+            <div class="result" id="bugResB"></div>
+          </div>
+        </div>
+        <div class="why"><p id="bugWhy"></p></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-dark" id="gioco" data-sub="game" data-sub-color="var(--x)" style="--c: var(--x)">
+    <div class="wrap">
+      <div class="game-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="game" aria-hidden="true"></svg></span><h2 class="h2" data-i18n="g.title">Minigioco: Trova la riga sbagliata</h2></div>
+        <p data-i18n="g.text">Cinque pezzi di codice, ognuno con un errore classico. Clicca la riga che lo contiene.</p>
+      </div>
+      <div class="arcade">
+        <div class="arcade-hud">
+          <span class="title">DEBUG</span>
+          <span class="stat"><span data-i18n="g.round">Round</span>: <span id="dbRound">1</span>/5</span>
+          <span class="stat"><span data-i18n="g.score">Punti</span>: <span id="dbScore">0</span></span>
+        </div>
+        <div class="arcade-screen">
+          <div>
+            <span class="lang-tag" id="dbLang"></span>
+            <div class="lines" id="dbLines"></div>
+            <div class="bug-why" id="dbWhy" hidden><p id="dbWhyText"></p><button class="btn btn-yellow btn-sm" id="dbNext" type="button"></button></div>
+          </div>
+          <div class="arcade-overlay" id="dbOverlay">
+            <div>
+              <strong id="dbOverTitle"></strong>
+              <p id="dbOverText"></p>
+              <button class="btn btn-yellow" id="dbStart" type="button"></button>
+            </div>
+          </div>
+        </div>
+        <p class="arcade-foot" data-i18n="g.foot">Trova almeno 4 errori su 5 per sbloccare l'obiettivo <b>Debugger</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-clear" id="preventivo" data-sub="quote" data-sub-color="var(--x)">
+    <div class="wrap">
+      <div class="quote-band" style="--c: var(--x)">
+        <div>
+          <h2 data-i18n="q.title">C'è qualcosa che non funziona sul tuo sito?</h2>
+          <p data-i18n="q.text">Descrivimi il problema e mandami il link. Ti dico quanto costa sistemarlo prima di iniziare.</p>
+        </div>
+        <a class="btn btn-yellow" href="contatti.html?servizio=bug" data-i18n="cta.quote">Richiedi un preventivo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Site.page({
+  id: "bug",
+  title: { it: "Correzione bug — Simone Mulonia", en: "Bug fixing — Simone Mulonia" },
+  en: {
+    "h.title": "Bug fixing",
+    "h.intro": "The button doesn't respond, the form won't send, the page breaks on mobile. I reproduce the problem, find the cause, fix it and explain in plain words what changed.",
+    "h.free": "Free quote", "h.launch": "Launch prices for the first clients", "cta.quote": "Get a quote",
+    "r.title": "The page that slides sideways on mobile", "r.lead": "An online shop shows three products side by side, each 260 pixels wide. On desktop it looks great, on mobile the page spills off the screen. Narrow the screen with the slider and compare before and after.",
+    "r.width": "Screen width", "r.ver": "Version", "r.p1": "Ceramic mug", "r.p2": "Painted plate", "r.p3": "Small vase", "r.fixed": "fixed width", "r.fluid": "adapts",
+    "n.title": "The missing night", "n.lead": "A booking form counts nights by dividing hours by 24. It works almost always, except when daylight saving time starts. Try the preset dates, then change them.",
+    "p.title": "From report to fix.", "p.lead": "A typical case: a restaurant tells me the booking button does nothing on mobile.",
+    "s1.t": "Report", "s1.d": "Message me however you like, even with a voice note. I only ask useful questions: what happens, where, on which device.",
+    "s1.m1": "Hi Simone, on my phone the Book button does nothing. On the computer it works!", "s1.who": "Restaurant, 9:12",
+    "s1.m2": "Got it, I'll look right away. Which phone are you using?", "s1.m3": "An iPhone. But my sister has the same problem on Android.",
+    "s2.t": "Reproduce the issue", "s2.d": "I open the site the way the customer sees it, on a real phone and with developer tools. Until I see the problem with my own eyes, I don't touch the code.",
+    "s2.btn": "Book", "s2.c": "Issue reproduced: only in the mobile menu",
+    "s3.t": "Find the cause", "s3.d": "The error points to line 14. The code looks for a button called prenota-btn, but in the mobile menu the button is called btn-prenota. It can't find it, so the click does nothing.",
+    "s3.c": "Cause: two different names for the same button",
+    "s4.t": "Fix it", "s4.d": "I use the right name and add a safeguard: if the button is ever missing, the page won't throw an error. A small, targeted change, without rewriting what works.",
+    "s4.c": "2 lines changed",
+    "s5.t": "Check", "s5.d": "I retest everything, not just the button: other browsers, other phones and the parts of the site near the change, to make sure nothing else broke.",
+    "s5.l1": "Desktop: Chrome, Firefox, Safari", "s5.l2": "Mobile: iPhone and Android", "s5.l3": "Test booking sent", "s5.l4": "Console with no errors",
+    "s6.t": "Explain what changed", "s6.d": "At the end you get a plain-language explanation: what was wrong, what I changed and how I checked it. No jargon.",
+    "s6.m1": "Done! The mobile menu button was looking for the wrong name, that's why it didn't respond. I fixed it and tested on iPhone and Android: it now works everywhere.", "s6.m2": "Perfect, a booking just came in. Thanks!",
+    "d.title": "The demos: two real bugs to try.", "d.lead": "Two problems that happen all the time. Try making them happen yourself, then see how I fixed them.",
+    "bug.in": "Check-in", "bug.out": "Check-out", "bug.before": "Before", "bug.after": "After", "bug.correct": "correct",
+    "g.title": "Mini-game: Spot the bad line", "g.text": "Five pieces of code, each with a classic mistake. Click the line that contains it.",
+    "g.round": "Round", "g.score": "Score", "g.foot": "Find at least 4 mistakes out of 5 to unlock the <b>Debugger</b> achievement.",
+    "q.title": "Is something broken on your website?", "q.text": "Describe the problem and send me the link. I'll tell you what the fix costs before I start."
+  },
+  str: {
+    it: {
+      rOver: (px) => `✕ ${px} px fuori dallo schermo: chi visita deve scorrere di lato per vedere i prodotti.`, rOk: "✓ Tutto visibile, senza scorrere di lato.",
+      night: (n) => `${n} ${n === 1 ? "notte" : "notti"}`, wrong: "sbagliato", right: "giusto",
+      whyBug: (d) => `Il ${d}, alle 2 di notte, in Italia l'orologio va avanti di un'ora: quel giorno dura 23 ore, non 24. Dividendo le ore per 24 e arrotondando per difetto, una notte sparisce. Calcolando le date in UTC il problema non esiste più.`,
+      whyOk: "Con queste date non c'è un cambio d'ora, quindi anche il codice vecchio dà il risultato giusto. Per questo i bug del genere passano inosservati per mesi. Prova con l'ultimo fine settimana di marzo.",
+      badDates: "Scegli una partenza successiva all'arrivo.",
+      whys: [
+        "Con un solo = la riga assegna 18 invece di confrontare: la condizione è sempre vera. Serve ===.",
+        "Con <= il ciclo fa un giro in più: prodotti[3] non esiste e toUpperCase va in errore. Serve <.",
+        "Manca await prima di fetch: risposta è una promessa, non ancora la risposta del server.",
+        "Il metodo si chiama getElementById, con la d minuscola. JavaScript distingue maiuscole e minuscole.",
+        "In CSS la proprietà si scrive color, all'americana. Con colour il browser la ignora e il testo resta nero."
+      ],
+      startTitle: "Trova la riga sbagliata", startText: "Ogni pezzo di codice ha un solo errore. Hai un tentativo per round.", start: "Inizia",
+      right2: "Trovato!", wrong2: "No, era un'altra riga.", next: "Avanti", results: "Vedi il risultato",
+      endTitle: (s) => s >= 4 ? "Debugger nato!" : "Ci sei quasi!", endText: (s) => `Hai trovato ${s} errori su 5. ${s >= 4 ? "È esattamente quello che faccio sui siti dei clienti." : "Riprova: ne servono almeno 4."}`, again: "Gioca ancora",
+      lineAria: (n) => `Riga ${n}`
+    },
+    en: {
+      rOver: (px) => `✕ ${px} px off the screen: visitors have to scroll sideways to see the products.`, rOk: "✓ Everything visible, no sideways scrolling.",
+      night: (n) => `${n} ${n === 1 ? "night" : "nights"}`, wrong: "wrong", right: "right",
+      whyBug: (d) => `On ${d} at 2 a.m. clocks in Italy go forward one hour: that day lasts 23 hours, not 24. Dividing hours by 24 and rounding down makes a night disappear. Computing dates in UTC removes the problem.`,
+      whyOk: "There's no clock change between these dates, so the old code gives the right result too. That's why bugs like this go unnoticed for months. Try the last weekend of March.",
+      badDates: "Pick a check-out date after check-in.",
+      whys: [
+        "With a single = the line assigns 18 instead of comparing: the condition is always true. It needs ===.",
+        "With <= the loop runs once too many: prodotti[3] doesn't exist and toUpperCase throws. It needs <.",
+        "await is missing before fetch: risposta is a promise, not the server's response yet.",
+        "The method is called getElementById, with a lowercase d. JavaScript is case-sensitive.",
+        "In CSS the property is spelled color, American style. With colour the browser ignores it and the text stays black."
+      ],
+      startTitle: "Spot the bad line", startText: "Each piece of code has exactly one mistake. You get one try per round.", start: "Start",
+      right2: "Found it!", wrong2: "No, it was another line.", next: "Next", results: "See your score",
+      endTitle: (s) => s >= 4 ? "A born debugger!" : "Almost there!", endText: (s) => `You found ${s} mistakes out of 5. ${s >= 4 ? "That's exactly what I do on clients' websites." : "Try again: you need at least 4."}`, again: "Play again",
+      lineAria: (n) => `Line ${n}`
+    }
+  },
+  init(S) {
+    S.stepper(document.getElementById("process"), { quoteHref: "contatti.html?servizio=bug" });
+
+    /* ---------- Demo: la pagina che scappa di lato ---------- */
+    const rRange = document.getElementById("rRange"), rScreen = document.getElementById("rScreen"), rPage = document.getElementById("rPage");
+    let rVer = "before";
+    function rRender() {
+      rScreen.style.setProperty("--w", rRange.value);
+      document.getElementById("rW").textContent = rRange.value;
+      rPage.className = `resp-page ${rVer}`;
+      document.getElementById("rSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === rVer)));
+      // Leggere scrollWidth forza il calcolo del layout: il valore è già aggiornato
+      const over = rScreen.scrollWidth - rScreen.clientWidth;
+      const st = document.getElementById("rStatus");
+      st.className = `resp-status ${over > 2 ? "bad" : "ok"}`;
+      st.textContent = over > 2 ? S.t("rOver")(over) : S.t("rOk");
+    }
+    rRange.addEventListener("input", () => { rRender(); S.unlock("tourist"); });
+    document.getElementById("rSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { rVer = b.dataset.v; rRender(); } });
+    rRender();
+    S.onLang(rRender);
+    addEventListener("resize", rRender);
+
+    /* ---------- Demo: il bug dell'ora legale ---------- */
+    const DAY = 86400000;
+    function romeOffset(iso) {
+      const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Rome", timeZoneName: "shortOffset" }).formatToParts(new Date(iso + "T00:00:00Z"));
+      return Number(parts.find(p => p.type === "timeZoneName").value.replace("GMT", "") || 0);
+    }
+    const utc = (iso) => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+    const a = document.getElementById("bugA"), b = document.getElementById("bugB");
+    let touched = false;
+    function refresh() {
+      const codeA = document.getElementById("bugCodeA"), codeB = document.getElementById("bugCodeB");
+      const resA = document.getElementById("bugResA"), resB = document.getElementById("bugResB");
+      const tagA = document.getElementById("bugTagA"), why = document.getElementById("bugWhy");
+      if (!a.value || !b.value || b.value <= a.value) {
+        resA.textContent = ""; resB.textContent = ""; tagA.textContent = ""; tagA.className = "tag";
+        why.textContent = S.t("badDates"); return;
+      }
+      const [ya, ma, da] = a.value.split("-").map(Number);
+      const [yb, mb, db] = b.value.split("-").map(Number);
+      const days = Math.round((utc(b.value) - utc(a.value)) / DAY);
+      const hours = days * 24 - (romeOffset(b.value) - romeOffset(a.value));
+      const before = Math.floor(hours / 24), ok = before === days;
+      codeA.innerHTML = `const a = new Date(${ya}, ${ma - 1}, ${da});\nconst b = new Date(${yb}, ${mb - 1}, ${db});\nconst notti = <span class="hl" style="display:inline">Math.floor((b - a) / 86400000)</span>;\n<span class="cm">// ${hours} h / 24 = ${(hours / 24).toFixed(3)}</span>`;
+      codeB.innerHTML = `const a = Date.UTC(${ya}, ${ma - 1}, ${da});\nconst b = Date.UTC(${yb}, ${mb - 1}, ${db});\nconst notti = Math.round((b - a) / 86400000);\n<span class="cm">// ${days * 24} h / 24 = ${days.toFixed(3)}</span>`;
+      resA.textContent = S.t("night")(before);
+      resB.textContent = S.t("night")(days);
+      tagA.textContent = ok ? S.t("right") : S.t("wrong");
+      tagA.className = `tag ${ok ? "good" : "bad"}`;
+      if (ok) { why.textContent = S.t("whyOk"); return; }
+      let change = a.value;
+      for (let x = utc(a.value); x < utc(b.value); x += DAY) {
+        const iso = new Date(x).toISOString().slice(0, 10), next = new Date(x + DAY).toISOString().slice(0, 10);
+        if (romeOffset(next) !== romeOffset(iso)) { change = iso; break; }
+      }
+      why.textContent = S.t("whyBug")(new Date(utc(change) + 12 * 3600000).toLocaleDateString(S.lang === "en" ? "en-GB" : "it-IT", { day: "numeric", month: "long", timeZone: "UTC" }));
+    }
+    [a, b].forEach(el => el.addEventListener("input", () => { refresh(); if (!touched) { touched = true; S.unlock("tourist"); } }));
+    refresh();
+    S.onLang(refresh);
+
+    /* ---------- Trova la riga sbagliata ---------- */
+    const ROUNDS = [
+      { lang: "JavaScript", bad: 1, lines: ["const eta = Number(input.value);", "if (eta = 18) {", "  mostra(\"Benvenuto!\");", "}"] },
+      { lang: "JavaScript", bad: 1, lines: ["const prodotti = [\"pane\", \"latte\", \"uova\"];", "for (let i = 0; i <= prodotti.length; i++) {", "  console.log(prodotti[i].toUpperCase());", "}"] },
+      { lang: "JavaScript", bad: 1, lines: ["async function caricaOrari() {", "  const risposta = fetch(\"/api/orari\");", "  const orari = await risposta.json();", "  mostra(orari);", "}"] },
+      { lang: "JavaScript", bad: 0, lines: ["const menu = document.getElementByID(\"menu\");", "const bottone = document.querySelector(\".apri\");", "bottone.addEventListener(\"click\", () => {", "  menu.classList.toggle(\"aperto\");", "});"] },
+      { lang: "CSS", bad: 2, lines: [".pulsante {", "  background: #5847C9;", "  colour: white;", "  padding: 12px 20px;", "}"] }
+    ];
+    const linesEl = document.getElementById("dbLines");
+    const whyEl = document.getElementById("dbWhy");
+    const overlay = document.getElementById("dbOverlay");
+    let round = 0, score = 0, state = "start", answered = false, lastOk = false;
+
+    function overlayTexts() {
+      const tt = document.getElementById("dbOverTitle"), tx = document.getElementById("dbOverText"), bt = document.getElementById("dbStart");
+      if (state === "start") { tt.textContent = S.t("startTitle"); tx.textContent = S.t("startText"); bt.textContent = S.t("start"); }
+      if (state === "end") { tt.textContent = S.t("endTitle")(score); tx.textContent = S.t("endText")(score); bt.textContent = S.t("again"); }
+    }
+    function renderRound() {
+      const r = ROUNDS[round];
+      document.getElementById("dbRound").textContent = round + 1;
+      document.getElementById("dbScore").textContent = score;
+      document.getElementById("dbLang").textContent = r.lang;
+      linesEl.innerHTML = r.lines.map((l, i) => `<button class="line-btn" type="button" data-i="${i}" aria-label="${S.esc(S.t("lineAria")(i + 1))}: ${S.esc(l.trim())}"><span class="n">${i + 1}</span><span>${S.esc(l)}</span></button>`).join("");
+      whyEl.hidden = true; answered = false;
+    }
+    function showWhy() {
+      document.getElementById("dbWhyText").textContent = `${lastOk ? S.t("right2") : S.t("wrong2")} ${S.t("whys")[round]}`;
+      document.getElementById("dbNext").textContent = round === 4 ? S.t("results") : S.t("next");
+      whyEl.hidden = false;
+    }
+    linesEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".line-btn");
+      if (!btn || answered) return;
+      answered = true;
+      const r = ROUNDS[round], i = Number(btn.dataset.i);
+      lastOk = i === r.bad;
+      if (lastOk) { score++; S.burstAt(btn, 14, ["#22A45D", "#F2BE00"]); }
+      linesEl.querySelectorAll(".line-btn").forEach((x, j) => {
+        x.disabled = true;
+        if (j === r.bad) x.classList.add("right");
+        else if (j === i) x.classList.add("wrong");
+      });
+      document.getElementById("dbScore").textContent = score;
+      showWhy();
+      document.getElementById("dbNext").focus();
+    });
+    document.getElementById("dbNext").addEventListener("click", () => {
+      if (round < 4) { round++; renderRound(); linesEl.querySelector("button").focus(); return; }
+      state = "end"; overlayTexts(); overlay.hidden = false;
+      S.burstAt(overlay, score >= 4 ? 40 : 10);
+      if (score >= 4) S.unlock("debug");
+    });
+    document.getElementById("dbStart").addEventListener("click", () => {
+      round = 0; score = 0; state = "play"; renderRound(); overlay.hidden = true; linesEl.querySelector("button").focus();
+    });
+    overlayTexts();
+    S.onLang(() => { overlayTexts(); if (state === "play" && answered) showWhy(); });
+  }
+});
+</script>
+</body>
+</html>

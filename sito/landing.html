@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing page — Simone Mulonia</title>
+<meta name="description" content="Landing page con un solo obiettivo: vendere, raccogliere contatti o riempire un evento. Testi, design, sviluppo e misurazione.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://simonemulonia.netlify.app/landing.html">
+<meta property="og:title" content="Landing page — Simone Mulonia">
+<meta property="og:description" content="Landing page con un solo obiettivo: vendere, raccogliere contatti o riempire un evento. Testi, design, sviluppo e misurazione.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simone Mulonia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://simonemulonia.netlify.app/landing.html">
+<meta property="og:image" content="https://simonemulonia.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simone Mulonia: siti web con la testa del marketing. Quattro tasti colorati A, B, X e Y come su un gamepad.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/site.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .goal-choices { display: grid; gap: .6rem; }
+  .goal-choices button { font: inherit; font-weight: 700; text-align: left; padding: .9rem 1rem; border-radius: 12px; border: 2px solid var(--ink); background: #fff; cursor: var(--cur-hand); display: flex; align-items: center; gap: .75rem; }
+  .goal-choices button::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); flex: none; }
+  .goal-choices button[aria-pressed="true"] { background: color-mix(in srgb, var(--b) 14%, #fff); }
+  .goal-choices button[aria-pressed="true"]::before { background: var(--b); box-shadow: inset 0 0 0 3px #fff; }
+  .wire { display: grid; gap: .45rem; }
+  .wire div { border: 2px dashed var(--rule); border-radius: 8px; padding: .45rem .7rem; font-size: .82rem; font-weight: 700; color: var(--ink-soft); display: flex; justify-content: space-between; }
+  .wire div:first-child { border-color: var(--b); color: var(--ink); padding: .9rem .7rem; }
+  .wire div:last-child { border-color: var(--b); color: var(--ink); }
+  .variant { position: relative; }
+  .variant.lose { opacity: .55; }
+  .variant.lose b { text-decoration: line-through; }
+  .variant .tagv { position: absolute; top: -.6rem; right: .7rem; }
+  .lp-phone { padding: .9rem; display: grid; gap: .55rem; background: var(--lp-bg, #F4F8EE); }
+  .lp-phone b { font-size: 1rem; line-height: 1.2; color: var(--lp-ink, #22301F); }
+  .lp-phone span { font-size: .72rem; color: #586653; }
+  .lp-phone .lp-cta { background: var(--lp-acc, #8C2F4B); color: #fff; border-radius: 999px; padding: .45rem .7rem; text-align: center; font-weight: 700; font-size: .75rem; }
+
+  /* Sfida A/B */
+  .ab-q { font-weight: 700; font-size: 1.15rem; margin: 0 0 1rem; color: #fff; }
+  .ab-options { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .ab-opt { font: inherit; text-align: left; background: #fff; color: var(--ink); border: 3px solid #3A3760; border-radius: 14px; padding: 1rem 1.1rem; cursor: var(--cur-hand); min-height: 7rem; display: grid; align-content: start; gap: .5rem; transition: transform .2s var(--spring); }
+  .ab-opt:hover:not(:disabled) { transform: translateY(-3px); }
+  .ab-opt:disabled { cursor: var(--cur-arrow); }
+  .ab-opt .lab { font-family: var(--pixel); font-weight: 600; font-size: 1.1rem; color: var(--purple); }
+  .ab-opt .val { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+  .ab-opt.right { border-color: var(--a); box-shadow: 0 0 0 3px var(--a); }
+  .ab-opt.wrong { border-color: var(--b); opacity: .7; }
+  .ab-why { margin: 1rem 0 0; padding: .9rem 1rem; border-radius: 12px; background: rgba(255, 255, 255, .08); color: #E7E6F2; display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: space-between; }
+  .ab-why p { margin: 0; flex: 1; min-width: 14rem; }
+  @media (max-width: 640px) { .ab-options { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero" style="--c: var(--b)">
+    <div class="wrap ph-grid">
+      <span class="face big" aria-hidden="true" style="view-transition-name: key-b">B</span>
+      <div>
+        <h1 data-i18n="h.title">Landing page</h1>
+        <p class="intro" data-i18n="h.intro">Una pagina sola, costruita attorno a un obiettivo: vendere un prodotto, raccogliere contatti o riempire un evento. Ogni parola e ogni pulsante lavorano per quello.</p>
+      </div>
+      <div class="ph-price">
+        <span class="free" data-i18n="h.free">Preventivo gratuito</span>
+        <span class="launch" data-i18n="h.launch">Prezzi di lancio per i primi clienti</span>
+        <a class="btn btn-primary" href="contatti.html?servizio=landing" data-i18n="cta.quote">Richiedi un preventivo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="processo" data-sub="process" data-sub-color="var(--b)" style="--c: var(--b)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="process" aria-hidden="true"></svg></span><h2 data-i18n="p.title">Dall'obiettivo alla pagina online.</h2></div>
+        <p data-i18n="p.lead">Scegli tu l'obiettivo nella prima tappa: testi, pulsanti e risultati delle tappe successive cambiano di conseguenza.</p>
+      </div>
+
+      <div class="process" id="process" style="--c: var(--b)">
+        <ol class="steps-bar"></ol>
+        <div class="stage">
+          <div class="stage-bar" aria-hidden="true"><span></span><span></span><span></span><div class="stage-url"></div></div>
+          <div class="stage-body" aria-live="polite"></div>
+        </div>
+        <div class="step-info">
+          <p class="step-count"></p>
+          <h3></h3>
+          <p class="step-desc"></p>
+          <div class="step-nav"></div>
+        </div>
+
+        <div class="step-src">
+          <div data-step data-url="brief">
+            <span class="s-title" data-i18n="s1.t">Obiettivo</span>
+            <span class="s-desc" data-i18n="s1.d">Una landing page fa una cosa sola, e la fa bene. Prima di tutto decidiamo quale. Prova: scegli un obiettivo qui a fianco.</span>
+            <div class="s-visual">
+              <span class="label-ui" data-i18n="s1.q">Cosa deve fare la pagina?</span>
+              <div class="goal-choices">
+                <button type="button" data-goal="sell" data-i18n="g.sell">Vendere un prodotto</button>
+                <button type="button" data-goal="lead" data-i18n="g.lead">Raccogliere contatti</button>
+                <button type="button" data-goal="event" data-i18n="g.event">Riempire un evento</button>
+              </div>
+              <span class="chip-ui info"><span data-i18n="s1.for">Esempio scelto:</span>&nbsp;<span data-goal-text="example"></span></span>
+            </div>
+          </div>
+
+          <div data-step data-url="struttura">
+            <span class="s-title" data-i18n="s2.t">Struttura</span>
+            <span class="s-desc" data-i18n="s2.d">Disegno l'ordine delle sezioni: in alto la promessa e il pulsante, poi i motivi per crederci, le risposte ai dubbi e di nuovo il pulsante. Niente menu che portano altrove.</span>
+            <div class="s-visual">
+              <div class="wire">
+                <div><span data-i18n="w1">Titolo e pulsante</span><span data-goal-text="cta"></span></div>
+                <div><span data-i18n="w2">Benefici</span><span>3</span></div>
+                <div><span data-i18n="w3">Prove: recensioni e numeri</span></div>
+                <div><span data-i18n="w4">Domande frequenti</span></div>
+                <div><span data-i18n="w5">Pulsante finale</span><span data-goal-text="cta"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div data-step data-url="testi">
+            <span class="s-title" data-i18n="s3.t">Testi</span>
+            <span class="s-desc" data-i18n="s3.d">Scrivo più versioni del titolo e scelgo la più chiara: dice cosa ottieni, non quanto è bravo chi la vende. È il mio lavoro di tutti i giorni nel marketing.</span>
+            <div class="s-visual">
+              <div class="card-ui soft variant lose"><span class="chip-ui bad tagv" data-i18n="s3.a">Versione A</span><b data-goal-text="headA"></b></div>
+              <div class="card-ui variant"><span class="chip-ui good tagv" data-i18n="s3.b">Versione B, scelta</span><b style="font-size:1.15rem" data-goal-text="head"></b><div style="color:var(--ink-soft);font-size:.92rem" data-goal-text="sub"></div></div>
+              <span class="chip-ui info" data-i18n="s3.c">Pulsante: dice cosa succede dopo il clic</span>
+            </div>
+          </div>
+
+          <div data-step data-url="anteprima">
+            <span class="s-title" data-i18n="s4.t">Design e telefono</span>
+            <span class="s-desc" data-i18n="s4.d">Colori, caratteri e immagini seguono il tuo marchio. Poi provo la pagina prima di tutto da telefono, perché è lì che arriva la maggior parte delle visite dai social.</span>
+            <div class="s-visual">
+              <div class="phone-ui"><div class="lp-phone" data-lp>
+                <span data-goal-text="brand"></span>
+                <b data-goal-text="head"></b>
+                <span data-goal-text="sub"></span>
+                <div class="lp-cta" data-goal-text="cta"></div>
+                <span class="sk w90"></span><span class="sk w70"></span>
+              </div></div>
+            </div>
+          </div>
+
+          <div data-step data-url="statistiche">
+            <span class="s-title" data-i18n="s5.t">Online e misurazione</span>
+            <span class="s-desc" data-i18n="s5.d">Pubblico la pagina e attivo statistiche rispettose della privacy. Così sai quante persone arrivano, quante cliccano e quante completano l'azione, e possiamo migliorare i punti deboli.</span>
+            <div class="s-visual">
+              <span class="label-ui" data-i18n="s5.ex">Esempio di report del primo mese</span>
+              <div class="card-ui stack">
+                <div class="bar-chart">
+                  <div><span data-i18n="s5.v">Visite</span><i style="width:100%;--c:var(--x)"></i><span>1.000</span></div>
+                  <div><span data-i18n="s5.c">Clic sul pulsante</span><i style="width:14%;--c:var(--purple)"></i><span>140</span></div>
+                  <div><span data-goal-text="done"></span><i style="width:4%;--c:var(--a)"></i><span>38</span></div>
+                </div>
+              </div>
+              <span class="chip-ui good" data-i18n="s5.cookie">Statistiche senza cookie di profilazione</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-tint" id="demo" data-sub="demo" data-sub-color="var(--b)" style="--c: var(--b)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="demo" aria-hidden="true"></svg></span><h2 data-i18n="d.title">Le demo, da provare.</h2></div>
+        <p data-i18n="d.lead">Due landing page con obiettivi diversi: prenotare una visita e riempire una serata. Scegli quale aprire e prova a prenotare.</p>
+      </div>
+      <div class="preview" data-src="lavori/studio-verza/" data-title="Studio Verza" data-device="phone">
+        <div class="demo-tabs" role="group" aria-label="Scegli la demo" data-i18n-aria="d.pick">
+          <button type="button" aria-pressed="true" data-src="lavori/studio-verza/" data-title="Studio Verza" data-device="phone"><span data-i18n="d.t1">Studio di nutrizione</span> <small data-i18n="d.s1">calendario delle visite</small></button>
+          <button type="button" aria-pressed="false" data-src="lavori/degustazione/" data-title="Cantina sul Mare" data-device="desktop"><span data-i18n="d.t2">Serata di degustazione</span> <small data-i18n="d.s2">conto alla rovescia e posti limitati</small></button>
+        </div>
+        <div class="preview-head">
+          <h3>Studio Verza</h3>
+          <div class="seg" role="group" aria-label="Dispositivo" data-i18n-aria="dev.label">
+            <button type="button" data-device="desktop" aria-pressed="false" data-i18n="dev.desktop">Computer</button>
+            <button type="button" data-device="phone" aria-pressed="true" data-i18n="dev.phone">Telefono</button>
+          </div>
+          <a class="preview-link" href="#" target="_blank" rel="noopener" data-i18n="dev.newTab">Apri in una nuova scheda</a>
+          <p data-i18n="d.note">Attività di fantasia, codice vero.</p>
+        </div>
+        <div class="frame-stage"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-dark" id="gioco" data-sub="game" data-sub-color="var(--b)" style="--c: var(--b)">
+    <div class="wrap">
+      <div class="game-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="game" aria-hidden="true"></svg></span><h2 class="h2" data-i18n="g.title">Minigioco: Sfida A/B</h2></div>
+        <p data-i18n="g.text">Cinque confronti presi da landing page vere. Per ognuno scegli la versione che funziona meglio, poi leggi perché.</p>
+      </div>
+      <div class="arcade">
+        <div class="arcade-hud">
+          <span class="title">A/B</span>
+          <span class="stat"><span data-i18n="g.round">Round</span>: <span id="abRound">1</span>/5</span>
+          <span class="stat"><span data-i18n="g.score">Punti</span>: <span id="abScore">0</span></span>
+        </div>
+        <div class="arcade-screen">
+          <div id="abGame">
+            <p class="ab-q" id="abQ"></p>
+            <div class="ab-options" id="abOptions"></div>
+            <div class="ab-why" id="abWhy" hidden><p id="abWhyText"></p><button class="btn btn-yellow btn-sm" id="abNext" type="button"></button></div>
+          </div>
+          <div class="arcade-overlay" id="abOverlay">
+            <div>
+              <strong id="abOverTitle"></strong>
+              <p id="abOverText"></p>
+              <button class="btn btn-yellow" id="abStart" type="button"></button>
+            </div>
+          </div>
+        </div>
+        <p class="arcade-foot" data-i18n="g.foot">Servono almeno 4 risposte giuste per sbloccare l'obiettivo <b>Copywriter</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-clear" id="preventivo" data-sub="quote" data-sub-color="var(--b)">
+    <div class="wrap">
+      <div class="quote-band" style="--c: var(--b)">
+        <div>
+          <h2 data-i18n="q.title">Hai qualcosa da lanciare?</h2>
+          <p data-i18n="q.text">Un prodotto, un servizio o un evento: dimmi cosa vuoi ottenere e ti propongo struttura e testi della pagina.</p>
+        </div>
+        <a class="btn btn-yellow" href="contatti.html?servizio=landing" data-i18n="cta.quote">Richiedi un preventivo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Site.page({
+  id: "landing",
+  title: { it: "Landing page — Simone Mulonia", en: "Landing pages — Simone Mulonia" },
+  en: {
+    "h.title": "Landing pages",
+    "h.intro": "One page, built around one goal: sell a product, collect leads or fill an event. Every word and every button works towards it.",
+    "h.free": "Free quote", "h.launch": "Launch prices for the first clients", "cta.quote": "Get a quote",
+    "d.pick": "Choose the demo", "d.t1": "Nutrition studio", "d.s1": "visit calendar", "d.t2": "Wine tasting night", "d.s2": "countdown and limited seats",
+    "p.title": "From goal to live page.", "p.lead": "You pick the goal in the first step: copy, buttons and results in the next steps change accordingly.",
+    "s1.t": "Goal", "s1.d": "A landing page does one thing, and does it well. First we decide which one. Try it: pick a goal on the left.",
+    "s1.q": "What should the page do?", "g.sell": "Sell a product", "g.lead": "Collect leads", "g.event": "Fill an event", "s1.for": "Chosen example:",
+    "s2.t": "Structure", "s2.d": "I plan the order of sections: the promise and button at the top, then reasons to believe it, answers to doubts and the button again. No menus leading elsewhere.",
+    "w1": "Headline and button", "w2": "Benefits", "w3": "Proof: reviews and numbers", "w4": "FAQ", "w5": "Final button",
+    "s3.t": "Copy", "s3.d": "I write several headline versions and pick the clearest: it says what you get, not how great the seller is. It's what I do every day in marketing.",
+    "s3.a": "Version A", "s3.b": "Version B, chosen", "s3.c": "Button: says what happens after the click",
+    "s4.t": "Design and mobile", "s4.d": "Colours, fonts and images follow your brand. Then I test the page on mobile first, because that's where most social media visits land.",
+    "s5.t": "Live and measured", "s5.d": "I publish the page and set up privacy-friendly analytics. You see how many people arrive, how many click and how many complete the action, so we can improve the weak spots.",
+    "s5.ex": "Example of a first-month report", "s5.v": "Visits", "s5.c": "Button clicks", "s5.cookie": "Analytics without profiling cookies",
+    "d.title": "The demos, ready to try.", "d.lead": "Two landing pages with different goals: booking a visit and filling an evening. Pick one and try booking.",
+    "dev.label": "Device", "dev.desktop": "Desktop", "dev.phone": "Phone", "dev.newTab": "Open in a new tab", "d.note": "Fictional business, real code.",
+    "g.title": "Mini-game: A/B challenge", "g.text": "Five comparisons taken from real landing pages. For each one pick the version that works better, then read why.",
+    "g.round": "Round", "g.score": "Score", "g.foot": "You need at least 4 right answers to unlock the <b>Copywriter</b> achievement.",
+    "q.title": "Got something to launch?", "q.text": "A product, a service or an event: tell me what you want to achieve and I'll suggest the page structure and copy."
+  },
+  str: {
+    it: {
+      goals: {
+        sell: { example: "kit per l'orto sul balcone", brand: "Orto in Città", headA: "Benvenuti nel nostro shop", head: "Il tuo orto sul balcone, pronto in un weekend.", sub: "Semi, terriccio e guida passo passo in una scatola.", cta: "Compra il kit a 29 €", done: "Acquisti" },
+        lead: { example: "studio di nutrizione", brand: "Studio Verza", headA: "Benvenuti nel nostro studio", head: "Mangiare bene, senza diete impossibili.", sub: "Piani alimentari costruiti sulle tue giornate vere.", cta: "Prenota la prima visita", done: "Visite prenotate" },
+        event: { example: "serata di degustazione", brand: "Cantina sul Mare", headA: "Grande evento in arrivo!", head: "Sei vini abruzzesi in una sera, il 14 novembre a Vasto.", sub: "Posti limitati, abbinamenti con prodotti locali.", cta: "Prenota il tuo posto a 25 €", done: "Posti prenotati" }
+      },
+      rounds: [
+        { q: "Quale pulsante funziona meglio sotto un modulo di preventivo?", good: "Ricevi il preventivo gratis", bad: "Invia", why: "Il pulsante dice cosa succede dopo il clic. \"Invia\" non promette niente." },
+        { q: "Quale titolo per una pizzeria al taglio?", good: "Pizza al taglio a Isola, pronta in 10 minuti", bad: "Benvenuti nel nostro sito", why: "Dice cosa, dove e in quanto tempo. Un titolo generico si salta senza leggerlo." },
+        { q: "Quale modulo per chiedere informazioni?", good: "3 campi: nome, email e messaggio", bad: "9 campi, con indirizzo e codice fiscale", why: "Ogni campo in più è un motivo per lasciar perdere. Il resto si chiede dopo." },
+        { q: "Come mostrare il prezzo di un abbonamento?", good: "Da 49 € al mese, disdici quando vuoi", bad: "Prezzi su richiesta", why: "La trasparenza toglie il dubbio più grande. \"Su richiesta\" fa pensare a un prezzo alto." },
+        { q: "Quale frase dà più fiducia?", good: "4,8 su 5 da 230 recensioni Google", bad: "Siamo i migliori della città", why: "Un fatto verificabile convince più di qualsiasi aggettivo." }
+      ],
+      startTitle: "Sfida A/B", startText: "Scegli la versione migliore in cinque confronti.", start: "Inizia", next: "Avanti", results: "Vedi il risultato",
+      right: "Giusto!", wrong: "Sbagliato.",
+      endTitle: (s) => s >= 4 ? "Occhio da copywriter!" : "Quasi!", endText: (s) => `Hai fatto ${s} su 5. ${s >= 4 ? "Scrivere testi così è il mio lavoro." : "Riprova: servono 4 risposte giuste."}`, again: "Gioca ancora"
+    },
+    en: {
+      goals: {
+        sell: { example: "balcony garden kit", brand: "City Garden", headA: "Welcome to our shop", head: "Your balcony garden, ready in one weekend.", sub: "Seeds, soil and a step-by-step guide in one box.", cta: "Buy the kit for €29", done: "Purchases" },
+        lead: { example: "nutrition studio", brand: "Studio Verza", headA: "Welcome to our studio", head: "Eat well, without impossible diets.", sub: "Meal plans built around your real days.", cta: "Book your first visit", done: "Visits booked" },
+        event: { example: "wine tasting night", brand: "Seaside Winery", headA: "Big event coming soon!", head: "Six Abruzzo wines in one evening, 14 November in Vasto.", sub: "Limited seats, paired with local food.", cta: "Book your seat for €25", done: "Seats booked" }
+      },
+      rounds: [
+        { q: "Which button works better under a quote form?", good: "Get your free quote", bad: "Submit", why: "The button says what happens after the click. \"Submit\" promises nothing." },
+        { q: "Which headline for a pizza-by-the-slice shop?", good: "Pizza by the slice in Isola, ready in 10 minutes", bad: "Welcome to our website", why: "It says what, where and how fast. A generic headline gets skipped without reading." },
+        { q: "Which form for an information request?", good: "3 fields: name, email and message", bad: "9 fields, with address and tax code", why: "Every extra field is a reason to give up. Ask for the rest later." },
+        { q: "How to show a subscription price?", good: "From €49 a month, cancel any time", bad: "Prices on request", why: "Transparency removes the biggest doubt. \"On request\" suggests it's expensive." },
+        { q: "Which sentence builds more trust?", good: "4.8 out of 5 from 230 Google reviews", bad: "We're the best in town", why: "A verifiable fact convinces more than any adjective." }
+      ],
+      startTitle: "A/B challenge", startText: "Pick the better version in five comparisons.", start: "Start", next: "Next", results: "See your score",
+      right: "Right!", wrong: "Wrong.",
+      endTitle: (s) => s >= 4 ? "A copywriter's eye!" : "Almost!", endText: (s) => `You scored ${s} out of 5. ${s >= 4 ? "Writing copy like this is my job." : "Try again: you need 4 right answers."}`, again: "Play again"
+    }
+  },
+  init(S) {
+    /* ---------- Processo con obiettivo a scelta ---------- */
+    let goal = "lead";
+    const PALETTE = { sell: ["#FFF6E0", "#3B2E10", "#D97B00"], lead: ["#F4F8EE", "#22301F", "#8C2F4B"], event: ["#F3EEF8", "#2B1F3A", "#6B3FA0"] };
+    function fillGoal(body) {
+      const g = S.t("goals")[goal];
+      body.querySelectorAll("[data-goal-text]").forEach(el => { el.textContent = g[el.dataset.goalText]; });
+      body.querySelectorAll("[data-goal]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.goal === goal)));
+      const lp = body.querySelector("[data-lp]");
+      if (lp) { const [bg, ink, acc] = PALETTE[goal]; lp.style.setProperty("--lp-bg", bg); lp.style.setProperty("--lp-ink", ink); lp.style.setProperty("--lp-acc", acc); }
+    }
+    S.stepper(document.getElementById("process"), {
+      quoteHref: "contatti.html?servizio=landing",
+      onStep(i, body) {
+        fillGoal(body);
+        body.querySelectorAll("[data-goal]").forEach(b => b.addEventListener("click", () => { goal = b.dataset.goal; fillGoal(body); }));
+      }
+    });
+    S.preview(document.querySelector(".preview"));
+
+    /* ---------- Sfida A/B ---------- */
+    const overlay = document.getElementById("abOverlay");
+    const opts = document.getElementById("abOptions");
+    const why = document.getElementById("abWhy");
+    let round = 0, score = 0, answered = false, state = "start", order = [], lastOk = false;
+
+    function overlayTexts() {
+      const title = document.getElementById("abOverTitle"), text = document.getElementById("abOverText"), btn = document.getElementById("abStart");
+      if (state === "start") { title.textContent = S.t("startTitle"); text.textContent = S.t("startText"); btn.textContent = S.t("start"); }
+      if (state === "end") { title.textContent = S.t("endTitle")(score); text.textContent = S.t("endText")(score); btn.textContent = S.t("again"); }
+    }
+    function renderRound() {
+      const r = S.t("rounds")[round];
+      document.getElementById("abRound").textContent = round + 1;
+      document.getElementById("abScore").textContent = score;
+      document.getElementById("abQ").textContent = r.q;
+      opts.innerHTML = order[round].map((k, j) =>
+        `<button class="ab-opt" type="button" data-k="${k}"><span class="lab">${j === 0 ? "A" : "B"}</span><span class="val">${S.esc(r[k])}</span></button>`).join("");
+      why.hidden = true;
+      answered = false;
+    }
+    function showWhy(ok) {
+      const r = S.t("rounds")[round];
+      document.getElementById("abWhyText").textContent = `${ok ? S.t("right") : S.t("wrong")} ${r.why}`;
+      document.getElementById("abNext").textContent = round === 4 ? S.t("results") : S.t("next");
+      why.hidden = false;
+    }
+    opts.addEventListener("click", (e) => {
+      const b = e.target.closest(".ab-opt");
+      if (!b || answered) return;
+      answered = true;
+      const ok = b.dataset.k === "good";
+      lastOk = ok;
+      if (ok) { score++; S.burstAt(b, 14, ["#22A45D", "#F2BE00"]); }
+      opts.querySelectorAll(".ab-opt").forEach(o => { o.disabled = true; o.classList.add(o.dataset.k === "good" ? "right" : "wrong"); });
+      document.getElementById("abScore").textContent = score;
+      showWhy(ok);
+      document.getElementById("abNext").focus();
+    });
+    document.getElementById("abNext").addEventListener("click", () => {
+      if (round < 4) { round++; renderRound(); opts.querySelector("button").focus(); return; }
+      state = "end"; overlayTexts(); overlay.hidden = false;
+      S.burstAt(overlay, score >= 4 ? 40 : 10);
+      if (score >= 4) S.unlock("copy");
+    });
+    document.getElementById("abStart").addEventListener("click", () => {
+      round = 0; score = 0; state = "play";
+      order = [0, 1, 2, 3, 4].map(() => Math.random() < .5 ? ["good", "bad"] : ["bad", "good"]);
+      renderRound(); overlay.hidden = true; opts.querySelector("button").focus();
+    });
+    overlayTexts();
+    S.onLang(() => {
+      overlayTexts();
+      if (state === "play") {
+        const wasAnswered = answered, chosen = [...opts.querySelectorAll(".ab-opt")].map(o => o.className);
+        renderRound();
+        if (wasAnswered) {
+          opts.querySelectorAll(".ab-opt").forEach((o, j) => { o.className = chosen[j]; o.disabled = true; });
+          answered = true; showWhy(lastOk);
+        }
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>

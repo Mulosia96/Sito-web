@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa sullo Stretto — B&amp;B a Reggio Calabria</title>
+<meta name="description" content="Tre camere sul Lungomare di Reggio Calabria con vista sulla Sicilia. Prenotazione diretta senza commissioni.">
+<link rel="stylesheet" href="../../assets/fonts/casa-sullo-stretto.css">
+<style>
+  :root {
+    --stretto: #0E4C6B;
+    --stretto-deep: #08324A;
+    --bergamotto: #D7DE6A;
+    --morgana: #C8B6E2;
+    --intonaco: #F6F8F5;
+    --lava: #262A30;
+    --lava-soft: #5A616B;
+    --line: #D5DCD8;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Source Serif 4", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--intonaco);
+    color: var(--lava);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  a { color: var(--stretto); }
+  :focus-visible { outline: 3px solid var(--stretto); outline-offset: 3px; }
+
+  .demo-note {
+    background: var(--lava);
+    color: var(--intonaco);
+    font-family: var(--display);
+    font-size: .85rem;
+    text-align: center;
+    padding: .45rem 1rem;
+  }
+
+  /* ---------- Hero: il panorama ---------- */
+  .hero {
+    position: relative;
+    min-height: min(92vh, 820px);
+    display: flex;
+    flex-direction: column;
+    color: var(--intonaco);
+    overflow: hidden;
+    background: var(--stretto-deep);
+  }
+  .hero svg.panorama {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .nav {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem clamp(1rem, 4vw, 3rem);
+    font-family: var(--display);
+  }
+  .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; color: var(--intonaco); text-decoration: none; }
+  .nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; }
+  .nav ul a { color: var(--intonaco); text-decoration: none; opacity: .9; }
+  .nav ul a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+  .hero-copy {
+    position: relative;
+    padding: clamp(2rem, 8vh, 6rem) clamp(1rem, 4vw, 3rem) 0;
+    max-width: 46rem;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 7vw, 5.4rem);
+    line-height: .98;
+    letter-spacing: -.035em;
+    margin: 0 0 1.25rem;
+    font-variation-settings: "opsz" 96;
+  }
+  .hero p { font-size: 1.2rem; max-width: 32rem; margin: 0 0 2rem; color: #E3ECEF; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn {
+    display: inline-block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: .85rem 1.4rem;
+    border-radius: 999px;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--bergamotto); color: var(--lava); }
+  .btn-primary:hover { background: #E4EA86; }
+  .btn-ghost { border-color: rgba(246,248,245,.6); color: var(--intonaco); }
+  .btn-ghost:hover { border-color: var(--intonaco); }
+
+  .hero-caption {
+    position: relative;
+    margin-top: auto;
+    padding: 1rem clamp(1rem, 4vw, 3rem) 1.25rem;
+    font-family: var(--display);
+    font-size: .9rem;
+    color: rgba(246,248,245,.75);
+    text-align: right;
+  }
+
+  /* Fata Morgana: la costa siciliana "si alza" una volta sola */
+  .sicilia { transform-origin: 50% 100%; animation: morgana 3.2s ease-out .3s both; }
+  @keyframes morgana {
+    0%   { transform: scaleY(.55); opacity: 0; }
+    55%  { transform: scaleY(1.35); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sicilia { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- Sezioni ---------- */
+  main section { padding: clamp(3.5rem, 9vw, 6.5rem) clamp(1rem, 4vw, 3rem); }
+  .wrap { max-width: 68rem; margin: 0 auto; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: -.025em;
+    margin: 0 0 1rem;
+    color: var(--stretto-deep);
+  }
+  .lead { max-width: 38rem; color: var(--lava-soft); margin: 0 0 2.5rem; }
+
+  /* Camere: righe, non card */
+  .rooms { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--stretto-deep); }
+  .room {
+    display: grid;
+    grid-template-columns: 12rem 1fr auto;
+    gap: 1.5rem 2.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .room h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin: 0;
+    color: var(--stretto);
+    letter-spacing: -.01em;
+  }
+  .room .size { font-family: var(--display); font-size: .95rem; color: var(--lava-soft); }
+  .room p { margin: 0 0 .5rem; max-width: 34rem; }
+  .room .includes { font-size: 1rem; color: var(--lava-soft); }
+  .price { text-align: right; font-family: var(--display); white-space: nowrap; }
+  .price strong { display: block; font-size: 2rem; font-weight: 800; color: var(--stretto-deep); line-height: 1; }
+  .price span { font-size: .9rem; color: var(--lava-soft); }
+
+  /* Distanze */
+  .walk { background: var(--stretto-deep); color: var(--intonaco); }
+  .walk h2 { color: var(--bergamotto); }
+  .walk .lead { color: #BFD0D8; }
+  .walk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; }
+  .walk table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+  .walk td { padding: .9rem 0; border-bottom: 1px solid rgba(246,248,245,.18); vertical-align: baseline; }
+  .walk td:last-child { text-align: right; font-family: var(--display); font-weight: 600; color: var(--bergamotto); white-space: nowrap; padding-left: 1rem; }
+  .walk caption { text-align: left; font-family: var(--display); font-weight: 600; font-size: 1.1rem; padding-bottom: .5rem; color: var(--morgana); }
+
+  /* Colazione */
+  .breakfast .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .breakfast blockquote {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--stretto-deep);
+    border-left: 6px solid var(--bergamotto);
+    padding-left: 1.5rem;
+  }
+
+  /* Prenotazione */
+  .book { background: var(--morgana); }
+  .book .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+  .book .lead { color: #3D3550; }
+  .savings { font-family: var(--display); font-size: 1rem; background: rgba(255,255,255,.45); padding: 1rem 1.25rem; border-radius: 12px; max-width: 26rem; }
+  form { background: var(--intonaco); padding: 2rem; border-radius: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  label { font-family: var(--display); font-size: .95rem; font-weight: 600; display: grid; gap: .35rem; }
+  label.full, .form-actions, .preview { grid-column: 1 / -1; }
+  input, select, textarea {
+    font: inherit;
+    font-family: var(--body);
+    font-size: 1rem;
+    padding: .7rem .8rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--lava);
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--stretto); outline: none; box-shadow: 0 0 0 3px rgba(14,76,107,.2); }
+  .form-actions .btn-primary { background: var(--stretto); color: var(--intonaco); width: 100%; }
+  .form-actions .btn-primary:hover { background: var(--stretto-deep); }
+  .error { color: #9B1C1C; font-family: var(--display); font-size: .95rem; margin: 0; }
+  .preview { background: #DCF8C6; border-radius: 12px; padding: 1rem 1.2rem; font-family: var(--display); font-size: .95rem; white-space: pre-line; }
+  .preview small { display: block; color: var(--lava-soft); margin-bottom: .5rem; }
+
+  footer { padding: 3rem clamp(1rem, 4vw, 3rem); font-family: var(--display); font-size: .95rem; color: var(--lava-soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+  footer strong { color: var(--lava); }
+
+  @media (max-width: 760px) {
+    .nav ul { display: none; }
+    .room { grid-template-columns: 1fr; gap: .5rem; }
+    .price { text-align: left; }
+    .walk-grid, .breakfast .wrap, .book .wrap { grid-template-columns: 1fr; gap: 2rem; }
+    form { grid-template-columns: 1fr; padding: 1.25rem; }
+    .hero-caption { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-note">Sito dimostrativo: struttura, nomi e contatti sono di fantasia.</div>
+
+<header class="hero">
+  <svg class="panorama" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0B3550"/>
+        <stop offset=".45" stop-color="#3F5D86"/>
+        <stop offset=".75" stop-color="#B49CCB"/>
+        <stop offset="1" stop-color="#F0C4C6"/>
+      </linearGradient>
+      <linearGradient id="mare" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2E6A8A"/>
+        <stop offset="1" stop-color="#08324A"/>
+      </linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#cielo)"/>
+    <circle cx="1180" cy="575" r="46" fill="#F7D9A8" opacity=".85"/>
+    <!-- Sicilia: Etna e colline di Messina -->
+    <g class="sicilia">
+      <path d="M0 640 L120 628 L260 612 L380 618 L520 600 L640 606 L760 590 L860 598 L940 560 L1010 520 L1060 500 L1090 498 L1130 520 L1200 560 L1290 590 L1400 600 L1500 612 L1600 618 L1600 660 L0 660 Z" fill="#6E5F8E"/>
+      <path d="M1088 494 C1092 474 1106 462 1130 456 C1160 449 1190 452 1230 444" stroke="#E9E2F2" stroke-width="7" fill="none" opacity=".35" stroke-linecap="round"/>
+      <path d="M0 650 L200 640 L420 646 L620 634 L820 640 L1000 628 L1200 636 L1400 630 L1600 640 L1600 668 L0 668 Z" fill="#54477A"/>
+    </g>
+    <!-- Mare dello Stretto -->
+    <rect y="664" width="1600" height="236" fill="url(#mare)"/>
+    <g stroke="#C8B6E2" stroke-linecap="round" opacity=".55">
+      <line x1="1110" y1="690" x2="1250" y2="690" stroke-width="3"/>
+      <line x1="1140" y1="712" x2="1220" y2="712" stroke-width="2.5"/>
+      <line x1="1160" y1="738" x2="1205" y2="738" stroke-width="2"/>
+      <line x1="200" y1="720" x2="300" y2="720" stroke-width="2" opacity=".5"/>
+      <line x1="560" y1="760" x2="640" y2="760" stroke-width="2" opacity=".4"/>
+    </g>
+    <!-- Traghetto -->
+    <g transform="translate(1390 690)" fill="#F6F8F5">
+      <rect x="0" y="8" width="70" height="9" rx="2"/>
+      <rect x="14" y="0" width="34" height="9" rx="1"/>
+    </g>
+    <!-- Ringhiera del Lungomare in primo piano -->
+    <g stroke="#041F2E" stroke-width="5">
+      <line x1="0" y1="842" x2="1600" y2="842"/>
+      <line x1="0" y1="884" x2="1600" y2="884"/>
+    </g>
+    <g fill="#041F2E">
+      <rect x="0" y="842" width="1600" height="58" opacity=".55"/>
+    </g>
+    <g stroke="#041F2E" stroke-width="4">
+      <line x1="80" y1="842" x2="80" y2="900"/><line x1="240" y1="842" x2="240" y2="900"/>
+      <line x1="400" y1="842" x2="400" y2="900"/><line x1="560" y1="842" x2="560" y2="900"/>
+      <line x1="720" y1="842" x2="720" y2="900"/><line x1="880" y1="842" x2="880" y2="900"/>
+      <line x1="1040" y1="842" x2="1040" y2="900"/><line x1="1200" y1="842" x2="1200" y2="900"/>
+      <line x1="1360" y1="842" x2="1360" y2="900"/><line x1="1520" y1="842" x2="1520" y2="900"/>
+    </g>
+  </svg>
+
+  <nav class="nav" aria-label="Principale">
+    <a class="brand" href="#">Casa sullo Stretto</a>
+    <ul>
+      <li><a href="#camere">Camere</a></li>
+      <li><a href="#zona">La zona</a></li>
+      <li><a href="#prenota">Prenota</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-copy">
+    <h1>Tre camere sul Lungomare, con la Sicilia davanti.</h1>
+    <p>Un B&amp;B piccolo nel centro di Reggio Calabria, a un minuto dal mare e a sei dai Bronzi di Riace. Se prenoti qui paghi meno che sui portali.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#prenota">Controlla le date</a>
+      <a class="btn btn-ghost" href="#camere">Guarda le camere</a>
+    </div>
+  </div>
+
+  <div class="hero-caption">Dalla terrazza: Messina e l'Etna, al tramonto.</div>
+</header>
+
+<main>
+  <section id="camere">
+    <div class="wrap">
+      <h2>Le camere</h2>
+      <p class="lead">Tutte con bagno privato, aria condizionata e Wi-Fi. La colazione è inclusa ed è servita in terrazza da aprile a ottobre.</p>
+      <ul class="rooms">
+        <li class="room">
+          <div>
+            <h3>Scilla</h3>
+            <div class="size">Matrimoniale · 18 m²</div>
+          </div>
+          <div>
+            <p>La più luminosa. Finestra grande sullo Stretto e scrivania per chi lavora in viaggio.</p>
+            <div class="includes">Vista mare, letto 160×200, doccia a filo pavimento</div>
+          </div>
+          <div class="price"><strong>85 €</strong><span>a notte, 2 persone</span></div>
+        </li>
+        <li class="room">
+          <div>
+            <h3>Cariddi</h3>
+            <div class="size">Matrimoniale o doppia · 16 m²</div>
+          </div>
+          <div>
+            <p>Lato cortile e quindi la più silenziosa. I letti si possono dividere.</p>
+            <div class="includes">Vista cortile interno, letti 2×90 o 180, vasca</div>
+          </div>
+          <div class="price"><strong>75 €</strong><span>a notte, 2 persone</span></div>
+        </li>
+        <li class="room">
+          <div>
+            <h3>Fata Morgana</h3>
+            <div class="size">Tripla con terrazzino · 24 m²</div>
+          </div>
+          <div>
+            <p>Terrazzino privato con due sedie e un tavolino. Al tramonto c'è il panorama che vedi in alto.</p>
+            <div class="includes">Vista mare, letto 160×200 + divano letto, doccia</div>
+          </div>
+          <div class="price"><strong>110 €</strong><span>a notte, fino a 3 persone</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="zona" class="walk">
+    <div class="wrap">
+      <h2>Tutto a piedi, o quasi</h2>
+      <p class="lead">Siamo a metà del Lungomare Falcomatà. La macchina si può lasciare in garage convenzionato, a 8 € al giorno.</p>
+      <div class="walk-grid">
+        <table>
+          <caption>A piedi</caption>
+          <tr><td>Lungomare Falcomatà</td><td>1 min</td></tr>
+          <tr><td>Corso Garibaldi</td><td>3 min</td></tr>
+          <tr><td>Museo Archeologico (Bronzi di Riace)</td><td>6 min</td></tr>
+          <tr><td>Stazione Centrale</td><td>14 min</td></tr>
+        </table>
+        <table>
+          <caption>In auto o in traghetto</caption>
+          <tr><td>Aeroporto dello Stretto</td><td>10 min</td></tr>
+          <tr><td>Porto, aliscafi per Messina</td><td>5 min + 20 min di traversata</td></tr>
+          <tr><td>Scilla e Chianalea</td><td>25 min</td></tr>
+          <tr><td>Aspromonte, Gambarie</td><td>45 min</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="breakfast">
+    <div class="wrap">
+      <blockquote>A colazione: cornetti della pasticceria all'angolo, granita in estate e marmellata di bergamotto fatta in casa.</blockquote>
+      <div>
+        <h2>La colazione</h2>
+        <p>Il bergamotto cresce quasi solo su questo tratto di costa. Lo usiamo nella marmellata, nel tè freddo e nei biscotti. Se hai intolleranze scrivicelo quando prenoti e prepariamo un'alternativa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="prenota" class="book">
+    <div class="wrap">
+      <div>
+        <h2>Prenota direttamente</h2>
+        <p class="lead">Inserisci le date e ti rispondiamo su WhatsApp, di solito entro un'ora. Paghi all'arrivo, senza anticipo con carta.</p>
+        <p class="savings">Prenotando qui spendi circa il 15% in meno che sui portali, perché non paghiamo commissioni.</p>
+      </div>
+
+      <form id="booking" novalidate>
+        <label>Arrivo
+          <input type="date" name="arrivo" required>
+        </label>
+        <label>Partenza
+          <input type="date" name="partenza" required>
+        </label>
+        <label>Camera
+          <select name="camera">
+            <option>Scilla</option>
+            <option>Cariddi</option>
+            <option>Fata Morgana</option>
+            <option>Indifferente</option>
+          </select>
+        </label>
+        <label>Ospiti
+          <select name="ospiti">
+            <option>1</option>
+            <option selected>2</option>
+            <option>3</option>
+          </select>
+        </label>
+        <label class="full">Il tuo nome
+          <input type="text" name="nome" autocomplete="name" required>
+        </label>
+        <label class="full">Note (facoltative)
+          <textarea name="note" rows="2" placeholder="Orario di arrivo, intolleranze, culla..."></textarea>
+        </label>
+        <p class="error full" id="error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Invia richiesta su WhatsApp</button>
+        </div>
+        <div class="preview" id="preview" hidden aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Casa sullo Stretto</strong><br>Lungomare, Reggio Calabria</div>
+    <div>WhatsApp +39 000 000 0000<br>ciao@esempio.it</div>
+    <div>CIN IT080063C2XXXXXXXX<br><a href="#">Privacy e cookie</a></div>
+  </div>
+</footer>
+
+<script>
+  // Numero del proprietario: nel sito reale va sostituito con quello vero.
+  const WHATSAPP_NUMBER = "390000000000";
+  const IS_DEMO = true;
+
+  const form = document.getElementById("booking");
+  const error = document.getElementById("error");
+  const preview = document.getElementById("preview");
+
+  const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "long" });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    error.hidden = true;
+    preview.hidden = true;
+
+    if (!d.arrivo || !d.partenza || !d.nome.trim()) {
+      error.textContent = "Mancano le date o il nome: compilali per inviare la richiesta.";
+      error.hidden = false;
+      return;
+    }
+    if (d.partenza <= d.arrivo) {
+      error.textContent = "La partenza deve essere almeno un giorno dopo l'arrivo.";
+      error.hidden = false;
+      return;
+    }
+
+    const notti = Math.round((new Date(d.partenza) - new Date(d.arrivo)) / 86400000);
+    let msg = `Ciao, sono ${d.nome.trim()}. Vorrei prenotare dal ${fmt(d.arrivo)} al ${fmt(d.partenza)} (${notti} ${notti === 1 ? "notte" : "notti"}), camera ${d.camera}, ${d.ospiti} ${d.ospiti === "1" ? "ospite" : "ospiti"}.`;
+    if (d.note.trim()) msg += `\nNote: ${d.note.trim()}`;
+
+    if (IS_DEMO) {
+      preview.innerHTML = "<small>Nel sito reale si apre WhatsApp con questo messaggio già scritto:</small>";
+      preview.append(document.createTextNode(msg));
+      preview.hidden = false;
+      return;
+    }
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+</script>
+</body>
+</html>

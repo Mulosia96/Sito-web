@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contatti — Simone Mulonia</title>
+<meta name="description" content="Raccontami cosa ti serve: rispondo entro 24 ore con qualche domanda o con un preventivo. Preventivo gratuito e senza impegno.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://simonemulonia.netlify.app/contatti.html">
+<meta property="og:title" content="Contatti — Simone Mulonia">
+<meta property="og:description" content="Raccontami cosa ti serve: rispondo entro 24 ore con qualche domanda o con un preventivo. Preventivo gratuito e senza impegno.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simone Mulonia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://simonemulonia.netlify.app/contatti.html">
+<meta property="og:image" content="https://simonemulonia.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simone Mulonia: siti web con la testa del marketing. Quattro tasti colorati A, B, X e Y come su un gamepad.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/site.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .channels { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .channels a { display: flex; align-items: center; gap: .9rem; text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 1rem 1.25rem; background: var(--shell); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink); }
+  .channels a:hover { transform: translateY(-2px); }
+  .channels .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--ink); flex: none; }
+  .channels small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .9rem; }
+  .side-note { color: var(--ink-soft); margin: 1.5rem 0 0; }
+  .promise { margin-top: 1.5rem; background: var(--shell); border: 2px solid var(--ink); border-radius: 14px; padding: 1rem 1.25rem; }
+  .promise ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
+  form.contact-form { background: var(--shell); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--purple); }
+  .premio-ok input { border-color: var(--y) !important; background: #FFF8DB !important; font-family: var(--pixel); letter-spacing: .06em; }
+
+  /* Acchiappa lo spam */
+  .holes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+  .hole { position: relative; min-height: 6.5rem; border-radius: 14px; background: rgba(255, 255, 255, .04); border: 2px dashed #3A3760; overflow: hidden; }
+  .msg { position: absolute; inset: .35rem; border: 0; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: clamp(.72rem, 1.5vw, .9rem); font-weight: 700; line-height: 1.25; padding: .5rem .6rem; cursor: var(--cur-hand); text-align: left; display: flex; gap: .45rem; align-items: flex-start; animation: popup .25s var(--spring); }
+  .msg::before { content: ""; width: 14px; height: 10px; flex: none; margin-top: .2rem; border: 2px solid var(--ink); border-radius: 2px; background: linear-gradient(135deg, transparent 45%, var(--ink) 45% 55%, transparent 55%), linear-gradient(225deg, transparent 45%, var(--ink) 45% 55%, transparent 55%); background-size: 100% 60%; background-repeat: no-repeat; }
+  .msg.zap { animation: zap .3s ease-in forwards; background: var(--a); color: #fff; }
+  .msg.oops { animation: zap .5s ease-in forwards; background: var(--b); color: #fff; }
+  @keyframes popup { from { transform: translateY(110%); } }
+  @keyframes zap { to { transform: scale(.6); opacity: 0; } }
+  .float-score { position: absolute; z-index: 2; font-family: var(--pixel); font-weight: 600; font-size: 1.3rem; pointer-events: none; animation: floatup .8s ease-out forwards; }
+  @keyframes floatup { to { transform: translateY(-40px); opacity: 0; } }
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .hole { min-height: 7.5rem; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 data-i18n="h.title">Raccontami cosa ti serve.</h1>
+      <p class="intro" data-i18n="h.intro">Bastano due righe. Ti rispondo entro 24 ore con qualche domanda o direttamente con un preventivo. Lavoro di persona o da remoto, in italiano o in inglese.</p>
+    </div>
+  </section>
+
+  <section class="band band-white" id="scrivimi" data-sub="form" style="--c: var(--purple)">
+    <div class="wrap contact-grid">
+      <div>
+        <ul class="channels" id="channels"></ul>
+        <div class="promise">
+          <ul>
+            <li data-i18n="pr.1">Preventivo gratuito e senza impegno</li>
+            <li data-i18n="pr.2">Nessun pagamento prima di aver visto una bozza</li>
+            <li data-i18n="pr.3">Risposta entro 24 ore</li>
+          </ul>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" name="contatti" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="contatti">
+        <p class="hp"><label>Non compilare <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label><span data-i18n="f.name">Nome</span>
+          <input name="nome" autocomplete="name" required>
+        </label>
+        <label><span data-i18n="f.email">Email</span>
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label><span data-i18n="f.service">Di cosa hai bisogno</span>
+          <select name="servizio" id="serviceSelect">
+            <option value="sito" data-i18n="o.site">Sito per la mia attività</option>
+            <option value="landing" data-i18n="o.landing">Landing page</option>
+            <option value="bug" data-i18n="o.bug">Correzione di un bug</option>
+            <option value="script" data-i18n="o.script">Script o automazione</option>
+            <option value="altro" data-i18n="o.other">Altro</option>
+          </select>
+        </label>
+        <label><span data-i18n="f.budget">Budget indicativo</span>
+          <select name="budget">
+            <option value="non-so" data-i18n="b0">Non so ancora</option>
+            <option value="<200" data-i18n="b1">Fino a 200 €</option>
+            <option value="200-500" data-i18n="b2">200–500 €</option>
+            <option value="500-1000" data-i18n="b3">500–1.000 €</option>
+            <option value=">1000" data-i18n="b4">Oltre 1.000 €</option>
+          </select>
+        </label>
+        <label class="full"><span data-i18n="f.msg">Messaggio</span>
+          <textarea name="messaggio" required data-i18n-ph="f.msgPh" placeholder="Che attività hai, cosa vorresti ottenere, eventuali link o scadenze."></textarea>
+        </label>
+        <label class="full" id="premioLabel"><span data-i18n="f.prize">Codice premio (facoltativo)</span>
+          <input name="premio" id="premioInput" autocomplete="off" data-i18n-ph="f.prizePh" placeholder="Se hai completato tutti gli obiettivi del sito">
+        </label>
+        <p class="form-legal"><span data-i18n="f.legal">Uso i dati che inserisci solo per risponderti e prepararti un preventivo.</span> <a href="privacy.html" id="privacyLink" data-i18n="f.privacy">Leggi l'informativa privacy</a></p>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit" id="sendBtn" data-i18n="f.send">Invia messaggio</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="band band-tint" id="domande" data-sub="faq" data-sub-color="var(--x)" style="--c: var(--x)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="faq" aria-hidden="true"></svg></span><h2 data-i18n="faq.title">Domande frequenti</h2></div>
+        <p data-i18n="faq.lead">Le risposte alle domande che mi fanno più spesso prima di iniziare.</p>
+      </div>
+      <div class="faq">
+        <details><summary data-i18n="q0">Quanto costa?</summary><p data-i18n="a0">Dipende da cosa ti serve, per questo non trovi un listino fisso. Dopo una breve chiamata o due righe di messaggio ricevi un preventivo preciso e gratuito. Per i primi clienti applico prezzi di lancio, più bassi del normale.</p></details>
+        <details><summary data-i18n="q1">Quanto tempo ci vuole?</summary><p data-i18n="a1">Una landing page richiede di solito 3–5 giorni, un sito per un'attività 7–14 giorni. Molti bug si sistemano in giornata. Ti do una data precisa insieme al preventivo.</p></details>
+        <details><summary data-i18n="q2">Come funziona il pagamento?</summary><p data-i18n="a2">Per i siti: metà all'inizio e metà alla consegna. Per bug e script piccoli si paga alla consegna. Se mi trovi su Fiverr, Upwork o Malt si paga tramite la piattaforma.</p></details>
+        <details><summary data-i18n="q3">Cosa ti serve da me?</summary><p data-i18n="a3">Le informazioni base sulla tua attività, qualche foto e il logo, se c'è. I testi li posso scrivere io: tu li rileggi e mi dici cosa cambiare.</p></details>
+        <details><summary data-i18n="q4">Il sito sarà mio?</summary><p data-i18n="a4">Sì. Il dominio è registrato a tuo nome e ricevi tutti i file. Se un giorno vuoi cambiare sviluppatore, puoi farlo senza chiedermi niente.</p></details>
+        <details><summary data-i18n="q5">Lavori anche a distanza?</summary><p data-i18n="a5">Sì. Lavoro di persona o da remoto, in italiano o in inglese, con videochiamate e messaggi. La distanza non cambia né i tempi né la qualità del lavoro.</p></details>
+        <details><summary data-i18n="q6">E dopo la consegna?</summary><p data-i18n="a6">Per un mese le piccole correzioni sono incluse. Poi puoi scegliere la manutenzione mensile, con modifiche a testi, foto e prezzi e il sito sempre online, oppure chiamarmi solo quando serve.</p></details>
+        <details><summary data-i18n="q7">Come funziona il codice premio?</summary><p data-i18n="a7">Se sblocchi tutti e 12 gli obiettivi nascosti nel sito ricevi un codice. Inseriscilo nel modulo: vale uno sconto del 10% sul primo lavoro e un check-up gratuito del tuo sito attuale.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-dark" id="gioco" data-sub="game" data-sub-color="var(--b)" style="--c: var(--b)">
+    <div class="wrap">
+      <div class="game-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="game" aria-hidden="true"></svg></span><h2 class="h2" data-i18n="g.title">Minigioco: Acchiappa lo spam</h2></div>
+        <p data-i18n="g.text">Il mio modulo contatti ha un filtro antispam. Ora tocca a te: clicca i messaggi spam appena compaiono, ma non cestinare i clienti veri.</p>
+      </div>
+      <div class="arcade">
+        <div class="arcade-hud">
+          <span class="title">ANTISPAM</span>
+          <span class="stat"><span data-i18n="g.time">Tempo</span>: <span id="spTime">30</span></span>
+          <span class="stat"><span data-i18n="g.score">Punti</span>: <span id="spScore">0</span></span>
+        </div>
+        <div class="arcade-screen">
+          <div class="holes" id="holes"></div>
+          <div class="arcade-overlay" id="spOverlay">
+            <div>
+              <strong id="spOverTitle"></strong>
+              <p id="spOverText"></p>
+              <button class="btn btn-yellow" id="spStart" type="button"></button>
+            </div>
+          </div>
+        </div>
+        <p class="arcade-foot" data-i18n="g.foot">Spam: +1. Cliente cestinato: −2. Arriva a 10 punti per sbloccare l'obiettivo <b>Filtro antispam</b>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Site.page({
+  id: "contatti",
+  title: { it: "Contatti — Simone Mulonia", en: "Contact — Simone Mulonia" },
+  en: {
+    "h.title": "Tell me what you need.",
+    "h.intro": "A couple of lines is enough. I reply within 24 hours with a few questions or straight away with a quote. I work in person or remotely, in English or Italian.",
+    "pr.1": "Free quote, no strings attached", "pr.2": "No payment before you've seen a draft", "pr.3": "Reply within 24 hours",
+    "f.name": "Name", "f.email": "Email", "f.service": "What do you need", "f.budget": "Rough budget", "f.msg": "Message",
+    "f.msgPh": "What your business does, what you'd like to achieve, any links or deadlines.",
+    "f.prize": "Prize code (optional)", "f.prizePh": "If you completed every achievement on the site",
+    "o.site": "A website for my business", "o.landing": "Landing page", "o.bug": "A bug fix", "o.script": "Script or automation", "o.other": "Something else",
+    "b0": "Not sure yet", "b1": "Up to €200", "b2": "€200–500", "b3": "€500–1,000", "b4": "Over €1,000",
+    "f.legal": "I only use the data you enter to reply and prepare a quote.", "f.privacy": "Read the privacy policy", "f.send": "Send message",
+    "faq.title": "Questions", "faq.lead": "Answers to the questions I get most often before we start.",
+    "q0": "How much does it cost?", "a0": "It depends on what you need, which is why there's no fixed price list. After a short call or a couple of lines you get a precise, free quote. For the first clients I offer launch prices, lower than usual.",
+    "q1": "How long does it take?", "a1": "A landing page usually takes 3–5 days, a business website 7–14 days. Many bugs are fixed the same day. You get an exact date along with the quote.",
+    "q2": "How does payment work?", "a2": "For websites: half upfront, half on delivery. Small bugs and scripts are paid on delivery. If you found me on Fiverr, Upwork or Malt, payment goes through the platform.",
+    "q3": "What do you need from me?", "a3": "Basic information about your business, a few photos and your logo if you have one. I can write the copy: you review it and tell me what to change.",
+    "q4": "Will I own the website?", "a4": "Yes. The domain is registered in your name and you get all the files. If you ever want to switch developers, you can do it without asking me anything.",
+    "q5": "Do you work remotely?", "a5": "Yes. I work in person or remotely, in English or Italian, over video calls and messages. Distance changes neither the timing nor the quality of the work.",
+    "q6": "What happens after delivery?", "a6": "Small fixes are included for one month. After that you can choose monthly maintenance, with changes to text, photos and prices and the site always online, or just call me when you need me.",
+    "q7": "How does the prize code work?", "a7": "Unlock all 12 achievements hidden around the site and you get a code. Enter it in the form: it's worth 10% off your first project and a free check-up of your current website.",
+    "g.title": "Mini-game: Catch the spam", "g.text": "My contact form has a spam filter. Now it's your turn: click the spam messages as soon as they pop up, but don't bin real clients.",
+    "g.time": "Time", "g.score": "Score", "g.foot": "Spam: +1. Binned client: −2. Reach 10 points to unlock the <b>Spam filter</b> achievement."
+  },
+  str: {
+    it: {
+      sending: "Invio in corso…", sent: "Messaggio inviato. Ti rispondo entro 24 ore.",
+      missing: "Compila nome, email e messaggio per inviare.", badEmail: "L'email non sembra corretta: controllala.",
+      failed: (mail) => mail ? `Il messaggio non è partito. Riprova tra poco o scrivimi a ${mail}.` : "Il messaggio non è partito. Riprova tra poco.",
+      noChannels: "I link ai profili Fiverr, Upwork e Malt arrivano a breve. Nel frattempo usa il modulo qui a fianco.",
+      ch: { email: "Email", whatsapp: "WhatsApp", fiverr: "Fiverr", upwork: "Upwork", malt: "Malt" },
+      chSub: { email: "Risposta entro 24 ore", whatsapp: "Per una domanda veloce", fiverr: "Pacchetti a prezzo fisso", upwork: "Progetti su misura", malt: "Freelance in Italia ed Europa" },
+      spam: ["HAI VINTO UN IPHONE!!!", "Crypto x100 garantito", "Clicca qui subito!!!", "Il tuo pacco è bloccato: paga 1,99 €", "Diventa ricco lavorando da casa", "Primo su Google in 24 ore, garantito", "Principe ereditario cerca socio"],
+      ham: ["Vorrei un preventivo per il mio B&B", "Il modulo del mio sito non invia", "Mi serve una landing page per un evento", "Potete automatizzare un report Excel?", "Quanto costa un sito per un ristorante?"],
+      startTitle: "Acchiappa lo spam", startText: "30 secondi. Clicca solo lo spam.", start: "Inizia",
+      endTitle: (s) => s >= 10 ? "Filtro perfetto!" : "Lo spam è passato!", endText: (s) => `Hai fatto ${s} punti. ${s >= 10 ? "Il mio filtro antispam sarebbe fiero di te." : "Riprova: ne servono almeno 10."}`, again: "Rigioca"
+    },
+    en: {
+      sending: "Sending…", sent: "Message sent. I'll reply within 24 hours.",
+      missing: "Fill in name, email and message to send.", badEmail: "That email doesn't look right: please check it.",
+      failed: (mail) => mail ? `The message didn't go through. Try again shortly or email me at ${mail}.` : "The message didn't go through. Try again shortly.",
+      noChannels: "Links to my Fiverr, Upwork and Malt profiles are coming soon. In the meantime, use the form.",
+      ch: { email: "Email", whatsapp: "WhatsApp", fiverr: "Fiverr", upwork: "Upwork", malt: "Malt" },
+      chSub: { email: "Reply within 24 hours", whatsapp: "For a quick question", fiverr: "Fixed-price packages", upwork: "Custom projects", malt: "Freelancing in Italy and Europe" },
+      spam: ["YOU WON AN IPHONE!!!", "Crypto x100 guaranteed", "Click here now!!!", "Your parcel is on hold: pay €1.99", "Get rich working from home", "First on Google in 24 hours, guaranteed", "Crown prince seeks partner"],
+      ham: ["I'd like a quote for my B&B", "The form on my site won't send", "I need a landing page for an event", "Can you automate an Excel report?", "How much is a website for a restaurant?"],
+      startTitle: "Catch the spam", startText: "30 seconds. Click only the spam.", start: "Start",
+      endTitle: (s) => s >= 10 ? "Perfect filter!" : "The spam got through!", endText: (s) => `You scored ${s}. ${s >= 10 ? "My spam filter would be proud of you." : "Try again: you need at least 10."}`, again: "Play again"
+    }
+  },
+  init(S) {
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+    const C = S.CONFIG;
+    const params = new URLSearchParams(location.search);
+
+    /* ---------- Precompilazione ---------- */
+    const svc = params.get("servizio");
+    if (svc && document.querySelector(`#serviceSelect option[value="${CSS.escape(svc)}"]`)) document.getElementById("serviceSelect").value = svc;
+    const premioInput = document.getElementById("premioInput");
+    const code = C.reward && C.reward.code;
+    const fromUrl = params.get("premio");
+    if (code && (fromUrl === code || S.unlockedCount() === S.ACH.length)) {
+      premioInput.value = code;
+      document.getElementById("premioLabel").classList.add("premio-ok");
+    }
+
+    /* ---------- Canali ---------- */
+    function renderChannels() {
+      const list = document.getElementById("channels");
+      const map = { email: C.email && `mailto:${C.email}`, whatsapp: C.whatsapp && `https://wa.me/${C.whatsapp}`, fiverr: C.fiverr, upwork: C.upwork, malt: C.malt };
+      const colors = { email: "var(--y)", whatsapp: "var(--a)", fiverr: "var(--b)", upwork: "var(--x)", malt: "var(--lavender)" };
+      const items = Object.entries(map).filter(([, href]) => href);
+      if (!items.length) { list.innerHTML = `<li><p class="side-note" style="margin:0">${S.esc(S.t("noChannels"))}</p></li>`; return; }
+      list.innerHTML = items.map(([k, href]) =>
+        `<li><a href="${S.esc(href)}" ${k === "email" ? "" : 'target="_blank" rel="noopener"'} style="--c:${colors[k]}"><span class="dot"></span><span>${S.esc(S.t("ch")[k])}<small>${S.esc(k === "email" ? C.email : S.t("chSub")[k])}</small></span></a></li>`).join("");
+    }
+    renderChannels();
+    S.onLang(() => {
+      renderChannels();
+      document.getElementById("privacyLink").href = S.lang === "en" ? "privacy.html?lang=en" : "privacy.html";
+    });
+
+    /* ---------- Invio del modulo ---------- */
+    const form = document.getElementById("contactForm"), statusEl = document.getElementById("formStatus"), sendBtn = document.getElementById("sendBtn");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      statusEl.className = "form-status";
+      if (!data.get("nome").trim() || !data.get("email").trim() || !data.get("messaggio").trim()) { statusEl.textContent = S.t("missing"); statusEl.classList.add("err"); return; }
+      if (!EMAIL_RE.test(data.get("email").trim())) { statusEl.textContent = S.t("badEmail"); statusEl.classList.add("err"); return; }
+      statusEl.textContent = S.t("sending");
+      sendBtn.disabled = true;
+      try {
+        // Netlify Forms riceve il modulo automaticamente quando il sito è pubblicato su Netlify
+        const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data).toString() });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        statusEl.textContent = S.t("sent"); statusEl.classList.add("ok");
+        S.burstAt(sendBtn, 24);
+      } catch (err) {
+        statusEl.textContent = S.t("failed")(C.email); statusEl.classList.add("err");
+      } finally { sendBtn.disabled = false; }
+    });
+
+    /* ---------- Acchiappa lo spam ---------- */
+    const holesEl = document.getElementById("holes"), overlay = document.getElementById("spOverlay");
+    holesEl.innerHTML = Array.from({ length: 9 }, (_, i) => `<div class="hole" data-h="${i}"></div>`).join("");
+    const holes = [...holesEl.children];
+    let score = 0, left = 30, state = "start", spawnT = null, clockT = null, t0 = 0;
+
+    function overlayTexts() {
+      const tt = document.getElementById("spOverTitle"), tx = document.getElementById("spOverText"), bt = document.getElementById("spStart");
+      if (state === "start") { tt.textContent = S.t("startTitle"); tx.textContent = S.t("startText"); bt.textContent = S.t("start"); }
+      if (state === "end") { tt.textContent = S.t("endTitle")(score); tx.textContent = S.t("endText")(score); bt.textContent = S.t("again"); }
+    }
+    function floatScore(hole, txt, color) {
+      const f = document.createElement("span");
+      f.className = "float-score"; f.textContent = txt; f.style.color = color;
+      f.style.left = "40%"; f.style.top = "30%";
+      hole.append(f); setTimeout(() => f.remove(), 800);
+    }
+    function spawn() {
+      const free = holes.filter(h => !h.querySelector(".msg:not(.zap):not(.oops)"));
+      if (free.length) {
+        const hole = free[Math.floor(Math.random() * free.length)];
+        const isSpam = Math.random() < .65;
+        const pool = isSpam ? S.t("spam") : S.t("ham");
+        const m = document.createElement("button");
+        m.type = "button"; m.className = "msg"; m.dataset.spam = isSpam ? "1" : "0";
+        m.textContent = pool[Math.floor(Math.random() * pool.length)];
+        hole.append(m);
+        const life = Math.max(900, 1700 - (30 - left) * 25);
+        setTimeout(() => { if (m.isConnected && !m.classList.contains("zap") && !m.classList.contains("oops")) m.remove(); }, life);
+      }
+      spawnT = setTimeout(spawn, Math.max(380, 750 - (30 - left) * 12));
+    }
+    holesEl.addEventListener("click", (e) => {
+      const m = e.target.closest(".msg");
+      if (!m || state !== "play" || m.classList.contains("zap") || m.classList.contains("oops")) return;
+      const hole = m.parentElement;
+      if (m.dataset.spam === "1") { score++; m.classList.add("zap"); floatScore(hole, "+1", "#7EE2A8"); }
+      else { score -= 2; m.classList.add("oops"); floatScore(hole, "−2", "#FF9A97"); }
+      document.getElementById("spScore").textContent = score;
+      setTimeout(() => m.remove(), 500);
+    });
+    function end() {
+      clearTimeout(spawnT); clearInterval(clockT);
+      holes.forEach(h => h.innerHTML = "");
+      state = "end"; overlayTexts(); overlay.hidden = false;
+      S.burstAt(overlay, score >= 10 ? 40 : 8);
+      if (score >= 10) S.unlock("spam");
+    }
+    document.getElementById("spStart").addEventListener("click", () => {
+      score = 0; left = 30; state = "play"; t0 = performance.now();
+      document.getElementById("spScore").textContent = 0;
+      document.getElementById("spTime").textContent = 30;
+      overlay.hidden = true;
+      spawn();
+      clockT = setInterval(() => {
+        left = Math.max(0, 30 - Math.floor((performance.now() - t0) / 1000));
+        document.getElementById("spTime").textContent = left;
+        if (left === 0) end();
+      }, 200);
+    });
+    overlayTexts();
+    S.onLang(overlayTexts);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html><canvas id="c" width="1280" height="540"></canvas><script>
+(async()=>{
+  const meta=await (await fetch('out/samples.json')).json();
+  const buf=new Uint8Array(await (await fetch('out/fiverr-gig-video.mp4')).arrayBuffer());
+  const desc=new Uint8Array(meta.desc.match(/../g).map(h=>parseInt(h,16)));
+  const want=[2.2,4.5,9,13,19,24.5,30,37].map(s=>Math.round(s*meta.timescale));
+  const c=document.getElementById('c').getContext('2d'); let k=0;
+  const frames={};
+  const dec=new VideoDecoder({output:f=>{const ts=f.timestamp; const i=want.findIndex(w=>Math.abs(w-ts)<=meta.timescale/30); if(i>=0&&!frames[i]){frames[i]=1; c.drawImage(f,(i%4)*320,Math.floor(i/4)*270,320,180);} f.close();},error:e=>document.title='errore '+e});
+  dec.configure({codec:meta.codec,description:desc});
+  for(const [o,s,t,sync] of meta.samples) dec.decode(new EncodedVideoChunk({type:sync?'key':'delta',timestamp:t,data:buf.subarray(o,o+s)}));
+  await dec.flush();
+  const b=await new Promise(r=>document.getElementById('c').toBlob(r,'image/jpeg',.85));
+  await fetch('/upload?name=decoded.jpg',{method:'POST',body:b}); document.title='decodificato '+Object.keys(frames).length;
+})();
+</script>
