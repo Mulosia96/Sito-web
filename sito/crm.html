@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM per piccole attività — Simone Mulonia</title>
+<meta name="description" content="Clienti, fedeltà, email e campagne in un posto solo, semplice anche dal telefono. Collegato al tuo sito, con i dati in Europa. Da 19 € al mese.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://simonemulonia.netlify.app/crm.html">
+<meta property="og:title" content="CRM per piccole attività — Simone Mulonia">
+<meta property="og:description" content="Clienti, fedeltà, email e campagne in un posto solo, semplice anche dal telefono. Collegato al tuo sito.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simone Mulonia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://simonemulonia.netlify.app/crm.html">
+<meta property="og:image" content="https://simonemulonia.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simone Mulonia: siti web con la testa del marketing. Quattro tasti colorati A, B, X e Y come su un gamepad.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/site.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .status-chip { display: inline-flex; margin-top: 1.25rem; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; align-items: center; }
+  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+  .feat { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 1.2rem 1.25rem; display: grid; gap: .45rem; align-content: start; }
+  .feat h3 { margin: 0; font-size: 1.12rem; }
+  .feat p { margin: 0; color: var(--ink-soft); }
+  .feat .chip-ui { justify-self: start; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; align-items: stretch; }
+  .plan { background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 1.5rem; display: grid; gap: .9rem; align-content: start; box-shadow: 6px 6px 0 var(--ink); }
+  .plan.hl { background: color-mix(in srgb, var(--y) 22%, #fff); }
+  .plan > .chip-ui { justify-self: start; }
+  .plan h3 { margin: 0; font-size: 1.35rem; }
+  .plan .price { font-size: 2.4rem; font-weight: 900; font-variation-settings: "wdth" 115; line-height: 1; }
+  .plan .price small { font-size: .95rem; font-weight: 600; color: var(--ink-soft); }
+  .plan ul { margin: 0; padding-left: 1.15rem; display: grid; gap: .35rem; }
+  .plan .who { margin: 0; color: var(--ink-soft); }
+  .plans-note { margin: 1.25rem 0 0; color: var(--ink-soft); font-size: .95rem; max-width: 52rem; }
+  .trust { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+  .trust div { border-left: 4px solid var(--a); padding: .2rem 0 .2rem 1rem; }
+  .trust strong { display: block; margin-bottom: .25rem; }
+  .trust p { margin: 0; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero" style="--c: var(--purple)">
+    <div class="wrap">
+      <h1 data-i18n="h.title">Il CRM per la tua attività</h1>
+      <p class="intro" data-i18n="h.intro">Clienti, tessera fedeltà, email e campagne in un posto solo. Più semplice dei programmi per le grandi aziende, si usa anche dal telefono al banco e riceve da solo i contatti dal tuo sito.</p>
+      <span class="chip-ui info status-chip" id="crmStatus" data-i18n="h.status">In prova con i primi clienti: prezzi di lancio per chi parte adesso</span>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="contatti.html?servizio=crm" data-i18n="cta.demo">Prenota una demo gratuita</a>
+        <a class="ph-check" href="#piani" data-i18n="cta.plans">Guarda i piani</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="funzioni" style="--c: var(--purple)">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="f.title">Cosa fa, già oggi.</h2>
+        <p data-i18n="f.lead">Le parti che non ti servono si spengono dalle impostazioni, così vedi solo quello che usi.</p>
+      </div>
+      <div class="feats">
+        <div class="feat"><h3 data-i18n="f.1t">Clienti e aziende</h3><p data-i18n="f.1d">Persone e aziende collegate, etichette, campi su misura, filtri e segmenti. Importi il tuo Excel in pochi minuti.</p></div>
+        <div class="feat"><h3 data-i18n="f.2t">Tessera fedeltà</h3><p data-i18n="f.2d">Punti, livelli e premi. Vedi chi torna spesso e chi non si fa vedere da un po'.</p></div>
+        <div class="feat"><h3 data-i18n="f.3t">Email e campagne</h3><p data-i18n="f.3d">Liste, newsletter e promozioni con aperture e clic. Partono solo a chi ha dato il consenso.</p></div>
+        <div class="feat"><h3 data-i18n="f.4t">Eventi</h3><p data-i18n="f.4d">Inviti, iscrizioni e presenze, con i contatti che restano collegati all'evento.</p></div>
+        <div class="feat"><h3 data-i18n="f.5t">Collegato al tuo sito</h3><p data-i18n="f.5d">Le richieste dal modulo del sito, le iscrizioni alla newsletter e la tessera fedeltà arrivano da sole nel CRM.</p></div>
+        <div class="feat"><h3 data-i18n="f.6t">Collaboratori e ruoli</h3><p data-i18n="f.6d">Ognuno vede e modifica solo quello che gli serve. Il titolare decide.</p></div>
+        <div class="feat"><h3 data-i18n="f.7t">Trattative e preventivi</h3><p data-i18n="f.7d">Fasi della vendita, catalogo e preventivi da mandare al cliente.</p><span class="chip-ui" data-i18n="soon">In arrivo</span></div>
+        <div class="feat"><h3 data-i18n="f.8t">Automazioni e report</h3><p data-i18n="f.8d">Auguri di compleanno, promemoria, email di benvenuto e grafici sull'andamento.</p><span class="chip-ui" data-i18n="soon">In arrivo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-clear" id="piani">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="p.title">Piani chiari, senza sorprese.</h2>
+        <p data-i18n="p.lead">Paghi al mese e disdici quando vuoi. I tuoi dati restano tuoi: li esporti in qualsiasi momento.</p>
+      </div>
+      <div class="plans" id="plans"></div>
+      <p class="plans-note" id="plansNote"></p>
+    </div>
+  </section>
+
+  <section class="band band-white" id="privacy-crm" style="--c: var(--a)">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="t.title">I dati dei tuoi clienti, al sicuro.</h2>
+        <p data-i18n="t.lead">Il CRM è fatto per rispettare il GDPR senza che tu debba diventare un esperto.</p>
+      </div>
+      <div class="trust">
+        <div><strong data-i18n="t.1t">Dati in Europa</strong><p data-i18n="t.1d">Database, file e server stanno in data center europei.</p></div>
+        <div><strong data-i18n="t.2t">Tu resti il titolare</strong><p data-i18n="t.2d">Io tratto i dati solo per farti usare il CRM, con un contratto scritto (art. 28 GDPR).</p></div>
+        <div><strong data-i18n="t.3t">Consensi registrati</strong><p data-i18n="t.3d">Per ogni persona: cosa ha accettato, quando e da dove. Le promozioni partono solo a chi ha detto sì.</p></div>
+        <div><strong data-i18n="t.4t">Diritti in un clic</strong><p data-i18n="t.4d">Esporti o cancelli tutti i dati di una persona quando te lo chiede.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-clear" id="domande">
+    <div class="wrap">
+      <div class="section-head"><h2 data-i18n="q.title">Domande.</h2></div>
+      <div class="faq">
+        <details><summary data-i18n="q.1q">Devo avere un sito fatto da te?</summary><p data-i18n="q.1a">No. Il CRM funziona anche da solo. Con un sito fatto da me, però, il collegamento è già pronto e i primi mesi sono gratis.</p></details>
+        <details><summary data-i18n="q.2q">Posso portare i clienti che ho già?</summary><p data-i18n="q.2a">Sì. Importi un file Excel o CSV e le colonne si collegano da sole. Se preferisci, lo faccio io con l'attivazione assistita.</p></details>
+        <details><summary data-i18n="q.3q">Funziona dal telefono?</summary><p data-i18n="q.3d">Sì, è pensato per essere usato anche al banco: aggiungi un cliente o assegni dei punti in pochi secondi.</p></details>
+        <details><summary data-i18n="q.4q">Cosa succede se smetto di pagare o disdico?</summary><p data-i18n="q.4a">Se un pagamento non va a buon fine, il CRM passa in sola lettura e non perdi niente. Se disdici, hai 30 giorni per esportare tutto prima che i dati vengano cancellati.</p></details>
+        <details><summary data-i18n="q.5q">I prezzi includono l'IVA?</summary><p data-i18n="q.5a">No, sono IVA esclusa: il CRM è pensato per attività con partita IVA.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-clear" id="demo-crm">
+    <div class="wrap">
+      <div class="quote-band" style="--c: var(--purple)">
+        <div>
+          <h2 data-i18n="d.title">Vuoi vederlo con i tuoi dati?</h2>
+          <p data-i18n="d.text">Ti mostro il CRM in 20 minuti, di persona o in videochiamata, e ti dico se fa per la tua attività. Gratis e senza impegno.</p>
+        </div>
+        <a class="btn btn-yellow" href="contatti.html?servizio=crm" data-i18n="cta.demo">Prenota una demo gratuita</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Site.page({
+  id: "crm",
+  title: { it: "CRM per piccole attività — Simone Mulonia", en: "CRM for small businesses — Simone Mulonia" },
+  en: {
+    "h.title": "The CRM for your business",
+    "h.intro": "Customers, loyalty card, emails and campaigns in one place. Simpler than software made for big companies, it works on your phone at the counter and gets contacts from your website on its own.",
+    "h.status": "Being tested with the first clients: launch prices for early starters",
+    "cta.demo": "Book a free demo", "cta.plans": "See the plans",
+    "f.title": "What it does, today.", "f.lead": "Parts you don't need can be switched off in the settings, so you only see what you use.",
+    "f.1t": "Customers and companies", "f.1d": "Linked people and companies, tags, custom fields, filters and segments. Import your Excel file in minutes.",
+    "f.2t": "Loyalty card", "f.2d": "Points, tiers and rewards. See who comes back often and who hasn't been around for a while.",
+    "f.3t": "Emails and campaigns", "f.3d": "Lists, newsletters and promotions with opens and clicks. They only go to people who gave consent.",
+    "f.4t": "Events", "f.4d": "Invitations, sign-ups and attendance, with contacts linked to the event.",
+    "f.5t": "Connected to your website", "f.5d": "Contact form requests, newsletter sign-ups and the loyalty card land in the CRM on their own.",
+    "f.6t": "Staff and roles", "f.6d": "Everyone sees and edits only what they need. The owner decides.",
+    "f.7t": "Deals and quotes", "f.7d": "Sales stages, catalogue and quotes to send to the customer.",
+    "f.8t": "Automations and reports", "f.8d": "Birthday wishes, reminders, welcome emails and charts on how things are going.",
+    "soon": "Coming soon",
+    "p.title": "Clear plans, no surprises.", "p.lead": "Pay monthly and cancel whenever you want. Your data stays yours: export it at any time.",
+    "t.title": "Your customers' data, kept safe.", "t.lead": "The CRM is built to follow the GDPR without you having to become an expert.",
+    "t.1t": "Data in Europe", "t.1d": "Database, files and servers are in European data centres.",
+    "t.2t": "You stay the controller", "t.2d": "I process the data only so you can use the CRM, under a written agreement (GDPR art. 28).",
+    "t.3t": "Consent on record", "t.3d": "For each person: what they agreed to, when and where. Promotions only go to those who said yes.",
+    "t.4t": "Rights in one click", "t.4d": "Export or delete all of a person's data when they ask.",
+    "q.title": "Questions.",
+    "q.1q": "Do I need a website made by you?", "q.1a": "No. The CRM works on its own. With a site made by me, though, the connection is ready and the first months are free.",
+    "q.2q": "Can I bring the customers I already have?", "q.2a": "Yes. Import an Excel or CSV file and the columns match on their own. If you prefer, I do it for you with assisted setup.",
+    "q.3q": "Does it work on a phone?", "q.3d": "Yes, it's made to be used at the counter too: add a customer or give points in a few seconds.",
+    "q.4q": "What happens if I stop paying or cancel?", "q.4a": "If a payment fails, the CRM becomes read-only and you lose nothing. If you cancel, you have 30 days to export everything before the data is deleted.",
+    "q.5q": "Do prices include VAT?", "q.5a": "No, they exclude VAT: the CRM is made for VAT-registered businesses.",
+    "d.title": "Want to see it with your data?", "d.text": "I'll show you the CRM in 20 minutes, in person or on a video call, and tell you if it fits your business. Free, no commitment."
+  },
+  str: {
+    it: {
+      month: "€ al mese", popular: "Il più scelto", choose: "Chiedi questo piano",
+      base: { name: "Base", who: "Per chi vuole ordinare i clienti e fare le prime campagne.", items: (l) => [`Fino a ${l.utenti} utenti e ${l.contatti} contatti`, `${l.email} email promozionali al mese`, "Clienti, aziende, fedeltà, eventi", "Collegamento al sito"] },
+      pro: { name: "Pro", who: "Per chi vuole risparmiare tempo con automazioni e assistente IA.", items: (l) => [`Fino a ${l.utenti} utenti e ${l.contatti} contatti`, `${l.email} email promozionali al mese`, "Tutto il Base", "Automazioni e assistente IA (in arrivo)"] },
+      bundle: { name: "Sito + CRM", who: "Il sito fatto da me, già collegato al CRM.", price: (m) => `${m} mesi gratis`, items: ["Sito su misura con preventivo gratuito", "Modulo e newsletter collegati al CRM", "Poi il piano che preferisci"] },
+      note: (c) => `Prezzi IVA esclusa. Annuale: ${c.mesiGratisAnnuale} mesi gratis. ${c.provaGiorni} giorni di prova gratuita del Pro, senza carta. Attivazione assistita facoltativa (import dei dati e formazione) da ${c.attivazioneDa} €.`,
+      statusLive: "Disponibile: iscriviti o prenota una demo"
+    },
+    en: {
+      month: "€ a month", popular: "Most popular", choose: "Ask for this plan",
+      base: { name: "Base", who: "For those who want to organise customers and run their first campaigns.", items: (l) => [`Up to ${l.utenti} users and ${l.contatti} contacts`, `${l.email} promotional emails a month`, "Customers, companies, loyalty, events", "Website connection"] },
+      pro: { name: "Pro", who: "For those who want to save time with automations and an AI assistant.", items: (l) => [`Up to ${l.utenti} users and ${l.contatti} contacts`, `${l.email} promotional emails a month`, "Everything in Base", "Automations and AI assistant (coming soon)"] },
+      bundle: { name: "Website + CRM", who: "A site made by me, already connected to the CRM.", price: (m) => `${m} months free`, items: ["Custom site with a free quote", "Form and newsletter connected to the CRM", "Then the plan you prefer"] },
+      note: (c) => `Prices exclude VAT. Yearly: ${c.mesiGratisAnnuale} months free. ${c.provaGiorni}-day free trial of Pro, no card needed. Optional assisted setup (data import and training) from €${c.attivazioneDa}.`,
+      statusLive: "Available: sign up or book a demo"
+    }
+  },
+  init(S) {
+    const C = Object.assign({
+      base: 19, pro: 39, mesiGratisSito: 3, mesiGratisAnnuale: 2, provaGiorni: 14, attivazioneDa: 50, disponibile: false,
+      limiti: { base: { utenti: 3, contatti: 5000, email: 2000 }, pro: { utenti: 10, contatti: 25000, email: 10000 } }
+    }, S.CONFIG.crm || {});
+    const num = (n) => Number(n).toLocaleString(document.documentElement.lang === "en" ? "en-GB" : "it-IT");
+    const lim = (k) => ({ utenti: C.limiti[k].utenti, contatti: num(C.limiti[k].contatti), email: num(C.limiti[k].email) });
+    const li = (arr) => `<ul>${arr.map(x => `<li>${S.esc(x)}</li>`).join("")}</ul>`;
+
+    function render() {
+      const b = S.t("base"), p = S.t("pro"), w = S.t("bundle");
+      document.getElementById("plans").innerHTML = `
+        <div class="plan"><h3>${S.esc(b.name)}</h3><div class="price">${C.base} <small>${S.esc(S.t("month"))}</small></div><p class="who">${S.esc(b.who)}</p>${li(b.items(lim("base")))}<a class="btn btn-primary btn-sm" href="contatti.html?servizio=crm&amp;messaggio=${encodeURIComponent("Piano Base")}">${S.esc(S.t("choose"))}</a></div>
+        <div class="plan hl"><span class="chip-ui good">${S.esc(S.t("popular"))}</span><h3>${S.esc(p.name)}</h3><div class="price">${C.pro} <small>${S.esc(S.t("month"))}</small></div><p class="who">${S.esc(p.who)}</p>${li(p.items(lim("pro")))}<a class="btn btn-primary btn-sm" href="contatti.html?servizio=crm&amp;messaggio=${encodeURIComponent("Piano Pro")}">${S.esc(S.t("choose"))}</a></div>
+        <div class="plan"><h3>${S.esc(w.name)}</h3><div class="price">${S.esc(w.price(C.mesiGratisSito))}</div><p class="who">${S.esc(w.who)}</p>${li(w.items)}<a class="btn btn-primary btn-sm" href="contatti.html?servizio=sito&amp;messaggio=${encodeURIComponent("Sito + CRM")}">${S.esc(S.t("choose"))}</a></div>`;
+      document.getElementById("plansNote").textContent = S.t("note")(C);
+      if (C.disponibile) document.getElementById("crmStatus").textContent = S.t("statusLive");
+    }
+    render();
+    S.onLang(render);
+  }
+});
+</script>
+</body>
+</html>

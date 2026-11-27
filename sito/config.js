@@ -17,6 +17,18 @@ window.CONFIG = {
   // Va limitata al dominio del sito nella Google Cloud Console (vedi netlify/LEGGIMI.md).
   pagespeedKey: "",
 
+  // CRM in abbonamento (crm.html). Prezzi al mese, IVA esclusa.
+  // Metti disponibile: true quando il CRM è online e si può comprare.
+  crm: {
+    base: 19, pro: 39,
+    mesiGratisSito: 3,      // mesi gratis per chi compra un sito
+    mesiGratisAnnuale: 2,   // pagando un anno
+    provaGiorni: 14,
+    attivazioneDa: 50,      // attivazione assistita, una tantum
+    disponibile: false,
+    limiti: { base: { utenti: 3, contatti: 5000, email: 2000 }, pro: { utenti: 10, contatti: 25000, email: 10000 } }
+  },
+
   // Premio per chi sblocca tutti gli obiettivi del sito.
   // Il codice è visibile a chi legge il codice sorgente: è un gioco, non una password.
   reward: {

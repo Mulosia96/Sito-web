@@ -31,7 +31,7 @@
       sub: { types: "Per chi", process: "Il processo", demo: "Le demo", game: "Minigioco", quote: "Preventivo", form: "Scrivimi", faq: "Domande", about: "Chi sono", method: "Metodo" },
       menu: "Menu", menuClose: "Chiudi il menu", achBtn: "Obiettivi", achTitle: "Obiettivi", achMore: "Vedi il tabellone e il premio",
       langBtn: "EN", langAria: "Switch to English", unlocked: "Obiettivo sbloccato",
-      privacy: "Privacy", analisi: "Analisi gratuita del sito", hint: "Psst: c'è un codice segreto",
+      privacy: "Privacy", analisi: "Analisi gratuita del sito", crm: "CRM per attività", hint: "Psst: c'è un codice segreto",
       rewardTitle: "Partita completata!", rewardIntro: "Hai sbloccato tutti gli obiettivi. Questo è il tuo premio:",
       rewardUse: "Usa il premio", rewardCopy: "Copia il codice", rewardCopied: "Copiato", rewardClose: "Chiudi",
       step: (i, n) => `Tappa ${i} di ${n}`, prev: "Indietro", next: "Avanti", quote: "Richiedi un preventivo", restart: "Ricomincia",
@@ -57,7 +57,7 @@
       sub: { types: "Who it's for", process: "The process", demo: "Demos", game: "Mini-game", quote: "Quote", form: "Write to me", faq: "Questions", about: "About", method: "Method" },
       menu: "Menu", menuClose: "Close menu", achBtn: "Achievements", achTitle: "Achievements", achMore: "See the board and the prize",
       langBtn: "IT", langAria: "Passa all'italiano", unlocked: "Achievement unlocked",
-      privacy: "Privacy", analisi: "Free website check", hint: "Psst: there's a secret code",
+      privacy: "Privacy", analisi: "Free website check", crm: "CRM for businesses", hint: "Psst: there's a secret code",
       rewardTitle: "Game complete!", rewardIntro: "You unlocked every achievement. Here's your prize:",
       rewardUse: "Claim the prize", rewardCopy: "Copy the code", rewardCopied: "Copied", rewardClose: "Close",
       step: (i, n) => `Step ${i} of ${n}`, prev: "Back", next: "Next", quote: "Get a quote", restart: "Start over",
@@ -310,7 +310,7 @@
     const footer = document.createElement("footer");
     footer.className = "site-footer";
     footer.innerHTML = `<div class="wrap">
-        <nav aria-label="Footer">${PAGES.map(p => `<a href="${p.href}"><span data-t="nav.${p.id}"></span></a>`).join("")}<a href="analisi.html"><span data-t="analisi"></span></a><a href="privacy.html" id="privacyFooter"><span data-t="privacy"></span></a></nav>
+        <nav aria-label="Footer">${PAGES.map(p => `<a href="${p.href}"><span data-t="nav.${p.id}"></span></a>`).join("")}<a href="analisi.html"><span data-t="analisi"></span></a><a href="crm.html"><span data-t="crm"></span></a><a href="privacy.html" id="privacyFooter"><span data-t="privacy"></span></a></nav>
         <span>© <span id="year"></span> Simone Mulonia</span>
         <span class="konami-hint" title="Konami code"><span class="sr-only" data-t="hint"></span><span aria-hidden="true">↑ ↑ ↓ ↓ ← → ← → B A</span></span>
       </div>`;
