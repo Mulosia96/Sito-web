@@ -1,0 +1,18 @@
+# Configurazione di Netlify.
+# Il sito pubblico è la cartella "sito"; la funzione dell'analisi gratuita
+# dei siti sta in netlify/functions e risponde su /api/analizza.
+# Vale solo se su Netlify il sito è collegato a questo repository GitHub
+# con "Base directory" vuota (vedi netlify/LEGGIMI.md).
+
+[build]
+  publish = "sito"
+  functions = "netlify/functions"
+  command = ""
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

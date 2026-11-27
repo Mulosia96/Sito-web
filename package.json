@@ -1,0 +1,12 @@
+{
+  "name": "sito-web",
+  "private": true,
+  "description": "Sito promozionale e funzione di analisi gratuita dei siti",
+  "scripts": {
+    "dev": "node strumenti/server-locale.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
