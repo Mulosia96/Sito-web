@@ -48,6 +48,11 @@ async function httpPortaAHttps(host) {
 
 export async function esegui(input, { ip = "?" } = {}) {
   if (troppe(ip)) throw new ErroreAnalisi("troppe_richieste");
+  return analisiCompleta(input);
+}
+
+/* L'analisi vera e propria, senza limite di richieste: la usa anche lo strumento Prospezione */
+export async function analisiCompleta(input) {
   const u = normalizzaUrl(input);
   if (isSocial(u.hostname)) throw new ErroreAnalisi("social");
 
