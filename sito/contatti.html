@@ -222,6 +222,9 @@ Site.page({
     /* ---------- Precompilazione ---------- */
     const svc = params.get("servizio");
     if (svc && document.querySelector(`#serviceSelect option[value="${CSS.escape(svc)}"]`)) document.getElementById("serviceSelect").value = svc;
+    // Messaggio già scritto, per esempio dal risultato dell'analisi gratuita (analisi.html)
+    const preMsg = params.get("messaggio");
+    if (preMsg) document.querySelector('#contactForm textarea[name="messaggio"]').value = preMsg.slice(0, 1500);
     const premioInput = document.getElementById("premioInput");
     const code = C.reward && C.reward.code;
     const fromUrl = params.get("premio");

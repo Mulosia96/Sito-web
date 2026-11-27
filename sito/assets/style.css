@@ -383,6 +383,7 @@ body.retro .bg-fx .glow { display: none; }
 
 /* Prezzo: preventivo invece della cifra */
 .ph-price .free { font-size: 1.5rem; font-weight: 900; font-variation-settings: "wdth" 115; line-height: 1.05; }
+.ph-check { font-size: .92rem; font-weight: 700; color: var(--purple-deep); }
 .launch { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 700; background: var(--y); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: .15rem .7rem; }
 
 /* Tipi di sito */
