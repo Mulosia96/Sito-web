@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "node strumenti/server-locale.mjs",
     "test": "node --test test/*.test.mjs",
-    "prospezione": "node strumenti/prospezione/prospezione.mjs"
+    "prospezione": "node strumenti/prospezione/prospezione.mjs",
+    "pagine-settore": "node strumenti/pagine-settore/genera.mjs"
   },
   "engines": {
     "node": ">=20"

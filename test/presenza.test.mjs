@@ -92,3 +92,18 @@ test("richiesta della bozza: controlli e dati per il CRM", async () => {
   assert.equal(sent.u, "https://crm.esempio.it/api/v1/leads");
   assert.equal(sent.init.headers.Authorization, "Bearer crm_site_x");
 });
+
+test("pagine per settore: nomi, link all'analisi e sitemap", async () => {
+  const { pagina, nomeFile, sitemap, slug } = await import("../strumenti/pagine-settore/genera.mjs");
+  const s = { slug: "bnb", nome: "B&B e case vacanza", chi: "B&B", intro: "x", problemi: ["a"], cosa: ["b"], esempio: { href: "lavori/x/", nome: "X" }, domande: [["D?", "R."]] };
+  assert.equal(slug("Reggio Calabria"), "reggio-calabria");
+  assert.equal(nomeFile(s, "Reggio Calabria"), "siti-per-bnb-reggio-calabria.html");
+  const html = pagina(s, "Reggio Calabria");
+  assert.match(html, /<h1>Siti web per B&amp;B e case vacanza a Reggio Calabria<\/h1>/);
+  assert.match(html, /analisi\.html\?utm_source=pagina-bnb-reggio-calabria/);
+  const xml = "<urlset>\n</urlset>";
+  const once = sitemap(xml, ["a.html"], "2026-12-07");
+  const twice = sitemap(once, ["a.html", "b.html"], "2026-12-08");
+  assert.equal((twice.match(/<!-- settori -->/g) || []).length, 1);
+  assert.match(twice, /b\.html<\/loc><lastmod>2026-12-08/);
+});
