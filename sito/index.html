@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simone Mulonia — Siti web, landing page e automazioni</title>
-<meta name="description" content="Siti web, landing page, correzione bug, automazioni e gestione social, con la testa di chi fa marketing. In italiano o in inglese, di persona o da remoto.">
-<meta property="og:title" content="Simone Mulonia — Siti web con la testa del marketing">
-<meta property="og:description" content="Siti, landing page, correzione bug e automazioni. Con minigiochi da sbloccare.">
+<title>Simone Mulonia — Sito, Google, social e CRM per la tua attività</title>
+<meta name="description" content="Sito, scheda Google, social e CRM per B&amp;B e hotel, ristoranti e pizzerie, attività locali e professionisti. Analisi gratuita e bozza gratis.">
+<meta property="og:title" content="Simone Mulonia — Più clienti per la tua attività">
+<meta property="og:description" content="Sito, scheda Google, social e CRM, seguiti da una sola persona. Analisi gratuita.">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://simonemulonia.netlify.app/">
 <meta property="og:type" content="website">
@@ -16,19 +16,9 @@
 <meta property="og:image" content="https://simonemulonia.netlify.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Simone Mulonia: siti web con la testa del marketing. Quattro tasti colorati A, B, X e Y come su un gamepad.">
+<meta property="og:image:alt" content="Simone Mulonia: più clienti per la tua attività. Quattro tasti colorati A, B, X e Y come su un gamepad.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
-<script>
-  // Intro arcade: solo se la home è la prima pagina aperta (non arrivando da un'altra pagina del sito), senza ancore e senza "riduci movimento"
-  try {
-    const fromSite = document.referrer && new URL(document.referrer).origin === location.origin;
-    if (!fromSite && !sessionStorage.getItem("sm-session") && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("intro-pending");
-      history.scrollRestoration = "manual"; // l'intro parte sempre dall'inizio della pagina
-    }
-  } catch (e) {}
-</script>
 <link rel="stylesheet" href="assets/fonts/site.css">
 <link rel="stylesheet" href="assets/style.css">
 <style>
@@ -151,12 +141,11 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1 data-i18n="hero.title">Siti web con la testa del marketing.</h1>
-        <p class="intro" data-i18n="hero.intro">Realizzo siti web, landing page e strumenti digitali per attività locali, professionisti e freelance. Unisco marketing e codice per farti trovare, presentare con chiarezza il tuo lavoro e farti risparmiare tempo. In italiano o in inglese, di persona o da remoto.</p>
+        <h1 data-i18n="hero.title">Più clienti per la tua attività.</h1>
+        <p class="intro" data-i18n="hero.intro">Sito, scheda Google, social e CRM, preparati e seguiti da una sola persona. Per B&amp;B e hotel, ristoranti e pizzerie, attività locali e professionisti. Parti dall'analisi gratuita: in un minuto vedi come ti trovano i clienti.</p>
         <div class="actions">
-          <a class="btn btn-light" href="#servizi" data-i18n="hero.cta1">Vedi i servizi</a>
-          <a class="btn btn-primary" href="contatti.html" data-i18n="hero.cta2">Chiedi un preventivo</a>
-          <a class="btn btn-yellow" href="analisi.html" data-i18n="hero.cta3">Analizza gratis il tuo sito</a>
+          <a class="btn btn-primary" href="analisi.html" data-i18n="hero.cta3">Analizza gratis sito, social e Google</a>
+          <a class="btn btn-light" href="contatti.html" data-i18n="hero.cta2">Chiedi un preventivo</a>
         </div>
       </div>
 
@@ -197,11 +186,25 @@
     </div>
   </section>
 
+  <section class="band band-clear" id="settori">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="people" aria-hidden="true"></svg></span><h2 data-i18n="se.title">Tre settori che conosco bene.</h2></div>
+        <p data-i18n="se.lead">Per ognuno c'è un sito di esempio da provare e un pacchetto pronto: sito, scheda Google, CRM e social. Lavoro volentieri anche con tutti gli altri.</p>
+      </div>
+      <div class="types home-sectors">
+        <a class="type" href="siti-per-ospitalita.html" style="--tc: var(--y)"><svg data-pxicon="bed" data-pxcolor="#C99A00" aria-hidden="true"></svg><h3 data-i18n="se.1t">B&amp;B, hotel e case vacanza</h3><p data-i18n="se.1d">Prenotazioni dirette, senza le commissioni dei portali.</p></a>
+        <a class="type" href="siti-per-ristorazione.html" style="--tc: var(--b)"><svg data-pxicon="cone" data-pxcolor="#E5484D" aria-hidden="true"></svg><h3 data-i18n="se.2t">Ristoranti e pizzerie</h3><p data-i18n="se.2d">Menù sempre aggiornato, tavoli, asporto e recensioni.</p></a>
+        <a class="type" href="siti-per-attivita-locali.html" style="--tc: var(--a)"><svg data-pxicon="shop" data-pxcolor="#22A45D" aria-hidden="true"></svg><h3 data-i18n="se.3t">Attività locali e professionisti</h3><p data-i18n="se.3d">Artigiani, negozi, studi e saloni: farsi trovare e farsi chiamare.</p></a>
+      </div>
+    </div>
+  </section>
+
   <section class="band band-white" id="servizi">
     <div class="wrap">
       <div class="section-head">
         <div class="sec-title"><span class="sec-icon"><svg data-pxicon="types" aria-hidden="true"></svg></span><h2 data-i18n="sv.title">Cinque servizi, cinque tasti.</h2></div>
-        <p data-i18n="sv.lead">Premi un tasto: ogni servizio ha la sua pagina, con il lavoro spiegato tappa per tappa. Il preventivo è sempre gratuito.</p>
+        <p data-i18n="sv.lead">Premi un tasto: ogni servizio ha la sua pagina, con il lavoro spiegato tappa per tappa. Landing page, correzione di bug e automazioni servono anche a chi ha già un sito. Il preventivo è sempre gratuito.</p>
       </div>
       <div class="pad" id="pad">
         <span class="pad-disc" aria-hidden="true"></span>
@@ -227,20 +230,6 @@
           <span class="face" aria-hidden="true">R</span>
           <span class="pad-txt"><h3 data-i18n="t5.t">Gestione social</h3><p data-i18n="t5.d">Facebook, Instagram e Google curati ogni mese: post, risposte ai messaggi e un report semplice.</p></span>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band-clear" id="settori">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="people" aria-hidden="true"></svg></span><h2 data-i18n="se.title">Tre settori che conosco bene.</h2></div>
-        <p data-i18n="se.lead">Per ognuno c'è un sito di esempio da provare e un pacchetto pronto: sito, scheda Google, CRM e social. Lavoro volentieri anche con tutti gli altri.</p>
-      </div>
-      <div class="types home-sectors">
-        <a class="type" href="siti-per-ospitalita.html" style="--tc: var(--y)"><svg data-pxicon="bed" data-pxcolor="#C99A00" aria-hidden="true"></svg><h3 data-i18n="se.1t">B&amp;B, hotel e case vacanza</h3><p data-i18n="se.1d">Prenotazioni dirette, senza le commissioni dei portali.</p></a>
-        <a class="type" href="siti-per-ristorazione.html" style="--tc: var(--b)"><svg data-pxicon="cone" data-pxcolor="#E5484D" aria-hidden="true"></svg><h3 data-i18n="se.2t">Ristoranti e pizzerie</h3><p data-i18n="se.2d">Menù sempre aggiornato, tavoli, asporto e recensioni.</p></a>
-        <a class="type" href="siti-per-attivita-locali.html" style="--tc: var(--a)"><svg data-pxicon="shop" data-pxcolor="#22A45D" aria-hidden="true"></svg><h3 data-i18n="se.3t">Attività locali e professionisti</h3><p data-i18n="se.3d">Artigiani, negozi, studi e saloni: farsi trovare e farsi chiamare.</p></a>
       </div>
     </div>
   </section>
@@ -310,14 +299,14 @@
 <script>
 Site.page({
   id: "home",
-  title: { it: "Simone Mulonia — Siti web, landing page e automazioni", en: "Simone Mulonia — Websites, landing pages and automations" },
+  title: { it: "Simone Mulonia — Sito, Google, social e CRM per la tua attività", en: "Simone Mulonia — Website, Google, social media and CRM for your business" },
   en: {
-    "hero.title": "Websites with a marketer's mind.",
-    "hero.intro": "I build websites, landing pages and digital tools for local businesses, independent professionals and freelancers. I bring marketing and code together to get you found, present your work clearly and save you time. In English or Italian, in person or remotely.",
-    "hero.cta1": "See the services", "hero.cta2": "Get a quote", "hero.cta3": "Check your site for free",
+    "hero.title": "More customers for your business.",
+    "hero.intro": "Website, Google profile, social media and CRM, set up and looked after by one person. For B&Bs and hotels, restaurants and pizzerias, local businesses and professionals. Start with the free check: in a minute you see how customers find you.",
+    "hero.cta2": "Get a quote", "hero.cta3": "Check your website, social and Google for free",
     "game.clear": "Level complete!", "game.replay": "Play again",
     "sv.title": "Five services, five buttons.",
-    "sv.lead": "Press a button: each service has its own page, with the work explained step by step. Quotes are always free.",
+    "sv.lead": "Press a button: each service has its own page, with the work explained step by step. Landing pages, bug fixing and automations are also for those who already have a website. Quotes are always free.",
     "se.title": "Three sectors I know well.", "se.lead": "Each one has a demo website to try and a ready package: website, Google profile, CRM and social media. I'm happy to work with everyone else too.",
     "se.1t": "B&Bs, hotels and holiday homes", "se.1d": "Direct bookings, without the platforms' fees.",
     "se.2t": "Restaurants and pizzerias", "se.2d": "Always up-to-date menu, tables, takeaway and reviews.",

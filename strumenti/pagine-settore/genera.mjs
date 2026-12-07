@@ -189,7 +189,7 @@ export function pagina(settore, citta = null) {
 <script src="config.js"></script>
 <script src="assets/site.js"></script>
 <script>
-Site.page({ id: "siti", title: { it: ${JSON.stringify(`${titolo} — Simone Mulonia`)}, en: ${JSON.stringify(`${titolo} — Simone Mulonia`)} } });
+Site.page({ id: "settori", title: { it: ${JSON.stringify(`${titolo} — Simone Mulonia`)}, en: ${JSON.stringify(`${titolo} — Simone Mulonia`)} } });
 // La suite Studio compare nel pacchetto solo quando è in vendita (config.js, suite.disponibile)
 if (window.CONFIG && CONFIG.suite && CONFIG.suite.disponibile) document.querySelectorAll("[data-suite]").forEach(el => el.hidden = false);
 </script>
@@ -237,7 +237,7 @@ export function indice(dati) {
 </main>
 <script src="config.js"></script>
 <script src="assets/site.js"></script>
-<script>Site.page({ id: "siti", title: { it: "Siti web per settore — Simone Mulonia", en: "Websites by sector — Simone Mulonia" } });</script>
+<script>Site.page({ id: "settori", title: { it: "Siti web per settore — Simone Mulonia", en: "Websites by sector — Simone Mulonia" } });</script>
 </body>
 </html>
 `;
