@@ -1,0 +1,8 @@
+# settori (creato da strumenti/pagine-settore/genera.mjs)
+/siti-per-bnb.html  /siti-per-ospitalita.html  301
+/siti-per-ristoranti.html  /siti-per-ristorazione.html  301
+/siti-per-bar-gelaterie.html  /siti-per-ristorazione.html  301
+/siti-per-parrucchieri-estetisti.html  /siti-per-attivita-locali.html  301
+/siti-per-professionisti-salute.html  /siti-per-attivita-locali.html  301
+/siti-per-artigiani.html  /siti-per-attivita-locali.html  301
+# /settori

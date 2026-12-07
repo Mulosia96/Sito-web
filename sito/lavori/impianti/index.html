@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruggeri Impianti — Idraulico ed elettricista a Reggio Calabria e dintorni</title>
+<meta name="description" content="Idraulico ed elettricista a Reggio Calabria e nei comuni vicini. Pronto intervento, preventivi con foto, lavori fatti e zona servita.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/fonts/site.css">
+<link rel="stylesheet" href="../../assets/fonts/studio-verza.css">
+<style>
+  :root {
+    --blu: #1F4E8C;
+    --blu-deep: #143562;
+    --giallo: #F5B700;
+    --bianco: #F7F8FA;
+    --ink: #1B2230;
+    --ink-soft: #5A6475;
+    --line: #DCE1E8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bianco); color: var(--ink); font-family: "Figtree", system-ui, sans-serif; font-size: 1.08rem; line-height: 1.6; padding-bottom: 4.5rem; }
+  h1, h2, h3 { font-family: "Archivo", system-ui, sans-serif; font-weight: 800; line-height: 1.08; margin: 0; letter-spacing: -.01em; }
+  a { color: var(--blu); }
+  :focus-visible { outline: 3px solid var(--giallo); outline-offset: 3px; }
+  .demo-note { background: var(--ink); color: var(--bianco); text-align: center; font-size: .85rem; padding: .45rem 1rem; }
+  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--giallo); color: var(--ink); padding: .8rem 1.4rem; border-radius: 10px; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  .btn:hover { background: #E0A600; }
+  .btn-line { background: transparent; color: #fff; border: 2px solid #fff; }
+  .btn-line:hover { background: #fff; color: var(--blu-deep); }
+
+  .hero { background: var(--blu); color: #fff; }
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; gap: 1rem; }
+  .logo { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 1.35rem; color: #fff; text-decoration: none; }
+  .logo span { color: var(--giallo); }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; align-items: center; padding: clamp(1.5rem, 5vw, 4rem) 0 clamp(2.5rem, 6vw, 5rem); }
+  .hero h1 { font-size: clamp(2.4rem, 5.5vw, 4rem); margin-bottom: 1rem; }
+  .hero p { font-size: 1.2rem; color: #D6E2F3; max-width: 32rem; margin: 0 0 1.75rem; }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  .facts li { background: var(--blu-deep); border-radius: 14px; padding: 1rem 1.2rem; }
+  .facts strong { display: block; font-family: "Archivo", sans-serif; font-size: 1.6rem; color: var(--giallo); }
+
+  .urgent { background: var(--giallo); }
+  .urgent .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; font-weight: 700; }
+  .urgent a { color: var(--ink); }
+
+  section { padding: clamp(3rem, 8vw, 5rem) 0; }
+  h2 { font-size: clamp(2rem, 4vw, 2.7rem); margin-bottom: .75rem; }
+  .lead { color: var(--ink-soft); max-width: 38rem; margin: 0 0 2rem; }
+
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .service { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 1.4rem; }
+  .service svg { width: 40px; height: 40px; margin-bottom: .75rem; }
+  .service h3 { font-size: 1.25rem; margin-bottom: .4rem; }
+  .service p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+  .service .from { display: block; margin-top: .75rem; font-weight: 700; color: var(--blu); }
+
+  /* Zona servita */
+  .zone { background: #fff; }
+  .zone .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .check { display: flex; gap: .5rem; margin: 1rem 0; }
+  input[type="text"], input[type="tel"], textarea, select { font: inherit; width: 100%; padding: .65rem .8rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bianco); color: var(--ink); }
+  .answer { border-radius: 12px; padding: .9rem 1rem; margin: 0; }
+  .answer.yes { background: #E2F2E6; }
+  .answer.no { background: #FDF1D2; }
+  .towns { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; }
+  .towns li { background: var(--bianco); border: 1.5px solid var(--line); border-radius: 999px; padding: .3rem .8rem; font-size: .95rem; }
+
+  /* Lavori fatti */
+  .jobs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .job { background: #fff; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--line); }
+  .job .pics { display: grid; grid-template-columns: 1fr 1fr; }
+  .job .pics div { aspect-ratio: 1; display: flex; align-items: end; padding: .4rem .5rem; font-size: .75rem; font-weight: 700; color: #fff; }
+  .job .body { padding: 1rem 1.2rem; }
+  .job h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+  .job p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+
+  /* Preventivo */
+  .quote { background: var(--blu-deep); color: #fff; }
+  .quote h2 { color: #fff; }
+  .quote .lead { color: #C9D6EA; }
+  .form { background: #fff; color: var(--ink); border-radius: 18px; padding: clamp(1.25rem, 3vw, 2rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+  .form .full { grid-column: 1 / -1; }
+  label { display: block; font-weight: 700; margin-bottom: .3rem; }
+  .thumbs { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+  .thumbs img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--line); }
+  .ok { grid-column: 1 / -1; background: #E2F2E6; border-radius: 12px; padding: .9rem 1rem; margin: 0; }
+  .muted { color: var(--ink-soft); font-size: .95rem; margin: 0; }
+
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .reviews blockquote { margin: 0; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 1.25rem; }
+  .reviews p { margin: 0 0 .5rem; }
+  .reviews cite { font-style: normal; font-weight: 700; font-size: .95rem; }
+  .stars { color: #C98A00; }
+  .faq details { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; margin-bottom: .6rem; }
+  .faq summary { font-weight: 700; cursor: pointer; }
+  .faq p { margin: .6rem 0 0; color: var(--ink-soft); }
+
+  .callbar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); padding: .7rem 1rem; display: flex; justify-content: center; gap: .75rem; z-index: 5; }
+  .callbar .btn { padding: .65rem 1.2rem; }
+  .callbar .wa { background: #25A55A; color: #fff; }
+  footer { padding: 2.5rem 0; font-size: .9rem; color: var(--ink-soft); border-top: 1px solid var(--line); }
+
+  @media (max-width: 820px) {
+    .hero-grid, .zone .wrap, .form { grid-template-columns: 1fr; }
+    .services, .jobs, .reviews { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-note">Sito dimostrativo: impresa, lavori e contatti sono di fantasia.</div>
+
+<div class="hero">
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="#">Ruggeri <span>Impianti</span></a>
+      <a class="btn" href="#preventivo">Chiedi un preventivo</a>
+    </header>
+    <div class="hero-grid">
+      <div>
+        <h1>Idraulico ed elettricista a Reggio Calabria.</h1>
+        <p>Riparazioni, impianti nuovi e caldaie, in città e nei comuni vicini. Mandaci una foto del problema: ti diciamo subito quanto costa, più o meno.</p>
+        <div class="actions">
+          <a class="btn" href="#preventivo">Preventivo con foto</a>
+          <a class="btn btn-line" href="#zona">Venite fino a casa mia?</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><strong>20 anni</strong>di lavoro in zona, da padre a figlio</li>
+        <li><strong>Entro 24 ore</strong>il sopralluogo, nei giorni feriali</li>
+        <li><strong>4,9 su 5</strong>con 87 recensioni su Google</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="urgent">
+  <div class="wrap">
+    <span>Perdita d'acqua o corrente saltata? Pronto intervento anche sabato mattina.</span>
+    <a href="#" id="callTop">Chiama +39 000 000 0000</a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Cosa facciamo</h2>
+    <p class="lead">I prezzi sono indicativi, per farti un'idea prima di chiamare. Il preventivo è gratuito e scritto.</p>
+    <div class="services">
+      <div class="service">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E5EDF8"/><path d="M12 28c0-6 8-14 8-14s8 8 8 14a8 8 0 0 1-16 0z" fill="#1F4E8C"/></svg>
+        <h3>Perdite e scarichi</h3><p>Rubinetti, tubi, scarichi intasati, infiltrazioni sotto il lavandino.</p><span class="from">da 60 €</span>
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E5EDF8"/><path d="M22 8 12 22h7l-2 10 11-15h-7z" fill="#F5B700" stroke="#1F4E8C" stroke-width="1.5"/></svg>
+        <h3>Impianti elettrici</h3><p>Prese, quadri, salvavita, luci e impianti a norma con certificazione.</p><span class="from">da 70 €</span>
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E5EDF8"/><rect x="12" y="9" width="16" height="22" rx="3" fill="#1F4E8C"/><circle cx="20" cy="17" r="3" fill="#F5B700"/><rect x="15" y="24" width="10" height="3" rx="1" fill="#fff"/></svg>
+        <h3>Caldaie e scaldabagni</h3><p>Installazione, sostituzione e manutenzione annuale con promemoria.</p><span class="from">da 90 €</span>
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E5EDF8"/><rect x="10" y="14" width="20" height="14" rx="2" fill="#1F4E8C"/><path d="M14 18h12M14 22h8" stroke="#fff" stroke-width="2"/></svg>
+        <h3>Climatizzatori</h3><p>Montaggio, pulizia e ricarica dei condizionatori, anche con bonus.</p><span class="from">da 120 €</span>
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E5EDF8"/><path d="M10 30V16l10-7 10 7v14z" fill="#1F4E8C"/><rect x="17" y="21" width="6" height="9" fill="#F5B700"/></svg>
+        <h3>Bagni nuovi</h3><p>Rifacimento completo, dalla demolizione alle piastrelle, con un solo referente.</p><span class="from">su preventivo</span>
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E5EDF8"/><circle cx="20" cy="20" r="10" fill="none" stroke="#1F4E8C" stroke-width="3"/><path d="M20 14v6l4 3" stroke="#1F4E8C" stroke-width="3" fill="none"/></svg>
+        <h3>Manutenzione per condomini e negozi</h3><p>Un contratto annuale, visite programmate e un numero da chiamare.</p><span class="from">su preventivo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="zone" id="zona">
+  <div class="wrap">
+    <div>
+      <h2>Venite fino a casa mia?</h2>
+      <p class="lead" style="margin-bottom:0">Scrivi il tuo comune e te lo diciamo subito.</p>
+      <form class="check" id="zoneForm">
+        <label for="town" style="position:absolute;left:-9999px">Il tuo comune</label>
+        <input type="text" id="town" placeholder="Per esempio: Villa San Giovanni" autocomplete="address-level2">
+        <button class="btn" type="submit">Controlla</button>
+      </form>
+      <p class="answer" id="zoneAnswer" hidden role="status"></p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:.75rem">Dove lavoriamo di solito</h3>
+      <ul class="towns" id="towns"></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Lavori fatti</h2>
+    <p class="lead">Prima e dopo, con il permesso dei clienti.</p>
+    <div class="jobs">
+      <div class="job"><div class="pics"><div style="background:#8A7B6A">Prima</div><div style="background:#3E7FC4">Dopo</div></div><div class="body"><h3>Bagno rifatto in 8 giorni</h3><p>Appartamento a Reggio centro, con doccia a filo pavimento.</p></div></div>
+      <div class="job"><div class="pics"><div style="background:#6B6B6B">Prima</div><div style="background:#2E9E6A">Dopo</div></div><div class="body"><h3>Quadro elettrico a norma</h3><p>Negozio a Villa San Giovanni, con certificazione per il Comune.</p></div></div>
+      <div class="job"><div class="pics"><div style="background:#9A6A4F">Prima</div><div style="background:#C7A12A">Dopo</div></div><div class="body"><h3>Caldaia a condensazione</h3><p>Villetta a Gallico, con la detrazione fiscale già pronta.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="preventivo">
+  <div class="wrap">
+    <h2>Preventivo con foto</h2>
+    <p class="lead">Descrivi il lavoro e allega una o più foto. Ti rispondiamo entro la giornata con una stima e un giorno per il sopralluogo.</p>
+    <form class="form" id="quoteForm">
+      <div><label for="name">Nome</label><input type="text" id="name" autocomplete="name" required></div>
+      <div><label for="phone">Telefono</label><input type="tel" id="phone" autocomplete="tel" required></div>
+      <div><label for="kind">Che lavoro è?</label><select id="kind"><option>Perdita o scarico</option><option>Impianto elettrico</option><option>Caldaia o scaldabagno</option><option>Climatizzatore</option><option>Bagno nuovo</option><option>Altro</option></select></div>
+      <div><label for="when">Quando?</label><select id="when"><option>Urgente, oggi o domani</option><option>Questa settimana</option><option>Non ho fretta</option></select></div>
+      <div class="full"><label for="desc">Descrivi il problema</label><textarea id="desc" rows="3" placeholder="Per esempio: il lavandino del bagno perde sotto, da due giorni."></textarea></div>
+      <div class="full"><label for="photos">Foto (facoltative)</label><input type="file" id="photos" accept="image/*" multiple><div class="thumbs" id="thumbs"></div></div>
+      <p class="muted full">Usiamo i tuoi dati solo per risponderti. <a href="#" style="color:var(--blu)">Informativa privacy</a></p>
+      <div class="full"><button class="btn" type="submit">Invia la richiesta</button></div>
+      <p class="ok" id="quoteOk" hidden role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Cosa dicono i clienti</h2>
+    <div class="reviews" style="margin-bottom:3rem">
+      <blockquote><p class="stars" aria-label="5 stelle">★★★★★</p><p>Ho mandato la foto della perdita alle 9, alle 15 era sistemato. Prezzo uguale al preventivo.</p><cite>Francesca L.</cite></blockquote>
+      <blockquote><p class="stars" aria-label="5 stelle">★★★★★</p><p>Puntuali, puliti, e mi hanno spiegato come usare il nuovo quadro.</p><cite>Bar Centrale</cite></blockquote>
+      <blockquote><p class="stars" aria-label="5 stelle">★★★★★</p><p>Mi hanno ricordato loro la manutenzione della caldaia. Comodissimo.</p><cite>Antonio P.</cite></blockquote>
+    </div>
+    <h2>Domande frequenti</h2>
+    <div class="faq">
+      <details><summary>Il sopralluogo si paga?</summary><p>No, se poi facciamo noi il lavoro. Altrimenti 30 € in città.</p></details>
+      <details><summary>Rilasciate la certificazione degli impianti?</summary><p>Sì, la dichiarazione di conformità per ogni impianto elettrico o termico che realizziamo.</p></details>
+      <details><summary>Si può pagare con la carta?</summary><p>Sì, con carta o bonifico. Fattura sempre, anche per le detrazioni.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Ruggeri Impianti di Esempio Ruggeri. P.IVA 00000000000. <a href="#">Privacy</a></div>
+</footer>
+
+<div class="callbar">
+  <a class="btn" href="#" id="callBar">Chiama</a>
+  <a class="btn wa" href="#preventivo">WhatsApp</a>
+</div>
+
+<script>
+  const TOWNS = ["Reggio Calabria", "Villa San Giovanni", "Scilla", "Campo Calabro", "Motta San Giovanni", "Gallico", "Catona", "Pellaro", "Bagnara Calabra", "Calanna"];
+  const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  document.getElementById("towns").innerHTML = TOWNS.map(t => `<li>${t}</li>`).join("");
+
+  document.getElementById("zoneForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = document.getElementById("town").value;
+    const out = document.getElementById("zoneAnswer");
+    if (!v.trim()) return;
+    const found = TOWNS.find(t => norm(t) === norm(v));
+    const yes = Boolean(found);
+    out.className = "answer " + (yes ? "yes" : "no");
+    out.textContent = yes ? `Sì, a ${found} veniamo di solito, senza costi di uscita.` : `${v} non è nella nostra zona abituale, ma scrivici lo stesso: per lavori grandi ci spostiamo volentieri.`;
+    out.hidden = false;
+  });
+
+  document.getElementById("photos").addEventListener("change", (e) => {
+    const box = document.getElementById("thumbs");
+    box.innerHTML = "";
+    [...e.target.files].slice(0, 6).forEach(f => {
+      const img = document.createElement("img");
+      img.alt = f.name; img.src = URL.createObjectURL(f);
+      box.append(img);
+    });
+  });
+
+  document.getElementById("quoteForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const n = document.getElementById("photos").files.length;
+    const ok = document.getElementById("quoteOk");
+    ok.textContent = `Richiesta inviata${n ? ` con ${n} foto` : ""}. Nel sito vero arriva subito nel CRM dell'impresa, con una notifica sul telefono, e tu ricevi la conferma.`;
+    ok.hidden = false;
+  });
+
+  ["callTop", "callBar"].forEach(id => document.getElementById(id).addEventListener("click", (e) => {
+    e.preventDefault();
+    e.currentTarget.textContent = "Nel sito vero parte la chiamata";
+  }));
+</script>
+</body>
+</html>

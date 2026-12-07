@@ -14,10 +14,13 @@
   const PAGES = [
     { id: "home", href: "./" },
     { id: "siti", href: "siti.html", face: "A", c: "var(--a)" },
-    { id: "landing", href: "landing.html", face: "B", c: "var(--b)" },
-    { id: "bug", href: "bug.html", face: "X", c: "var(--x)" },
-    { id: "automazioni", href: "automazioni.html", face: "Y", c: "var(--y)", dark: true },
     { id: "social", href: "social.html", face: "R", c: "var(--purple)" },
+    { id: "crm", href: "crm.html" },
+    { id: "settori", href: "siti-per-settore.html" },
+    // "Altri servizi": in un menu a tendina, pensati soprattutto per freelance e aziende con un sito già fatto
+    { id: "landing", href: "landing.html", face: "B", c: "var(--b)", altri: true },
+    { id: "bug", href: "bug.html", face: "X", c: "var(--x)", altri: true },
+    { id: "automazioni", href: "automazioni.html", face: "Y", c: "var(--y)", dark: true, altri: true },
     { id: "chi-sono", href: "chi-sono.html" },
     { id: "contatti", href: "contatti.html" }
   ];
@@ -27,7 +30,7 @@
   /* ---------- Testi condivisi ---------- */
   const SHARED = {
     it: {
-      nav: { home: "Home", siti: "Siti web", landing: "Landing page", bug: "Bug", automazioni: "Automazioni", social: "Social", "chi-sono": "Chi sono", contatti: "Contatti" },
+      nav: { home: "Home", siti: "Siti web", landing: "Landing page", bug: "Bug", automazioni: "Automazioni", social: "Social", crm: "CRM", settori: "Per il tuo settore", "chi-sono": "Chi sono", contatti: "Contatti" }, altri: "Altri servizi",
       navLong: { siti: "Siti web", landing: "Landing page", bug: "Correzione bug", automazioni: "Script e automazioni", social: "Gestione social" },
       sub: { types: "Per chi", process: "Il processo", demo: "Le demo", game: "Minigioco", quote: "Preventivo", form: "Scrivimi", faq: "Domande", about: "Chi sono", method: "Metodo" },
       menu: "Menu", menuClose: "Chiudi il menu", achBtn: "Obiettivi", achTitle: "Obiettivi", achMore: "Vedi il tabellone e il premio",
@@ -47,13 +50,13 @@
         spam: ["Filtro antispam", "Contatti: fai almeno 10 punti ad Acchiappa lo spam"],
         process: ["Dall'inizio alla fine", "Segui uno dei processi fino all'ultima tappa"],
         tourist: ["Turista", "Usa una delle demo dei siti"],
-        explorer: ["Esploratore", "Visita tutte e otto le pagine"],
+        explorer: ["Esploratore", "Visita tutte le pagine del menu"],
         polyglot: ["Poliglotta", "Cambia la lingua del sito"],
         retro: ["Vecchia scuola", "Trova il codice segreto: c'è un indizio in fondo alla pagina"]
       }
     },
     en: {
-      nav: { home: "Home", siti: "Websites", landing: "Landing pages", bug: "Bugs", automazioni: "Automations", social: "Social", "chi-sono": "About", contatti: "Contact" },
+      nav: { home: "Home", siti: "Websites", landing: "Landing pages", bug: "Bugs", automazioni: "Automations", social: "Social", crm: "CRM", settori: "For your sector", "chi-sono": "About", contatti: "Contact" }, altri: "Other services",
       navLong: { siti: "Websites", landing: "Landing pages", bug: "Bug fixing", automazioni: "Scripts and automations", social: "Social media management" },
       sub: { types: "Who it's for", process: "The process", demo: "Demos", game: "Mini-game", quote: "Quote", form: "Write to me", faq: "Questions", about: "About", method: "Method" },
       menu: "Menu", menuClose: "Close menu", achBtn: "Achievements", achTitle: "Achievements", achMore: "See the board and the prize",
@@ -73,7 +76,7 @@
         spam: ["Spam filter", "Contact: score at least 10 in Catch the spam"],
         process: ["Start to finish", "Follow one of the processes to the last step"],
         tourist: ["Tourist", "Use one of the website demos"],
-        explorer: ["Explorer", "Visit all eight pages"],
+        explorer: ["Explorer", "Visit every page in the menu"],
         polyglot: ["Polyglot", "Switch the site language"],
         retro: ["Old school", "Find the secret code: there's a hint at the bottom of the page"]
       }
@@ -282,10 +285,14 @@
 
   /* ---------- Struttura comune: intestazione, menu, footer ---------- */
   function renderChrome() {
-    const linkItems = PAGES.filter(p => !["home", "contatti"].includes(p.id)).map(p =>
-      `<li><a href="${p.href}" data-page="${p.id}">${p.face ? `<span class="k${p.dark ? " dark" : ""}" style="--c:${p.c}" aria-hidden="true">${p.face}</span>` : ""}<span data-t="nav.${p.id}"></span></a></li>`).join("");
-    const mobileItems = PAGES.map(p =>
-      `<li><a href="${p.href}" data-page="${p.id}">${p.face ? `<span class="k${p.dark ? " dark" : ""}" style="--c:${p.c}" aria-hidden="true">${p.face}</span>` : ""}<span data-t="${p.face ? "navLong" : "nav"}.${p.id}"></span></a></li>`).join("");
+    const item = (p, t = "nav") => `<li><a href="${p.href}" data-page="${p.id}">${p.face ? `<span class="k${p.dark ? " dark" : ""}" style="--c:${p.c}" aria-hidden="true">${p.face}</span>` : ""}<span data-t="${t}.${p.id}"></span></a></li>`;
+    const main = PAGES.filter(p => !["home", "contatti", "chi-sono"].includes(p.id) && !p.altri);
+    const altri = PAGES.filter(p => p.altri);
+    const linkItems = main.map(p => item(p)).join("")
+      + `<li class="nav-more"><button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="navMore"><span data-t="altri"></span></button><ul class="nav-more-list" id="navMore" hidden>${altri.map(p => item(p, "navLong")).join("")}</ul></li>`
+      + PAGES.filter(p => p.id === "chi-sono").map(p => item(p)).join("");
+    const mobileItems = PAGES.filter(p => !p.altri).map(p => item(p, p.face ? "navLong" : "nav")).join("")
+      + `<li class="mobile-sep"><span data-t="altri"></span></li>` + altri.map(p => item(p, "navLong")).join("");
 
     const header = document.createElement("header");
     header.className = "nav"; header.id = "nav";
@@ -311,7 +318,7 @@
     const footer = document.createElement("footer");
     footer.className = "site-footer";
     footer.innerHTML = `<div class="wrap">
-        <nav aria-label="Footer">${PAGES.map(p => `<a href="${p.href}"><span data-t="nav.${p.id}"></span></a>`).join("")}<a href="analisi.html"><span data-t="analisi"></span></a><a href="crm.html"><span data-t="crm"></span></a><a href="privacy.html" id="privacyFooter"><span data-t="privacy"></span></a></nav>
+        <nav aria-label="Footer">${PAGES.map(p => `<a href="${p.href}"><span data-t="nav.${p.id}"></span></a>`).join("")}<a href="analisi.html"><span data-t="analisi"></span></a><a href="privacy.html" id="privacyFooter"><span data-t="privacy"></span></a></nav>
         <span>© <span id="year"></span> Simone Mulonia</span>
         <span class="konami-hint" title="Konami code"><span class="sr-only" data-t="hint"></span><span aria-hidden="true">↑ ↑ ↓ ↓ ← → ← → B A</span></span>
       </div>`;
@@ -344,6 +351,18 @@
       menuBtn.setAttribute("aria-expanded", String(!mobile.hidden));
       panel.hidden = true;
     });
+    // Menu a tendina "Altri servizi"
+    const moreBtn = header.querySelector(".nav-more-btn");
+    const moreList = document.getElementById("navMore");
+    if (moreList.querySelector('[aria-current="page"]')) moreBtn.classList.add("is-current");
+    const closeMore = () => { moreList.hidden = true; moreBtn.setAttribute("aria-expanded", "false"); };
+    moreBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      moreList.hidden = !moreList.hidden;
+      moreBtn.setAttribute("aria-expanded", String(!moreList.hidden));
+    });
+    document.addEventListener("click", (e) => { if (!moreList.hidden && !moreList.contains(e.target)) closeMore(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !moreList.hidden) { closeMore(); moreBtn.focus(); } });
     // Pannello obiettivi
     const trophyBtn = document.getElementById("trophyBtn");
     trophyBtn.addEventListener("click", (e) => {

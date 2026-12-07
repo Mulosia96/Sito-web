@@ -87,6 +87,7 @@
             <option value="bug" data-i18n="o.bug">Correzione di un bug</option>
             <option value="script" data-i18n="o.script">Script o automazione</option>
             <option value="social" data-i18n="o.social">Gestione dei social</option>
+            <option value="pacchetto" data-i18n="o.pack">Pacchetto sito + CRM + social</option>
             <option value="crm" data-i18n="o.crm">Demo del CRM</option>
             <option value="altro" data-i18n="o.other">Altro</option>
           </select>
@@ -124,7 +125,7 @@
       <div class="faq">
         <details><summary data-i18n="q0">Quanto costa?</summary><p data-i18n="a0">Dipende da cosa ti serve, per questo non trovi un listino fisso. Dopo una breve chiamata o due righe di messaggio ricevi un preventivo preciso e gratuito. Per i primi clienti applico prezzi di lancio, più bassi del normale.</p></details>
         <details><summary data-i18n="q1">Quanto tempo ci vuole?</summary><p data-i18n="a1">Una landing page richiede di solito 3–5 giorni, un sito per un'attività 7–14 giorni. Molti bug si sistemano in giornata. Ti do una data precisa insieme al preventivo.</p></details>
-        <details><summary data-i18n="q2">Come funziona il pagamento?</summary><p data-i18n="a2">Per i siti: metà all'inizio e metà alla consegna. Per bug e script piccoli si paga alla consegna. Se mi trovi su Fiverr, Upwork o Malt si paga tramite la piattaforma.</p></details>
+        <details><summary data-i18n="q2">Come funziona il pagamento?</summary><p data-i18n="a2">Per i siti: metà all'inizio e metà alla consegna. Per bug e script piccoli si paga alla consegna. Con il pacchetto mensile paghi l'attivazione all'inizio e poi un canone ogni mese.</p></details>
         <details><summary data-i18n="q3">Cosa ti serve da me?</summary><p data-i18n="a3">Le informazioni base sulla tua attività, qualche foto e il logo, se c'è. I testi li posso scrivere io: tu li rileggi e mi dici cosa cambiare.</p></details>
         <details><summary data-i18n="q4">Il sito sarà mio?</summary><p data-i18n="a4">Sì. Il dominio è registrato a tuo nome e ricevi tutti i file. Se un giorno vuoi cambiare sviluppatore, puoi farlo senza chiedermi niente.</p></details>
         <details><summary data-i18n="q5">Lavori anche a distanza?</summary><p data-i18n="a5">Sì. Lavoro di persona o da remoto, in italiano o in inglese, con videochiamate e messaggi. La distanza non cambia né i tempi né la qualità del lavoro.</p></details>
@@ -175,13 +176,13 @@ Site.page({
     "f.name": "Name", "f.email": "Email", "f.service": "What do you need", "f.budget": "Rough budget", "f.msg": "Message",
     "f.msgPh": "What your business does, what you'd like to achieve, any links or deadlines.",
     "f.prize": "Prize code (optional)", "f.prizePh": "If you completed every achievement on the site",
-    "o.site": "A website for my business", "o.landing": "Landing page", "o.bug": "A bug fix", "o.script": "Script or automation", "o.social": "Social media management", "o.crm": "CRM demo", "o.other": "Something else",
+    "o.site": "A website for my business", "o.landing": "Landing page", "o.bug": "A bug fix", "o.script": "Script or automation", "o.social": "Social media management", "o.pack": "Website + CRM + social package", "o.crm": "CRM demo", "o.other": "Something else",
     "b0": "Not sure yet", "b1": "Up to €200", "b2": "€200–500", "b3": "€500–1,000", "b4": "Over €1,000",
     "f.legal": "I only use the data you enter to reply and prepare a quote.", "f.privacy": "Read the privacy policy", "f.send": "Send message",
     "faq.title": "Questions", "faq.lead": "Answers to the questions I get most often before we start.",
     "q0": "How much does it cost?", "a0": "It depends on what you need, which is why there's no fixed price list. After a short call or a couple of lines you get a precise, free quote. For the first clients I offer launch prices, lower than usual.",
     "q1": "How long does it take?", "a1": "A landing page usually takes 3–5 days, a business website 7–14 days. Many bugs are fixed the same day. You get an exact date along with the quote.",
-    "q2": "How does payment work?", "a2": "For websites: half upfront, half on delivery. Small bugs and scripts are paid on delivery. If you found me on Fiverr, Upwork or Malt, payment goes through the platform.",
+    "q2": "How does payment work?", "a2": "For websites: half upfront, half on delivery. Small bugs and scripts are paid on delivery. With the monthly package you pay the setup first, then a fee each month.",
     "q3": "What do you need from me?", "a3": "Basic information about your business, a few photos and your logo if you have one. I can write the copy: you review it and tell me what to change.",
     "q4": "Will I own the website?", "a4": "Yes. The domain is registered in your name and you get all the files. If you ever want to switch developers, you can do it without asking me anything.",
     "q5": "Do you work remotely?", "a5": "Yes. I work in person or remotely, in English or Italian, over video calls and messages. Distance changes neither the timing nor the quality of the work.",
@@ -195,7 +196,7 @@ Site.page({
       sending: "Invio in corso…", sent: "Messaggio inviato. Ti rispondo entro 24 ore.",
       missing: "Compila nome, email e messaggio per inviare.", badEmail: "L'email non sembra corretta: controllala.",
       failed: (mail) => mail ? `Il messaggio non è partito. Riprova tra poco o scrivimi a ${mail}.` : "Il messaggio non è partito. Riprova tra poco.",
-      noChannels: "I link ai profili Fiverr, Upwork e Malt arrivano a breve. Nel frattempo usa il modulo qui a fianco.",
+      noChannels: "Usa il modulo qui a fianco.",
       ch: { email: "Email", whatsapp: "WhatsApp", fiverr: "Fiverr", upwork: "Upwork", malt: "Malt" },
       chSub: { email: "Risposta entro 24 ore", whatsapp: "Per una domanda veloce", fiverr: "Pacchetti a prezzo fisso", upwork: "Progetti su misura", malt: "Freelance in Italia ed Europa" },
       spam: ["HAI VINTO UN IPHONE!!!", "Crypto x100 garantito", "Clicca qui subito!!!", "Il tuo pacco è bloccato: paga 1,99 €", "Diventa ricco lavorando da casa", "Primo su Google in 24 ore, garantito", "Principe ereditario cerca socio"],
@@ -207,7 +208,7 @@ Site.page({
       sending: "Sending…", sent: "Message sent. I'll reply within 24 hours.",
       missing: "Fill in name, email and message to send.", badEmail: "That email doesn't look right: please check it.",
       failed: (mail) => mail ? `The message didn't go through. Try again shortly or email me at ${mail}.` : "The message didn't go through. Try again shortly.",
-      noChannels: "Links to my Fiverr, Upwork and Malt profiles are coming soon. In the meantime, use the form.",
+      noChannels: "Use the form.",
       ch: { email: "Email", whatsapp: "WhatsApp", fiverr: "Fiverr", upwork: "Upwork", malt: "Malt" },
       chSub: { email: "Reply within 24 hours", whatsapp: "For a quick question", fiverr: "Fixed-price packages", upwork: "Custom projects", malt: "Freelancing in Italy and Europe" },
       spam: ["YOU WON AN IPHONE!!!", "Crypto x100 guaranteed", "Click here now!!!", "Your parcel is on hold: pay €1.99", "Get rich working from home", "First on Google in 24 hours, guaranteed", "Crown prince seeks partner"],

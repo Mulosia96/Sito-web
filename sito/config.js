@@ -8,9 +8,9 @@ window.CONFIG = {
   city: "Milano",
   email: "simone.mulonia@gmail.com",   // compare anche nell'informativa privacy
   whatsapp: "393459523395",          // solo numeri, con il prefisso 39 dell'Italia
-  fiverr: "https://www.fiverr.com/simonemulonia",
-  upwork: "https://www.upwork.com/freelancers/~01362dc7bde94477ad",
-  malt: "https://www.malt.com/profile/simonemulonia",
+  fiverr: "",   // Fiverr, Upwork e Malt non usati (Simone, 07/12): vuoti = non compaiono
+  upwork: "",
+  malt: "",
 
   // Chiave gratuita di Google PageSpeed Insights per l'analisi dei siti (analisi.html).
   // Senza chiave funziona lo stesso, ma Google limita molto le misure.
@@ -28,6 +28,11 @@ window.CONFIG = {
     disponibile: false,
     limiti: { base: { utenti: 3, contatti: 5000, email: 2000 }, pro: { utenti: 10, contatti: 25000, email: 10000 } }
   },
+
+  // Suite di app Studio (PDF, Immagini, Video, Documenti).
+  // Metti disponibile: true quando si può comprare: compare da sola nei pacchetti
+  // delle pagine di settore (siti-per-*.html).
+  suite: { nome: "Studio", disponibile: false },
 
   // Premio per chi sblocca tutti gli obiettivi del sito.
   // Il codice è visibile a chi legge il codice sorgente: è un gioco, non una password.

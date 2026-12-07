@@ -33,6 +33,9 @@ export function pagina(settore, citta = null) {
   const descr = `${maiuscola(settore.chi)}${dove}: sito, scheda Google e social che portano clienti. Analisi gratuita della tua presenza online e bozza gratis.`.slice(0, 160);
   const analisi = `analisi.html?utm_source=pagina-${settore.slug}${citta ? `-${slug(citta)}` : ""}`;
   const li = (arr) => arr.map(x => `<li>${esc(x)}</li>`).join("\n          ");
+  const contatto = `contatti.html?servizio=pacchetto&messaggio=${encodeURIComponent(`Mi interessa il pacchetto sito + CRM + social per ${settore.nome}${dove}.`)}&utm_source=pagina-${settore.slug}`;
+  const anche = (settore.anche || []).map(x => `<li>${esc(x)}</li>`).join("\n        ");
+  const demo = [settore.esempio, ...(settore.altri || [])].map(e => `<a class="sect-demo" href="${esc(e.href)}" target="_blank" rel="noopener"><strong>${esc(e.nome)}</strong><span>${esc(e.cosa || "")}</span><em>Apri la demo</em></a>`).join("\n        ");
   return `<!doctype html>
 <html lang="it">
 <head>
@@ -58,7 +61,21 @@ export function pagina(settore, citta = null) {
   .sect-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); }
   .sect-box { background: var(--shell); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: 1.5rem; }
   .sect-box h2 { margin-top: 0; font-size: 1.5rem; }
-  @media (max-width: 800px) { .sect-cols { grid-template-columns: 1fr; } }
+  .sect-for { margin: 0 0 .6rem; }
+  .sect-chips { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .sect-chips li { border: 2px solid var(--ink); border-radius: 999px; padding: .25rem .85rem; background: #fff; font-weight: 600; font-size: .95rem; }
+  .sect-demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+  .sect-demo { display: grid; gap: .35rem; text-decoration: none; color: var(--ink); background: var(--shell); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: 1.25rem 1.4rem; transition: transform .15s, box-shadow .15s; }
+  .sect-demo:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+  .sect-demo strong { font-size: 1.35rem; }
+  .sect-demo em { font-style: normal; font-weight: 800; text-decoration: underline; }
+  .sect-pack { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; background: var(--shell); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: clamp(1.25rem, 3vw, 2rem); }
+  .sect-pack h2 { margin-top: 0; }
+  .sect-note { font-weight: 700; }
+  .sect-ticks { list-style: none; padding: 0; }
+  .sect-ticks li { padding-left: 1.6rem; position: relative; }
+  .sect-ticks li::before { content: "✓"; position: absolute; left: 0; font-weight: 900; }
+  @media (max-width: 800px) { .sect-cols, .sect-pack { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -75,27 +92,62 @@ export function pagina(settore, citta = null) {
         <span class="free">Analisi gratuita</span>
         <span class="launch">Bozza gratis, prezzi di lancio</span>
         <a class="btn btn-primary" href="${analisi}">Analizza gratis sito, social e Google</a>
-        <a class="ph-check" href="contatti.html?servizio=sito">Oppure scrivimi</a>
+        <a class="ph-check" href="${contatto}">Oppure chiedi il pacchetto</a>
       </div>
     </div>
   </section>
 
   <section class="band band-white" style="--c: var(--a)">
-    <div class="wrap sect-cols">
-      <div class="sect-box">
-        <h2>Il problema, di solito</h2>
-        <ul class="sect-list">
-          ${li(settore.problemi)}
-        </ul>
-      </div>
-      <div class="sect-box">
-        <h2>Cosa ti preparo</h2>
-        <ul class="sect-list">
-          ${li(settore.cosa)}
-        </ul>
+    <div class="wrap">
+      ${anche ? `<p class="sect-for"><strong>Per chi è:</strong></p>
+      <ul class="sect-chips">
+        ${anche}
+      </ul>` : ""}
+      <div class="sect-cols">
+        <div class="sect-box">
+          <h2>Il problema, di solito</h2>
+          <ul class="sect-list">
+            ${li(settore.problemi)}
+          </ul>
+        </div>
+        <div class="sect-box">
+          <h2>Cosa ti preparo</h2>
+          <ul class="sect-list">
+            ${li(settore.cosa)}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
+
+  <section class="band band-clear" id="demo">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Guarda un esempio.</h2>
+        <p>Siti completi, da provare come farebbe un tuo cliente, anche dal telefono. Attività di fantasia, funzioni vere.</p>
+      </div>
+      <div class="sect-demos">
+        ${demo}
+      </div>
+    </div>
+  </section>
+
+  ${settore.pacchetto ? `<section class="band band-white" id="pacchetto" style="--c: var(--a)">
+    <div class="wrap">
+      <div class="sect-pack">
+        <div>
+          <h2>Il pacchetto per ${esc(settore.nome)}.</h2>
+          <p>Sito, scheda Google, CRM e social insieme, con un canone mensile chiaro e una sola persona a cui chiedere. Lo avviamo una volta, poi lo seguo io ogni mese.</p>
+          <p class="sect-note">Preventivo gratuito. Prezzi di lancio per i primi clienti.</p>
+          <a class="btn btn-primary" href="${contatto}">Chiedi il preventivo del pacchetto</a>
+        </div>
+        <ul class="sect-list sect-ticks">
+          ${li(settore.pacchetto)}${settore.suite ? `
+          <li data-suite hidden>${esc(settore.suite)}</li>` : ""}
+        </ul>
+      </div>
+    </div>
+  </section>` : ""}
 
   <section class="band band-clear">
     <div class="wrap">
@@ -106,9 +158,8 @@ export function pagina(settore, citta = null) {
       <ol class="sect-list">
         <li><strong>Analisi gratuita.</strong> Scrivi il tuo sito o il nome dell'attività: in pochi secondi vedi cosa funziona e cosa no, su sito, social e Google.</li>
         <li><strong>Bozza gratis.</strong> Ti preparo una bozza con il tuo nome e le tue foto, da vedere prima di decidere.</li>
-        <li><strong>Online.</strong> Se ti piace, la completo e la metto online, con la scheda Google sistemata. Poi, se vuoi, la seguo io ogni mese.</li>
+        <li><strong>Online.</strong> Se ti piace, la completo e la metto online, con la scheda Google sistemata. Poi, con il pacchetto, la seguo io ogni mese.</li>
       </ol>
-      <p style="margin-top:1.5rem">Un esempio: <a href="${esc(settore.esempio.href)}">${esc(settore.esempio.nome)}</a>.</p>
     </div>
   </section>
 
@@ -134,10 +185,13 @@ export function pagina(settore, citta = null) {
   </section>
 </main>
 
+
 <script src="config.js"></script>
 <script src="assets/site.js"></script>
 <script>
-Site.page({ id: "siti", title: { it: ${JSON.stringify(`${titolo} — Simone Mulonia`)}, en: ${JSON.stringify(`${titolo} — Simone Mulonia`)} } });
+Site.page({ id: "settori", title: { it: ${JSON.stringify(`${titolo} — Simone Mulonia`)}, en: ${JSON.stringify(`${titolo} — Simone Mulonia`)} } });
+// La suite Studio compare nel pacchetto solo quando è in vendita (config.js, suite.disponibile)
+if (window.CONFIG && CONFIG.suite && CONFIG.suite.disponibile) document.querySelectorAll("[data-suite]").forEach(el => el.hidden = false);
 </script>
 </body>
 </html>
@@ -147,7 +201,7 @@ Site.page({ id: "siti", title: { it: ${JSON.stringify(`${titolo} — Simone Mulo
 export function indice(dati) {
   const voci = dati.settori.map(s => {
     const citta = (dati.citta || []).map(c => `<a href="${nomeFile(s, c)}">${esc(c)}</a>`).join(" · ");
-    return `<li><a href="${nomeFile(s)}"><strong>${esc(maiuscola(s.nome))}</strong></a>${citta ? `<br><small>${citta}</small>` : ""}</li>`;
+    return `<li><a href="${nomeFile(s)}"><strong>${esc(s.breve || maiuscola(s.nome))}</strong></a><br><span>${esc(maiuscola(s.chi))}.</span>${citta ? `<br><small>${citta}</small>` : ""}</li>`;
   }).join("\n          ");
   return `<!doctype html>
 <html lang="it">
@@ -155,13 +209,13 @@ export function indice(dati) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siti web per settore — Simone Mulonia</title>
-<meta name="description" content="Siti, scheda Google e social pensati per il tuo settore: B&amp;B, ristoranti, bar, parrucchieri, professionisti, artigiani.">
+<meta name="description" content="Sito, scheda Google, CRM e social pensati per il tuo settore: ospitalità, ristorazione, attività locali e professionisti.">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="${BASE}siti-per-settore.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fonts/site.css">
 <link rel="stylesheet" href="assets/style.css">
-<style>.sect-index { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; } .sect-index li { background: var(--shell); border: 2px solid var(--ink); border-radius: 14px; padding: 1rem 1.15rem; }</style>
+<style>.sect-index { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; } .sect-index li { background: var(--shell); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); padding: 1.15rem 1.3rem; } .sect-index strong { font-size: 1.3rem; }</style>
 </head>
 <body>
 <!-- Pagina creata da strumenti/pagine-settore/genera.mjs -->
@@ -169,7 +223,7 @@ export function indice(dati) {
   <section class="page-hero" style="--c: var(--a)">
     <div class="wrap">
       <h1>Siti web per il tuo settore</h1>
-      <p class="intro">Ogni attività ha i suoi clienti e i suoi problemi. Scegli la tua e guarda cosa ti preparerei.</p>
+      <p class="intro">Ogni attività ha i suoi clienti e i suoi problemi. Scegli la tua e guarda cosa ti preparerei, con un sito di esempio da provare.</p>
     </div>
   </section>
   <section class="band band-white">
@@ -177,12 +231,13 @@ export function indice(dati) {
       <ul class="sect-index">
           ${voci}
       </ul>
+      <p style="margin-top:1.5rem">Lavori in un altro settore? Va bene lo stesso: <a href="siti.html">guarda i siti web</a> o <a href="contatti.html?servizio=sito">scrivimi</a>.</p>
     </div>
   </section>
 </main>
 <script src="config.js"></script>
 <script src="assets/site.js"></script>
-<script>Site.page({ id: "siti", title: { it: "Siti web per settore — Simone Mulonia", en: "Websites by sector — Simone Mulonia" } });</script>
+<script>Site.page({ id: "settori", title: { it: "Siti web per settore — Simone Mulonia", en: "Websites by sector — Simone Mulonia" } });</script>
 </body>
 </html>
 `;
@@ -192,6 +247,14 @@ export function sitemap(xml, files, oggi) {
   const block = `<!-- settori -->\n${files.map(f => `  <url><loc>${BASE}${f}</loc><lastmod>${oggi}</lastmod><priority>0.7</priority></url>`).join("\n")}\n  <!-- /settori -->`;
   if (/<!-- settori -->[\s\S]*?<!-- \/settori -->/.test(xml)) return xml.replace(/<!-- settori -->[\s\S]*?<!-- \/settori -->/, block);
   return xml.replace("</urlset>", `  ${block}\n</urlset>`);
+}
+
+export function redirects(testo, vecchie) {
+  const righe = Object.entries(vecchie).map(([da, a]) => `/siti-per-${da}.html  /siti-per-${a}.html  301`);
+  const block = `# settori (creato da strumenti/pagine-settore/genera.mjs)\n${righe.join("\n")}\n# /settori`;
+  const re = /# settori \(creato[^\n]*\n[\s\S]*?# \/settori/;
+  if (re.test(testo)) return testo.replace(re, block);
+  return (testo ? testo.replace(/\n?$/, "\n") : "") + block + "\n";
 }
 
 async function main() {
@@ -205,6 +268,12 @@ async function main() {
       files.push(f);
     }
   }
+  // Pagine di settori tolti o uniti: si cancellano e si reindirizzano (301) alla pagina nuova
+  const vecchie = dati.vecchie || {};
+  for (const da of Object.keys(vecchie)) await fs.rm(path.join(SITO, `siti-per-${da}.html`), { force: true });
+  const rdPath = path.join(SITO, "_redirects");
+  let rd = ""; try { rd = await fs.readFile(rdPath, "utf8"); } catch {}
+  await fs.writeFile(rdPath, redirects(rd, vecchie));
   const smPath = path.join(SITO, "sitemap.xml");
   const oggi = new Date().toISOString().slice(0, 10);
   await fs.writeFile(smPath, sitemap(await fs.readFile(smPath, "utf8"), files, oggi));
