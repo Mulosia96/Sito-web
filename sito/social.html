@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestione social — Simone Mulonia</title>
+<meta name="description" content="Gestione delle pagine social per attività e professionisti: piano dei contenuti, post, risposte ai messaggi e un report ogni mese.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://simonemulonia.netlify.app/social.html">
+<meta property="og:title" content="Gestione social — Simone Mulonia">
+<meta property="og:description" content="Gestione delle pagine social per attività e professionisti: piano dei contenuti, post, risposte ai messaggi e un report ogni mese.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simone Mulonia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://simonemulonia.netlify.app/social.html">
+<meta property="og:image" content="https://simonemulonia.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simone Mulonia: siti web con la testa del marketing. Quattro tasti colorati A, B, X e Y come su un gamepad.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%235847C9'/%3E%3Cpath d='M2 2h4v1H3v1h3v2H2V5h3V4H2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/site.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+  .cal div { border: 2px solid var(--ink); border-radius: 8px; background: #fff; padding: .4rem .5rem; font-size: .74rem; font-weight: 700; line-height: 1.3; min-height: 3.6rem; }
+  .cal div small { display: block; color: var(--ink-soft); font-weight: 600; }
+  .cal .on { background: color-mix(in srgb, var(--purple) 12%, #fff); }
+  .post-ui { padding: 0; overflow: hidden; }
+  .post-ui .ph { height: 110px; background: linear-gradient(160deg, #F2BE00, #E5484D 60%, #5847C9); border-bottom: 2px solid var(--ink); }
+  .post-ui p { margin: 0; padding: .6rem .8rem; font-size: .85rem; line-height: 1.4; }
+  @media (max-width: 640px) { .cal { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero" style="--c: var(--purple)">
+    <div class="wrap ph-grid">
+      <span class="face big" aria-hidden="true" style="view-transition-name: key-r">R</span>
+      <div>
+        <h1 data-i18n="h.title">Gestione social</h1>
+        <p class="intro" data-i18n="h.intro">Le pagine Facebook, Instagram e Google della tua attività, curate con costanza: un piano dei contenuti, post scritti e preparati per te, risposte ai messaggi e un report ogni mese. Tu pensi al lavoro, io ai social.</p>
+      </div>
+      <div class="ph-price">
+        <span class="free" data-i18n="h.free">Preventivo gratuito</span>
+        <span class="launch" data-i18n="h.launch">Prezzi di lancio per i primi clienti</span>
+        <a class="btn btn-primary" href="contatti.html?servizio=social" data-i18n="cta.quote">Richiedi un preventivo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="processo" data-sub="process" data-sub-color="var(--purple)" style="--c: var(--purple)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="process" aria-hidden="true"></svg></span><h2 data-i18n="p.title">Dal profilo trascurato al piano del mese.</h2></div>
+        <p data-i18n="p.lead">Cinque tappe, sempre le stesse. Le prime due si fanno una volta, le altre si ripetono ogni mese.</p>
+      </div>
+
+      <div class="process" id="process" style="--c: var(--purple)">
+        <ol class="steps-bar"></ol>
+        <div class="stage">
+          <div class="stage-bar" aria-hidden="true"><span></span><span></span><span></span><div class="stage-url"></div></div>
+          <div class="stage-body" aria-live="polite"></div>
+        </div>
+        <div class="step-info">
+          <p class="step-count"></p>
+          <h3></h3>
+          <p class="step-desc"></p>
+          <div class="step-nav"></div>
+        </div>
+
+        <div class="step-src">
+          <div data-step data-url="instagram.com/tua-attivita">
+            <span class="s-title" data-i18n="s1.t">Controllo dei profili</span>
+            <span class="s-desc" data-i18n="s1.d">Guardo le tue pagine come le vede un cliente: foto, descrizione, orari, link e quanto spesso pubblichi. Poi ti dico cosa sistemare subito.</span>
+            <div class="s-visual">
+              <div class="card-ui stack">
+                <span class="label-ui" data-i18n="s1.l">Cosa ho trovato</span>
+                <ul class="checklist" data-checklist>
+                  <li data-i18n="s1.l1">Descrizione con cosa fai e dove</li>
+                  <li data-i18n="s1.l2">Orari e link al sito aggiornati</li>
+                  <li data-i18n="s1.l3">Scheda Google con foto recenti</li>
+                  <li data-i18n="s1.l4">Stesso nome e stesso logo ovunque</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div data-step data-url="piano-editoriale">
+            <span class="s-title" data-i18n="s2.t">Piano dei contenuti</span>
+            <span class="s-desc" data-i18n="s2.d">Decidiamo insieme di cosa parlare: novità, prodotti, dietro le quinte, recensioni, eventi. Ogni mese ricevi il calendario dei post da approvare.</span>
+            <div class="s-visual">
+              <span class="label-ui" data-i18n="s2.ex">Esempio di settimana</span>
+              <div class="cal">
+                <div class="on"><span data-i18n="s2.d1">Lun</span><small data-i18n="s2.p1">Piatto della settimana</small></div>
+                <div><span data-i18n="s2.d2">Mer</span><small data-i18n="s2.p2">Dietro le quinte</small></div>
+                <div class="on"><span data-i18n="s2.d3">Ven</span><small data-i18n="s2.p3">Recensione di un cliente</small></div>
+                <div><span data-i18n="s2.d4">Dom</span><small data-i18n="s2.p4">Storia: orari del weekend</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div data-step data-url="nuovo-post">
+            <span class="s-title" data-i18n="s3.t">Post e testi</span>
+            <span class="s-desc" data-i18n="s3.d">Scrivo i testi, preparo grafiche e foto (le tue, o scattate insieme) e scelgo gli hashtag giusti per la tua zona. Scrivere per farsi scegliere è il mio lavoro di tutti i giorni.</span>
+            <div class="s-visual">
+              <div class="card-ui post-ui"><div class="ph"></div><p data-i18n="s3.post">Da questa settimana è tornata la pizza con fiori di zucca. Solo il venerdì, finché dura la stagione. Prenota su WhatsApp, il link è in alto.</p></div>
+              <span class="chip-ui info" data-i18n="s3.c">Approvi tu ogni post prima che esca</span>
+            </div>
+          </div>
+
+          <div data-step data-url="messaggi">
+            <span class="s-title" data-i18n="s4.t">Pubblicazione e messaggi</span>
+            <span class="s-desc" data-i18n="s4.d">Programmo i post agli orari in cui i tuoi clienti guardano il telefono. Rispondo a commenti e messaggi semplici, e ti passo subito le richieste di prenotazione o preventivo.</span>
+            <div class="s-visual">
+              <div class="bubble them" data-i18n="s4.q">Ciao! Siete aperti domenica a pranzo?</div>
+              <div class="bubble me"><span data-i18n="s4.a">Ciao! Sì, dalle 12 alle 15. Vuoi che ti tenga un tavolo?</span><small data-i18n="s4.time">risposta in 20 minuti</small></div>
+            </div>
+          </div>
+
+          <div data-step data-url="report-del-mese">
+            <span class="s-title" data-i18n="s5.t">Report del mese</span>
+            <span class="s-desc" data-i18n="s5.d">Ogni mese ti mando un report semplice: quante persone hanno visto le pagine, quante hanno scritto o chiamato, quali post sono piaciuti di più. Così il mese dopo facciamo meglio.</span>
+            <div class="s-visual">
+              <span class="label-ui" data-i18n="s5.ex">Esempio di report</span>
+              <div class="card-ui stack">
+                <div class="bar-chart">
+                  <div><span data-i18n="s5.v">Persone raggiunte</span><i style="width:100%;--c:var(--x)"></i><span>4.200</span></div>
+                  <div><span data-i18n="s5.i">Interazioni</span><i style="width:22%;--c:var(--purple)"></i><span>930</span></div>
+                  <div><span data-i18n="s5.m">Messaggi e chiamate</span><i style="width:6%;--c:var(--a)"></i><span>41</span></div>
+                </div>
+              </div>
+              <span class="chip-ui good" data-i18n="s5.c">Numeri di esempio, non di un cliente vero</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-clear" id="preventivo" data-sub="quote" data-sub-color="var(--purple)">
+    <div class="wrap">
+      <div class="quote-band" style="--c: var(--purple)">
+        <div>
+          <h2 data-i18n="q.title">I tuoi social sono fermi da mesi?</h2>
+          <p data-i18n="q.text">Mandami il link delle tue pagine: ti dico gratis cosa sistemerei per primo e quanto costerebbe seguirle ogni mese.</p>
+        </div>
+        <a class="btn btn-yellow" href="contatti.html?servizio=social" data-i18n="cta.quote">Richiedi un preventivo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Site.page({
+  id: "social",
+  title: { it: "Gestione social — Simone Mulonia", en: "Social media management — Simone Mulonia" },
+  en: {
+    "h.title": "Social media management",
+    "h.intro": "Your business's Facebook, Instagram and Google pages, looked after consistently: a content plan, posts written and prepared for you, replies to messages and a report every month. You focus on your work, I take care of social media.",
+    "h.free": "Free quote", "h.launch": "Launch prices for the first clients", "cta.quote": "Get a quote",
+    "p.title": "From a neglected profile to a monthly plan.", "p.lead": "Five steps, always the same. The first two happen once, the others repeat every month.",
+    "s1.t": "Profile check", "s1.d": "I look at your pages the way a customer does: photos, description, opening hours, links and how often you post. Then I tell you what to fix first.",
+    "s1.l": "What I found", "s1.l1": "A description saying what you do and where", "s1.l2": "Up-to-date hours and website link", "s1.l3": "Google profile with recent photos", "s1.l4": "Same name and logo everywhere",
+    "s2.t": "Content plan", "s2.d": "We decide together what to talk about: news, products, behind the scenes, reviews, events. Every month you get the post calendar to approve.",
+    "s2.ex": "Sample week", "s2.d1": "Mon", "s2.p1": "Dish of the week", "s2.d2": "Wed", "s2.p2": "Behind the scenes", "s2.d3": "Fri", "s2.p3": "A customer review", "s2.d4": "Sun", "s2.p4": "Story: weekend hours",
+    "s3.t": "Posts and copy", "s3.d": "I write the copy, prepare graphics and photos (yours, or shot together) and pick the right hashtags for your area. Writing to get chosen is my day job.",
+    "s3.post": "Courgette flower pizza is back from this week. Fridays only, while the season lasts. Book on WhatsApp, the link is at the top.", "s3.c": "You approve every post before it goes out",
+    "s4.t": "Publishing and messages", "s4.d": "I schedule posts for when your customers are on their phones. I reply to comments and simple messages, and pass booking or quote requests straight to you.",
+    "s4.q": "Hi! Are you open for Sunday lunch?", "s4.a": "Hi! Yes, from 12 to 3pm. Shall I save you a table?", "s4.time": "replied in 20 minutes",
+    "s5.t": "Monthly report", "s5.d": "Every month I send you a simple report: how many people saw your pages, how many wrote or called, which posts did best. So next month we do better.",
+    "s5.ex": "Sample report", "s5.v": "People reached", "s5.i": "Interactions", "s5.m": "Messages and calls", "s5.c": "Sample numbers, not a real client",
+    "q.title": "Your social pages haven't moved in months?", "q.text": "Send me the links to your pages: I'll tell you for free what I'd fix first and how much a monthly plan would cost."
+  },
+  init(S) {
+    S.stepper(document.getElementById("process"), { quoteHref: "contatti.html?servizio=social" });
+  }
+});
+</script>
+</body>
+</html>

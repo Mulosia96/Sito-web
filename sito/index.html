@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simone Mulonia — Siti web, landing page e automazioni</title>
-<meta name="description" content="Siti web, landing page, correzione bug e automazioni, con la testa di chi fa marketing. In italiano o in inglese, di persona o da remoto.">
+<meta name="description" content="Siti web, landing page, correzione bug, automazioni e gestione social, con la testa di chi fa marketing. In italiano o in inglese, di persona o da remoto.">
 <meta property="og:title" content="Simone Mulonia — Siti web con la testa del marketing">
 <meta property="og:description" content="Siti, landing page, correzione bug e automazioni. Con minigiochi da sbloccare.">
 <meta name="color-scheme" content="light">
@@ -107,6 +107,8 @@
   .pad.is-booting .k-x .face { animation-delay: .24s; }
   .pad.is-booting .k-y .face { animation-delay: .36s; }
   @keyframes boot { 45% { transform: translateY(6px); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .22), 0 0 0 var(--ink), 0 0 0 8px color-mix(in srgb, var(--c) 35%, transparent); } }
+  .pad-extra { display: flex; justify-content: center; margin-top: 2.5rem; }
+  .k-r .face { border-radius: 999px; width: 9rem; }
   body.retro .pad-key .face { border-radius: 8px; }
 
   /* ---------- Tabellone obiettivi ---------- */
@@ -137,6 +139,8 @@
     .pad-key, .k-x, .k-a, .k-y { align-items: center; grid-row: auto; grid-column: 1; justify-self: stretch; flex-direction: row; text-align: left; padding: 0; }
     .pad-key .face { width: 4.5rem; height: 4.5rem; font-size: 2rem; }
     .pad-txt { max-width: none; }
+    .pad-extra { margin-top: 1.5rem; justify-content: stretch; }
+    .k-r .face { width: 4.5rem; }
   }
   @media (max-width: 560px) { .board .ach-list { grid-template-columns: 1fr; } }
 </style>
@@ -196,7 +200,7 @@
   <section class="band band-white" id="servizi">
     <div class="wrap">
       <div class="section-head">
-        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="types" aria-hidden="true"></svg></span><h2 data-i18n="sv.title">Quattro servizi, quattro tasti.</h2></div>
+        <div class="sec-title"><span class="sec-icon"><svg data-pxicon="types" aria-hidden="true"></svg></span><h2 data-i18n="sv.title">Cinque servizi, cinque tasti.</h2></div>
         <p data-i18n="sv.lead">Premi un tasto: ogni servizio ha la sua pagina, con il lavoro spiegato tappa per tappa. Il preventivo è sempre gratuito.</p>
       </div>
       <div class="pad" id="pad">
@@ -216,6 +220,12 @@
         <a class="pad-key k-y" href="automazioni.html" style="--c: var(--y)">
           <span class="face dark" aria-hidden="true">Y</span>
           <span class="pad-txt"><h3 data-i18n="t4.t">Script e automazioni</h3><p data-i18n="t4.d">Il lavoro ripetitivo su Excel, Google Sheets e file diventa un clic.</p></span>
+        </a>
+      </div>
+      <div class="pad-extra">
+        <a class="pad-key k-r" href="social.html" style="--c: var(--purple)">
+          <span class="face" aria-hidden="true">R</span>
+          <span class="pad-txt"><h3 data-i18n="t5.t">Gestione social</h3><p data-i18n="t5.d">Facebook, Instagram e Google curati ogni mese: post, risposte ai messaggi e un report semplice.</p></span>
         </a>
       </div>
     </div>
@@ -277,7 +287,7 @@
   if (!pad) return;
   pad.addEventListener("click", (e) => {
     const key = e.target.closest(".pad-key");
-    if (key) key.querySelector(".face").style.viewTransitionName = "key-" + key.className.match(/k-([abxy])/)[1];
+    if (key) key.querySelector(".face").style.viewTransitionName = "key-" + key.className.match(/k-([abxyr])/)[1];
   });
   // Tornando indietro col browser la pagina può riaprirsi dalla cache: tolgo il nome rimasto
   addEventListener("pageshow", () => pad.querySelectorAll(".face").forEach(f => f.style.viewTransitionName = ""));
@@ -292,12 +302,13 @@ Site.page({
     "hero.intro": "I build websites, landing pages and digital tools for local businesses, independent professionals and freelancers. I bring marketing and code together to get you found, present your work clearly and save you time. In English or Italian, in person or remotely.",
     "hero.cta1": "See the services", "hero.cta2": "Get a quote", "hero.cta3": "Check your site for free",
     "game.clear": "Level complete!", "game.replay": "Play again",
-    "sv.title": "Four services, four buttons.",
+    "sv.title": "Five services, five buttons.",
     "sv.lead": "Press a button: each service has its own page, with the work explained step by step. Quotes are always free.",
     "t1.t": "Websites", "t1.d": "For a business, a professional, an event or a project of yours: the website made for your idea.",
     "t2.t": "Landing pages", "t2.d": "One page, one goal: sell, collect leads or fill an event.",
     "t3.t": "Bug fixing", "t3.d": "Dead buttons, forms that won't send, pages that break on mobile: I find the cause and fix it.",
     "t4.t": "Scripts and automations", "t4.d": "Repetitive work in Excel, Google Sheets and files becomes one click.",
+    "t5.t": "Social media management", "t5.d": "Facebook, Instagram and Google looked after every month: posts, replies to messages and a simple report.",
     "ob.title": "Twelve achievements, one prize.",
     "ob.lead": "Every page hides something to unlock. Get them all and receive a code to use when you ask me for a quote.",
     "qb.title": "Got a project in mind?", "qb.text": "Tell me about it in a couple of lines. I reply within 24 hours and the first draft is free.", "qb.cta": "Get a quote"

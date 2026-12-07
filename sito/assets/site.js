@@ -17,6 +17,7 @@
     { id: "landing", href: "landing.html", face: "B", c: "var(--b)" },
     { id: "bug", href: "bug.html", face: "X", c: "var(--x)" },
     { id: "automazioni", href: "automazioni.html", face: "Y", c: "var(--y)", dark: true },
+    { id: "social", href: "social.html", face: "R", c: "var(--purple)" },
     { id: "chi-sono", href: "chi-sono.html" },
     { id: "contatti", href: "contatti.html" }
   ];
@@ -26,8 +27,8 @@
   /* ---------- Testi condivisi ---------- */
   const SHARED = {
     it: {
-      nav: { home: "Home", siti: "Siti web", landing: "Landing page", bug: "Bug", automazioni: "Automazioni", "chi-sono": "Chi sono", contatti: "Contatti" },
-      navLong: { siti: "Siti web", landing: "Landing page", bug: "Correzione bug", automazioni: "Script e automazioni" },
+      nav: { home: "Home", siti: "Siti web", landing: "Landing page", bug: "Bug", automazioni: "Automazioni", social: "Social", "chi-sono": "Chi sono", contatti: "Contatti" },
+      navLong: { siti: "Siti web", landing: "Landing page", bug: "Correzione bug", automazioni: "Script e automazioni", social: "Gestione social" },
       sub: { types: "Per chi", process: "Il processo", demo: "Le demo", game: "Minigioco", quote: "Preventivo", form: "Scrivimi", faq: "Domande", about: "Chi sono", method: "Metodo" },
       menu: "Menu", menuClose: "Chiudi il menu", achBtn: "Obiettivi", achTitle: "Obiettivi", achMore: "Vedi il tabellone e il premio",
       langBtn: "EN", langAria: "Switch to English", unlocked: "Obiettivo sbloccato",
@@ -46,14 +47,14 @@
         spam: ["Filtro antispam", "Contatti: fai almeno 10 punti ad Acchiappa lo spam"],
         process: ["Dall'inizio alla fine", "Segui uno dei processi fino all'ultima tappa"],
         tourist: ["Turista", "Usa una delle demo dei siti"],
-        explorer: ["Esploratore", "Visita tutte e sette le pagine"],
+        explorer: ["Esploratore", "Visita tutte e otto le pagine"],
         polyglot: ["Poliglotta", "Cambia la lingua del sito"],
         retro: ["Vecchia scuola", "Trova il codice segreto: c'è un indizio in fondo alla pagina"]
       }
     },
     en: {
-      nav: { home: "Home", siti: "Websites", landing: "Landing pages", bug: "Bugs", automazioni: "Automations", "chi-sono": "About", contatti: "Contact" },
-      navLong: { siti: "Websites", landing: "Landing pages", bug: "Bug fixing", automazioni: "Scripts and automations" },
+      nav: { home: "Home", siti: "Websites", landing: "Landing pages", bug: "Bugs", automazioni: "Automations", social: "Social", "chi-sono": "About", contatti: "Contact" },
+      navLong: { siti: "Websites", landing: "Landing pages", bug: "Bug fixing", automazioni: "Scripts and automations", social: "Social media management" },
       sub: { types: "Who it's for", process: "The process", demo: "Demos", game: "Mini-game", quote: "Quote", form: "Write to me", faq: "Questions", about: "About", method: "Method" },
       menu: "Menu", menuClose: "Close menu", achBtn: "Achievements", achTitle: "Achievements", achMore: "See the board and the prize",
       langBtn: "IT", langAria: "Passa all'italiano", unlocked: "Achievement unlocked",
@@ -72,7 +73,7 @@
         spam: ["Spam filter", "Contact: score at least 10 in Catch the spam"],
         process: ["Start to finish", "Follow one of the processes to the last step"],
         tourist: ["Tourist", "Use one of the website demos"],
-        explorer: ["Explorer", "Visit all seven pages"],
+        explorer: ["Explorer", "Visit all eight pages"],
         polyglot: ["Polyglot", "Switch the site language"],
         retro: ["Old school", "Find the secret code: there's a hint at the bottom of the page"]
       }
