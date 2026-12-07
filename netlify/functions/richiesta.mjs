@@ -1,10 +1,11 @@
 /* =========================================================
    Richiesta di bozza gratuita dopo l'analisi: POST /api/richiesta
-   Manda la richiesta al CRM (POST /api/v1/leads) se nelle variabili di
-   Netlify ci sono CRM_URL e CRM_SITE_KEY. Senza CRM risponde lo stesso "ok":
+   Manda la richiesta al modulo del CRM (POST /api/forms/<CRM_FORM_ID>/submit)
+   se nelle variabili di Netlify ci sono CRM_URL e CRM_FORM_ID: i due valori li
+   mostra il CRM in "Farsi trovare" dopo "Prepara il collegamento".
+   Senza CRM risponde lo stesso "ok":
    la richiesta arriva comunque a Simone per email con i moduli di Netlify
    (il browser la manda anche lì, modulo "bozza").
-   La chiave del CRM resta qui, mai nel browser.
    ========================================================= */
 
 export const config = { path: "/api/richiesta" };
@@ -47,12 +48,34 @@ export function preparaRichiesta(b) {
   };
 }
 
-export async function inviaAlCrm(lead, { url = process.env.CRM_URL, key = process.env.CRM_SITE_KEY, fetchImpl = fetch } = {}) {
-  if (!url || !key) return { crm: false };
-  const res = await fetchImpl(new URL("/api/v1/leads", url), {
+/** Il corpo per il modulo del CRM: i campi personalizzati hanno chiavi fisse (CRM, growth/texts.ts). */
+export function corpoPerIlCrm(lead, t = 5000) {
+  const problemi = lead.problems.join("; ");
+  return {
+    values: {
+      name: lead.name,
+      email: lead.email,
+      ...(lead.phone ? { phone: lead.phone } : {}),
+      ...(lead.company ? { company: lead.company } : {}),
+      message: [lead.requestText, lead.website ? `Sito: ${lead.website}` : ""].filter(Boolean).join(". "),
+      ...(lead.siteScore !== null ? { "custom:punteggio_sito": String(lead.siteScore) } : {}),
+      ...(lead.presenceScore !== null ? { "custom:punteggio_presenza": String(lead.presenceScore) } : {}),
+      ...(problemi ? { "custom:problemi_principali": problemi.slice(0, 500) } : {}),
+      ...(lead.referralCode ? { "custom:codice_passaparola": lead.referralCode } : {}),
+      "custom:provenienza": lead.source
+    },
+    consentEmail: lead.consents.email_marketing,
+    source: lead.source.slice(0, 40),
+    t
+  };
+}
+
+export async function inviaAlCrm(lead, { url = process.env.CRM_URL, formId = process.env.CRM_FORM_ID, fetchImpl = fetch } = {}) {
+  if (!url || !formId || !/^[0-9a-f-]{36}$/i.test(formId)) return { crm: false };
+  const res = await fetchImpl(new URL(`/api/forms/${formId}/submit`, url), {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify(lead),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(corpoPerIlCrm(lead)),
     signal: AbortSignal.timeout(8000)
   });
   return { crm: res.ok };

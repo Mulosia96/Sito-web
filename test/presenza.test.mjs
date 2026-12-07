@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { trovaProfili, reteDi, riassumiScheda, controlliPresenza } from "../sito/assets/presenza.mjs";
 import { pulisciRicerca, cercaScheda } from "../netlify/functions/scheda-google.mjs";
-import { preparaRichiesta, inviaAlCrm } from "../netlify/functions/richiesta.mjs";
+import { preparaRichiesta, inviaAlCrm, corpoPerIlCrm } from "../netlify/functions/richiesta.mjs";
 
 const byId = (r) => Object.fromEntries(r.checks.map(c => [c.id, c]));
 
@@ -85,12 +85,19 @@ test("richiesta della bozza: controlli e dati per il CRM", async () => {
   assert.equal(lead.source, "instagram");
   assert.deepEqual(lead.consents, { email_marketing: false });
 
-  assert.deepEqual(await inviaAlCrm(lead, { url: "", key: "" }), { crm: false });
+  assert.deepEqual(await inviaAlCrm(lead, { url: "", formId: "" }), { crm: false });
+  const formId = "0b7c5a52-1f4e-4c55-9f3a-2d0b6f1e9a10";
   let sent;
-  const out = await inviaAlCrm(lead, { url: "https://crm.esempio.it", key: "crm_site_x", fetchImpl: async (u, init) => { sent = { u: String(u), init }; return new Response("{}", { status: 200 }); } });
+  const out = await inviaAlCrm(lead, { url: "https://crm.esempio.it", formId, fetchImpl: async (u, init) => { sent = { u: String(u), init }; return new Response("{}", { status: 200 }); } });
   assert.deepEqual(out, { crm: true });
-  assert.equal(sent.u, "https://crm.esempio.it/api/v1/leads");
-  assert.equal(sent.init.headers.Authorization, "Bearer crm_site_x");
+  assert.equal(sent.u, `https://crm.esempio.it/api/forms/${formId}/submit`);
+  const body = JSON.parse(sent.init.body);
+  assert.equal(body.values["custom:punteggio_sito"], "43");
+  assert.equal(body.values["custom:codice_passaparola"], "MARIO-7");
+  assert.equal(body.values["custom:provenienza"], "instagram");
+  assert.equal(body.consentEmail, false);
+  assert.equal(body.website, undefined, "website è la trappola anti-spam del CRM");
+  assert.equal(corpoPerIlCrm({ ...lead, siteScore: null, problems: [] }).values["custom:punteggio_sito"], undefined);
 });
 
 test("pagine per settore: nomi, link all'analisi e sitemap", async () => {
