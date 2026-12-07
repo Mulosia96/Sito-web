@@ -632,6 +632,15 @@
     document.querySelectorAll("template").forEach(tp => collect(tp.content));
     if (store.get("retro") === "1") document.body.classList.add("retro");
 
+    // Passaparola e provenienza: ?ref=CODICE e ?utm_source=... valgono 90 giorni (si mandano con i moduli)
+    try {
+      const q = new URLSearchParams(location.search);
+      const ref = (q.get("ref") || "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 40);
+      const src = (q.get("utm_source") || "").replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 60);
+      if (ref) store.set("ref", JSON.stringify({ v: ref.toUpperCase(), at: Date.now() }));
+      if (src) store.set("origine", JSON.stringify({ v: src.toLowerCase(), at: Date.now() }));
+    } catch (e) {}
+
     // Pagine visitate
     let visited = [];
     try { visited = JSON.parse(store.get("visited") || "[]"); } catch (e) {}
@@ -647,8 +656,16 @@
     if (PAGES.every(p => visited.includes(p.id))) setTimeout(() => unlock("explorer"), 800);
   }
 
+  /* Valore salvato da ?ref= o ?utm_source=, se non più vecchio di 90 giorni */
+  function remembered(key) {
+    try {
+      const o = JSON.parse(store.get(key) || "null");
+      return o && Date.now() - o.at < 90 * 86400000 ? o.v : "";
+    } catch (e) { return ""; }
+  }
+
   const Site = {
-    page: pageInit, t, pick, translate, esc, store, burst, burstAt, drawPixels, paintIcons, ICONS, unlock, stepper, preview, showReward,
+    page: pageInit, remembered, t, pick, translate, esc, store, burst, burstAt, drawPixels, paintIcons, ICONS, unlock, stepper, preview, showReward,
     BUG_SVG, CONFIG, reduceMotion, ACH, ACH_ICON,
     get lang() { return lang; },
     isUnlocked: (id) => unlocked.has(id),

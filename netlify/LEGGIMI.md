@@ -32,3 +32,31 @@ npm test        # prove automatiche dei controlli e delle protezioni
 ```
 
 Con `python -m http.server` le pagine si vedono, ma l'analisi non risponde.
+
+## Social e scheda Google (dal 7 dicembre 2026)
+
+L'analisi controlla anche i profili social collegati dal sito (non serve niente) e, se il visitatore scrive nome e città dell'attività, la sua scheda su Google Maps con la funzione `/api/scheda-google`. Con solo il nome, se la scheda porta a un sito, l'analisi apre anche quello.
+
+La scheda Google richiede una chiave **Google Places** (diversa da quella di PageSpeed) che resta sul server:
+
+1. Nella Google Cloud Console (lo stesso progetto della chiave PageSpeed) attiva **Places API (New)**. Serve un account di fatturazione con la carta, ma restando sotto la soglia gratuita non si paga niente: 1.000 ricerche al mese gratis per questo tipo di dati (verificato il 7/12/2026), poi circa 35 dollari ogni 1.000.
+2. **Metti il tetto**, così non paghi mai: in **API e servizi → Places API (New) → Quote**, imposta "Text Search requests per day" a **30**. Trenta al giorno fanno meno di 1.000 al mese. Oltre il tetto la pagina dice "non disponibile ora" e l'analisi del sito funziona lo stesso.
+3. Crea una chiave e limitala alla sola **Places API (New)** (Restrizioni API). Non va limitata per referrer: la usa il server, non il browser.
+4. Su Netlify: **Site configuration → Environment variables → Add a variable**, nome `GOOGLE_PLACES_API_KEY`, valore la chiave. Poi **Deploys → Trigger deploy**.
+
+Senza chiave la parte della scheda Google non compare e tutto il resto funziona.
+
+## Richieste della bozza gratis
+
+Dopo l'analisi il visitatore può chiedere una bozza gratis con nome, email, attività, telefono facoltativo e due caselle (informativa, obbligatoria; consigli via email, facoltativa). La richiesta parte per due strade insieme:
+
+- **Modulo di Netlify "bozza"**: Netlify la salva in **Forms** e, se lo imposti, ti manda un'email. In **Site configuration → Notifications → Form submission notifications → Add notification → Email notification**, scegli il modulo `bozza` e la tua email. Il piano gratuito di Netlify ne riceve 100 al mese.
+- **CRM**, quando è online: in Netlify aggiungi `CRM_URL` (l'indirizzo del CRM, per esempio `https://crm.tuodominio.it`) e `CRM_SITE_KEY` (la chiave creata nel CRM in **Impostazioni → Siti collegati**). La funzione `/api/richiesta` manda la richiesta al CRM (`POST /api/v1/leads`): il contatto entra con il consenso, il punteggio e la provenienza, e parte l'automazione di benvenuto. Senza queste variabili la funzione risponde "ok" e basta: la richiesta ti arriva comunque con il modulo di Netlify.
+
+## Passaparola e provenienza
+
+Un link come `https://simonemulonia.netlify.app/analisi.html?ref=MARIO7` ricorda per 90 giorni il codice di chi ha consigliato il sito, e `?utm_source=instagram` da dove arriva il visitatore. Codice e provenienza partono con la richiesta della bozza e il CRM li usa per il regalo del passaparola e per il report "Da dove arrivano i clienti".
+
+## Report in PDF
+
+Il tasto **Scarica il report (PDF)** apre la stampa del browser: si sceglie "Salva come PDF". Nella stampa restano solo i punteggi e i problemi.

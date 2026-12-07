@@ -1,0 +1,94 @@
+/* Prove di social, scheda Google e richiesta della bozza: npm test */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { trovaProfili, reteDi, riassumiScheda, controlliPresenza } from "../sito/assets/presenza.mjs";
+import { pulisciRicerca, cercaScheda } from "../netlify/functions/scheda-google.mjs";
+import { preparaRichiesta, inviaAlCrm } from "../netlify/functions/richiesta.mjs";
+
+const byId = (r) => Object.fromEntries(r.checks.map(c => [c.id, c]));
+
+test("profili social trovati nella pagina, senza i pulsanti di condivisione", () => {
+  const html = `<a href="https://www.facebook.com/pizzeriadamario/">FB</a>
+    <a href='https://m.facebook.com/sharer/sharer.php?u=x'>Condividi</a>
+    <a href="https://instagram.com/damario">IG</a><a href="https://www.instagram.com/p/abc">post</a>
+    <a href="https://twitter.com/intent/tweet?text=x">tw</a>
+    <a href="/chi-siamo">Chi siamo</a><a href="https://www.youtube.com/watch?v=1">video</a>
+    <a href="https://www.tiktok.com/@damario">TikTok</a>`;
+  assert.deepEqual(trovaProfili(html, "https://damario.it/"), {
+    facebook: "https://www.facebook.com/pizzeriadamario",
+    instagram: "https://instagram.com/damario",
+    tiktok: "https://www.tiktok.com/@damario"
+  });
+  assert.equal(reteDi("javascript:alert(1)"), null);
+  assert.equal(reteDi("https://facebook.com/"), null);
+});
+
+const PLACE = {
+  displayName: { text: "Pizzeria Da Mario" }, formattedAddress: "Via Roma 1, Milano",
+  rating: 4.6, userRatingCount: 48, websiteUri: "https://damario.it/", nationalPhoneNumber: "02 123456",
+  regularOpeningHours: { weekdayDescriptions: ["lunedì: 12–15"] }, photos: new Array(10).fill({}),
+  businessStatus: "OPERATIONAL", googleMapsUri: "https://maps.google.com/?cid=1"
+};
+
+test("scheda Google completa e sito con due social: tutto a posto", () => {
+  const r = controlliPresenza({ haSito: true, profili: { facebook: "x", instagram: "y" }, scheda: riassumiScheda(PLACE) });
+  for (const c of r.checks) assert.equal(c.status, "ok", c.id);
+  assert.equal(r.score, 100);
+});
+
+test("solo Facebook, scheda povera: i problemi giusti", () => {
+  const s = riassumiScheda({ displayName: { text: "B&B Mare" }, rating: 4.9, userRatingCount: 3, photos: [{}] });
+  const r = controlliPresenza({ haSito: false, soloSocial: "facebook.com/bbmare", profili: null, scheda: s });
+  const c = byId(r);
+  assert.equal(c.sito_proprio.status, "warn");
+  assert.equal(c.profili_collegati, undefined);
+  assert.equal(c.scheda_sito.status, "ko");
+  assert.equal(c.scheda_orari.status, "ko");
+  assert.equal(c.scheda_foto.status, "warn");
+  assert.equal(c.recensioni.status, "ko");
+  assert.ok(r.score < 50);
+});
+
+test("scheda non trovata e scheda non controllata", () => {
+  assert.equal(byId(controlliPresenza({ haSito: false, profili: null, scheda: null })).scheda_google.status, "ko");
+  assert.equal(byId(controlliPresenza({ haSito: true, profili: {} })).scheda_google, undefined);
+});
+
+test("ricerca della scheda: testo pulito, chiave mai nel browser", async () => {
+  assert.equal(pulisciRicerca("  <b>Bar</b>\n Sport  Vasto "), "b Bar /b Sport Vasto");
+  assert.equal(pulisciRicerca("ab"), null);
+  assert.deepEqual(await cercaScheda("Bar Sport Vasto", { key: "" }), { error: "non_configurato" });
+  let sent;
+  const fetchImpl = async (url, init) => { sent = { url, init }; return new Response(JSON.stringify({ places: [PLACE] }), { status: 200 }); };
+  const r = await cercaScheda("Pizzeria Da Mario Milano", { key: "k", fetchImpl });
+  assert.equal(sent.init.headers["X-Goog-Api-Key"], "k");
+  assert.match(sent.init.headers["X-Goog-FieldMask"], /places\.userRatingCount/);
+  assert.equal(JSON.parse(sent.init.body).pageSize, 1);
+  assert.equal(r.scheda.recensioni, 48);
+  const q = await cercaScheda("x y z", { key: "k", fetchImpl: async () => new Response("", { status: 429 }) });
+  assert.deepEqual(q, { error: "quota" });
+});
+
+test("richiesta della bozza: controlli e dati per il CRM", async () => {
+  assert.deepEqual(preparaRichiesta({ nome: "Anna", email: "anna@x", privacy: true }), { errore: "email" });
+  assert.deepEqual(preparaRichiesta({ nome: "Anna", email: "anna@esempio.it" }), { errore: "privacy" });
+  assert.deepEqual(preparaRichiesta({ nome: "Anna", email: "anna@esempio.it", privacy: true, "bot-field": "x" }), { errore: "spam" });
+  const { lead } = preparaRichiesta({
+    nome: " Anna Rossi ", email: "Anna@Esempio.it", privacy: "si", marketing: false, attivita: "B&B Mare",
+    sito: "https://bbmare.it/", punteggio: "43", presenza: 120, problemi: ["Un sito tuo", "Recensioni"], ref: "mario-7", origine: "instagram"
+  });
+  assert.equal(lead.email, "anna@esempio.it");
+  assert.equal(lead.name, "Anna Rossi");
+  assert.equal(lead.siteScore, 43);
+  assert.equal(lead.presenceScore, 100);
+  assert.equal(lead.referralCode, "MARIO-7");
+  assert.equal(lead.source, "instagram");
+  assert.deepEqual(lead.consents, { email_marketing: false });
+
+  assert.deepEqual(await inviaAlCrm(lead, { url: "", key: "" }), { crm: false });
+  let sent;
+  const out = await inviaAlCrm(lead, { url: "https://crm.esempio.it", key: "crm_site_x", fetchImpl: async (u, init) => { sent = { u: String(u), init }; return new Response("{}", { status: 200 }); } });
+  assert.deepEqual(out, { crm: true });
+  assert.equal(sent.u, "https://crm.esempio.it/api/v1/leads");
+  assert.equal(sent.init.headers.Authorization, "Bearer crm_site_x");
+});
