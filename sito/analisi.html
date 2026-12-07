@@ -71,6 +71,24 @@
   .weight .big-num { font-size: 2rem; margin: .35rem 0; }
   .weight p { margin: 0; font-size: .9rem; color: var(--ink-soft); }
 
+  .scan-form .opt { font-weight: 400; color: var(--ink-soft); }
+  .report-head { display: none; }
+  .lead-form { grid-template-columns: 1fr 1fr; }
+  .lead-form .check { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; grid-column: 1 / -1; }
+  .lead-form .check input { width: auto; margin-top: .25rem; }
+  .lead-intro { max-width: 44rem; }
+  .lead-intro ul { margin: .75rem 0 0; padding-left: 1.2rem; }
+  @media print {
+    body > :not(main), .scan-form, .scan-note, .scan-status, #contatto, #bozza, #come-funziona, .problem .svc, .passed, .page-hero .intro { display: none !important; }
+    body, .band, .page-hero { background: #fff !important; color: #000 !important; }
+    .page-hero { padding: 0 0 .5rem !important; }
+    .report-head { display: block; font-size: .9rem; margin: 0 0 1rem; }
+    .score-card { position: static !important; box-shadow: none !important; }
+    .res-grid { grid-template-columns: 14rem 1fr !important; }
+    .problem { break-inside: avoid; box-shadow: none !important; }
+    section[hidden] { display: none !important; }
+  }
+
   @media (max-width: 960px) { .weights { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 800px) { .res-grid { grid-template-columns: 1fr; } .score-card { position: static; } }
   @media (max-width: 480px) { .weights { grid-template-columns: 1fr; } }
@@ -81,15 +99,19 @@
   <section class="page-hero" style="--c: var(--purple)">
     <div class="wrap">
       <h1 data-i18n="h.title">Analisi gratuita del tuo sito</h1>
-      <p class="intro" data-i18n="h.intro">Scrivi l'indirizzo del tuo sito: in pochi secondi ricevi un punteggio da 0 a 100, i problemi che ho trovato e come li risolverei. Gratis, senza registrazione.</p>
+      <p class="intro" data-i18n="h.intro">Scrivi l'indirizzo del tuo sito, il nome della tua attività con la città, o tutti e due: in pochi secondi ricevi un punteggio del sito e uno di social e Google, i problemi che ho trovato e come li risolverei. Gratis, senza registrazione.</p>
       <form class="scan-form" id="scanForm" novalidate>
-        <label><span data-i18n="f.label">Indirizzo del sito</span>
-          <input id="scanUrl" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" required data-i18n-ph="f.ph" placeholder="www.tuosito.it">
+        <label><span><span data-i18n="f.label">Indirizzo del sito</span> <span class="opt" data-i18n="f.labelOpt">(se ce l'hai)</span></span>
+          <input id="scanUrl" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" data-i18n-ph="f.ph" placeholder="www.tuosito.it">
+        </label>
+        <label><span><span data-i18n="f.name">Nome dell'attività e città</span> <span class="opt" data-i18n="f.nameOpt">(per la scheda Google)</span></span>
+          <input id="scanName" name="nome" type="text" autocomplete="organization" spellcheck="false" maxlength="120" data-i18n-ph="f.namePh" placeholder="Pizzeria Da Mario Milano">
         </label>
         <button class="btn btn-primary" id="scanBtn" type="submit" data-i18n="f.go">Analizza il sito</button>
       </form>
       <p class="scan-status" id="scanStatus" role="status" aria-live="polite"></p>
-      <p class="scan-note" data-i18n="f.note">Controllo la pagina iniziale come la vedono un visitatore da telefono e Google. Non salvo l'indirizzo né i risultati. La velocità la misura Google PageSpeed Insights.</p>
+      <p class="scan-note" data-i18n="f.note">Controllo la pagina iniziale come la vedono un visitatore da telefono e Google, i profili social collegati e la tua scheda su Google Maps. Non salvo l'indirizzo né i risultati. La velocità la misura Google PageSpeed Insights.</p>
+      <p class="report-head" id="reportHead"></p>
     </div>
   </section>
 
@@ -114,18 +136,75 @@
     </div>
   </section>
 
+  <section class="band band-clear" id="presenza" hidden style="--c: var(--purple)">
+    <div class="wrap res-grid">
+      <aside class="score-card" aria-labelledby="presScoreTitle">
+        <h2 class="score-site" id="presScoreTitle" data-i18n="p.title">Social e Google</h2>
+        <div class="ring" id="presRing"><div class="ring-in"><div><div class="ring-num" id="presNum">0</div><div class="ring-max">/ 100</div></div></div></div>
+        <p class="verdict" id="presVerdict"></p>
+        <p class="psi-note" id="presNote"></p>
+      </aside>
+      <div>
+        <h2 id="presTitle" style="margin-top:0"></h2>
+        <ul class="problems" id="presProblems"></ul>
+        <details class="passed" id="presPassedBox">
+          <summary id="presPassedTitle"></summary>
+          <ul class="problems" id="presPassed"></ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section class="band band-clear" id="contatto" hidden>
     <div class="wrap">
       <div class="quote-band" style="--c: var(--purple)">
         <div>
           <h2 data-i18n="q.title">Vuoi che lo sistemi io?</h2>
-          <p data-i18n="q.text">Mandami il risultato: ti dico cosa farei, in che ordine e quanto costa. Il preventivo è gratuito e senza impegno.</p>
+          <p data-i18n="q.text">Ti preparo gratis una bozza di come potrebbe essere: la vedi prima di decidere qualsiasi cosa. Oppure scarica il report e tienilo.</p>
         </div>
         <div class="actions-row" style="margin:0">
-          <a class="btn btn-yellow" id="waBtn" target="_blank" rel="noopener" hidden data-i18n="q.wa">Scrivimi su WhatsApp</a>
-          <a class="btn btn-light" id="mailBtn" data-i18n="q.form">Mandami il risultato</a>
+          <a class="btn btn-yellow" href="#bozza" data-i18n="q.draft">Voglio la bozza gratis</a>
+          <button class="btn btn-light" type="button" id="printBtn" data-i18n="q.pdf">Scarica il report (PDF)</button>
+          <a class="btn btn-light" id="waBtn" target="_blank" rel="noopener" hidden data-i18n="q.wa">Scrivimi su WhatsApp</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="bozza" hidden style="--c: var(--purple)">
+    <div class="wrap">
+      <div class="section-head lead-intro">
+        <h2 data-i18n="l.title">La bozza gratis, senza impegno.</h2>
+        <p data-i18n="l.text">Lasciami i tuoi dati: guardo il risultato dell'analisi e ti preparo una proposta con una bozza da vedere. Ti rispondo entro due giorni lavorativi, per email.</p>
+      </div>
+      <form class="contact-form lead-form" id="leadForm" name="bozza" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="bozza">
+        <input type="hidden" name="sito">
+        <input type="hidden" name="punteggio">
+        <input type="hidden" name="presenza">
+        <input type="hidden" name="problemi">
+        <input type="hidden" name="ref">
+        <input type="hidden" name="origine">
+        <p class="hp"><label>Non compilare <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label><span data-i18n="l.name">Nome</span>
+          <input name="nome" autocomplete="name" required>
+        </label>
+        <label><span data-i18n="l.business">Attività</span>
+          <input name="attivita" autocomplete="organization">
+        </label>
+        <label><span data-i18n="l.email">Email</span>
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label><span data-i18n="l.phone">Telefono (facoltativo)</span>
+          <input name="telefono" type="tel" autocomplete="tel">
+        </label>
+        <label class="check"><input type="checkbox" name="privacy" value="si" required> <span><span data-i18n="l.privacy">Ho letto l'informativa e chiedo di essere ricontattato per la bozza e il preventivo.</span> <a href="privacy.html" id="leadPrivacy" data-i18n="l.privacyLink">Informativa privacy</a></span></label>
+        <label class="check"><input type="checkbox" name="marketing" value="si"> <span data-i18n="l.marketing">Facoltativo: voglio ricevere anche consigli e novità per far crescere la mia attività online (una o due email al mese, mi cancello quando voglio).</span></label>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit" id="leadBtn" data-i18n="l.send">Chiedi la bozza</button>
+          <p class="form-status" id="leadStatus" role="status"></p>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -149,16 +228,60 @@
 <script src="config.js"></script>
 <script src="assets/site.js"></script>
 <script>
+const PRES_IT = {
+  presTitle: (n) => n ? `${n} ${n === 1 ? "cosa da migliorare" : "cose da migliorare"} su social e Google` : "Social e Google: tutto a posto",
+  presPassedTitle: (n) => `Cosa va già bene (${n})`,
+  presNote: { name: "Ho cercato la scheda su Google Maps con il nome che hai scritto: se non è la tua, aggiungi la città o la via.", noName: "Per controllare anche la scheda Google scrivi nome dell'attività e città.", off: "Il controllo della scheda Google non è disponibile in questo momento." },
+  reti: { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn", youtube: "YouTube", x: "X" },
+  lead: { sending: "Invio in corso…", sent: "Fatto! Ti scrivo entro due giorni lavorativi.", missing: "Scrivi nome ed email.", badEmail: "L'email non sembra corretta.", privacy: "Spunta la casella dell'informativa: senza non posso ricontattarti.", failed: (e) => `Non sono riuscito a inviare. Scrivimi a ${e}.` },
+  reportHead: (d) => `Report dell'analisi gratuita · ${d} · simonemulonia.netlify.app`,
+  presChecks: {
+    sito_proprio: { t: "Un sito tuo", ok: "Hai un sito tuo: i clienti ti trovano anche fuori dai social.", ko: (d, st) => st === "warn" ? "Hai solo una pagina social: su Google compari poco e la pagina dipende dalle regole del social." : "Non hai un sito: chi ti cerca su Google trova prima i concorrenti.", fix: "creo un sito semplice e veloce, collegato ai social e alla scheda Google.", svc: "sito" },
+    profili_collegati: { t: "Social collegati al sito", ok: (d, st, R) => `Dal sito si arriva a ${d.reti.map(r => R[r]).join(", ")}.`, ko: (d, st, R) => st === "warn" ? `Dal sito si arriva solo a ${d.reti.map(r => R[r]).join(", ")}.` : "Dal sito non si arriva a nessun profilo social: chi ti scopre non può seguirti.", fix: "collego i profili al sito e li tengo vivi con un calendario di post.", svc: "social" },
+    scheda_google: { t: "Scheda su Google Maps", ok: (d) => `Ho trovato la scheda «${d.nome}»${d.indirizzo ? `, ${d.indirizzo}` : ""}.`, ko: (d, st) => st === "warn" ? "La scheda risulta chiusa: Google lo mostra a chi ti cerca." : "Non ho trovato una scheda Google con questo nome: chi ti cerca su Maps non ti trova.", fix: "creo o recupero la scheda e la completo in ogni parte.", svc: "social" },
+    scheda_sito: { t: "Sito sulla scheda Google", ok: "Dalla scheda Google si arriva al sito.", ko: "La scheda Google non porta a un sito: chi è interessato si ferma lì.", fix: "collego la scheda al sito, o al sito nuovo.", svc: "sito" },
+    scheda_orari: { t: "Orari sulla scheda", ok: "Gli orari ci sono.", ko: "Mancano gli orari: chi cerca «aperto ora» non ti vede.", fix: "aggiungo gli orari, anche quelli delle feste.", svc: "social" },
+    scheda_telefono: { t: "Telefono sulla scheda", ok: "Il telefono c'è: ti chiamano con un tocco.", ko: "Manca il telefono sulla scheda.", fix: "aggiungo il numero e il pulsante per chiamare.", svc: "social" },
+    scheda_foto: { t: "Foto sulla scheda", ok: (d) => `Ci sono ${d.n} foto.`, ko: (d, st) => st === "warn" ? `Solo ${d.n} ${d.n === 1 ? "foto" : "foto"}: le schede con più foto ricevono più visite e chiamate.` : "Non ci sono foto: è la prima cosa che si guarda.", fix: "carico foto belle e aggiornate del locale e dei prodotti.", svc: "social" },
+    recensioni: { t: "Recensioni", ok: (d) => `${d.n} recensioni, voto ${String(d.voto).replace(".", ",")}.`, ko: (d) => `${d.n ? `${d.n} recensioni${d.voto ? `, voto ${String(d.voto).replace(".", ",")}` : ""}` : "Nessuna recensione"}: con più recensioni recenti compari prima e convinci di più.`, fix: "ti preparo un QR e un messaggio per chiedere le recensioni ai clienti contenti.", svc: "social" }
+  }
+};
+const PRES_EN = {
+  presTitle: (n) => n ? `${n} ${n === 1 ? "thing to improve" : "things to improve"} on social and Google` : "Social and Google: all good",
+  presPassedTitle: (n) => `What already works (${n})`,
+  presNote: { name: "I looked up the listing on Google Maps with the name you typed: if it isn't yours, add the town or the street.", noName: "To check your Google listing too, type the business name and town.", off: "The Google listing check isn't available right now." },
+  reti: PRES_IT.reti,
+  lead: { sending: "Sending…", sent: "Done! I'll write to you within two working days.", missing: "Type your name and email.", badEmail: "That email doesn't look right.", privacy: "Tick the privacy box: without it I can't contact you.", failed: (e) => `I couldn't send it. Write to me at ${e}.` },
+  reportHead: (d) => `Free check report · ${d} · simonemulonia.netlify.app`,
+  presChecks: {
+    sito_proprio: { t: "A site of your own", ok: "You have your own site: customers find you outside social media too.", ko: (d, st) => st === "warn" ? "You only have a social page: you barely show up on Google and the page depends on the platform's rules." : "You have no website: people searching on Google find your competitors first.", fix: "I build a simple, fast site linked to your social profiles and Google listing.", svc: "sito" },
+    profili_collegati: { t: "Social linked from the site", ok: (d, st, R) => `The site links to ${d.reti.map(r => R[r]).join(", ")}.`, ko: (d, st, R) => st === "warn" ? `The site only links to ${d.reti.map(r => R[r]).join(", ")}.` : "The site links to no social profile: people who find you can't follow you.", fix: "I link your profiles and keep them alive with a posting calendar.", svc: "social" },
+    scheda_google: { t: "Google Maps listing", ok: (d) => `I found the listing "${d.nome}"${d.indirizzo ? `, ${d.indirizzo}` : ""}.`, ko: (d, st) => st === "warn" ? "The listing shows as closed: Google tells everyone who searches." : "I found no Google listing with this name: people searching on Maps can't find you.", fix: "I create or recover the listing and complete every part.", svc: "social" },
+    scheda_sito: { t: "Website on the listing", ok: "The Google listing links to the site.", ko: "The Google listing doesn't link to a website.", fix: "I link the listing to the (new) site.", svc: "sito" },
+    scheda_orari: { t: "Opening hours", ok: "Opening hours are there.", ko: "Opening hours are missing: people searching \"open now\" don't see you.", fix: "I add the hours, holidays included.", svc: "social" },
+    scheda_telefono: { t: "Phone on the listing", ok: "The phone number is there.", ko: "The phone number is missing from the listing.", fix: "I add the number and the call button.", svc: "social" },
+    scheda_foto: { t: "Photos on the listing", ok: (d) => `There are ${d.n} photos.`, ko: (d, st) => st === "warn" ? `Only ${d.n} photo${d.n === 1 ? "" : "s"}: listings with more photos get more visits and calls.` : "There are no photos: it's the first thing people look at.", fix: "I upload good, up-to-date photos.", svc: "social" },
+    recensioni: { t: "Reviews", ok: (d) => `${d.n} reviews, rating ${d.voto}.`, ko: (d) => `${d.n ? `${d.n} reviews${d.voto ? `, rating ${d.voto}` : ""}` : "No reviews"}: more recent reviews rank you higher and convince more people.`, fix: "I prepare a QR code and a message to ask happy customers for reviews.", svc: "social" }
+  }
+};
 Site.page({
   id: "analisi",
   title: { it: "Analisi gratuita del tuo sito — Simone Mulonia", en: "Free website check — Simone Mulonia" },
   en: {
     "h.title": "Free website check",
-    "h.intro": "Type your website address: in a few seconds you get a score from 0 to 100, the problems I found and how I would fix them. Free, no sign-up.",
-    "f.label": "Website address", "f.ph": "www.yoursite.com", "f.go": "Check my site",
-    "f.note": "I check the home page the way a mobile visitor and Google see it. I don't store the address or the results. Speed is measured by Google PageSpeed Insights.",
+    "h.intro": "Type your website address, your business name with the town, or both: in a few seconds you get a score for the site and one for social and Google, the problems I found and how I would fix them. Free, no sign-up.",
+    "f.label": "Website address", "f.labelOpt": "(if you have one)", "f.ph": "www.yoursite.com", "f.go": "Check my site",
+    "f.name": "Business name and town", "f.nameOpt": "(for the Google listing)", "f.namePh": "Pizzeria Da Mario Milan",
+    "f.note": "I check the home page the way a mobile visitor and Google see it, the linked social profiles and your Google Maps listing. I don't store the address or the results. Speed is measured by Google PageSpeed Insights.",
+    "p.title": "Social and Google",
+    "q.draft": "I want the free draft", "q.pdf": "Download the report (PDF)",
+    "l.title": "The free draft, no strings attached.", "l.text": "Leave your details: I look at the result of the check and prepare a proposal with a draft you can see. I'll answer within two working days, by email.",
+    "l.name": "Name", "l.business": "Business", "l.email": "Email", "l.phone": "Phone (optional)",
+    "l.privacy": "I have read the privacy policy and ask to be contacted about the draft and the quote.", "l.privacyLink": "Privacy policy",
+    "l.marketing": "Optional: I'd also like tips and news to grow my business online (one or two emails a month, unsubscribe any time).",
+    "l.send": "Ask for the draft",
     "r.title": "Score",
-    "q.title": "Want me to fix it?", "q.text": "Send me the result: I'll tell you what I would do, in what order and how much it costs. The quote is free and with no commitment.",
+    "q.title": "Want me to fix it?", "q.text": "I'll prepare a free draft of how it could look: you see it before deciding anything. Or download the report and keep it.",
     "q.wa": "Message me on WhatsApp", "q.form": "Send me the result",
     "m.title": "How the score works.", "m.lead": "Five areas, the same ones I look at when a client asks for my opinion. Each check is worth points; the ones that can't be run don't count.",
     "c.sicurezza": "Security", "c.telefono": "On mobile", "c.google": "Google", "c.velocita": "Speed", "c.contatti": "Contacts and rules",
@@ -170,7 +293,8 @@ Site.page({
   str: {
     it: {
       cats: { sicurezza: "Sicurezza", telefono: "Da telefono", google: "Google", velocita: "Velocità", contatti: "Contatti e regole" },
-      empty: "Scrivi l'indirizzo di un sito, per esempio www.tuosito.it.",
+      empty: "Scrivi l'indirizzo del sito, il nome dell'attività con la città, o tutti e due.",
+      ...PRES_IT,
       working: ["Apro la pagina…", "Controllo telefono, Google e sicurezza…", "Quasi fatto…"],
       done: "Analisi completata.",
       errors: {
@@ -195,7 +319,7 @@ Site.page({
       psiWait: "Velocità di Google: misura in corso, può richiedere fino a 30 secondi.",
       psiOk: "La velocità è misurata da Google PageSpeed Insights, da telefono.",
       psiFail: "La misura di velocità di Google non è disponibile ora: il punteggio usa solo i controlli del server.",
-      svc: { sito: "Nuovo sito o rifacimento", bug: "Correzione", altro: "Manutenzione" },
+      svc: { sito: "Nuovo sito o rifacimento", bug: "Correzione", altro: "Manutenzione", social: "Gestione dei social" },
       msg: (url, score, list) => `Ciao Simone, ho fatto l'analisi gratuita di ${url}: punteggio ${score}/100.${list.length ? `\nCose da sistemare:\n- ${list.join("\n- ")}` : ""}\nMi dici cosa faresti e quanto costa?`,
       checks: {
         https: { t: "Connessione sicura (HTTPS)", ok: "Il sito usa HTTPS: il lucchetto c'è.", ko: "Il sito non usa HTTPS. Chrome lo segna come «Non sicuro» e Google lo penalizza.", fix: "attivo il certificato gratuito e porto tutto il sito su HTTPS.", svc: "bug" },
@@ -226,7 +350,8 @@ Site.page({
     },
     en: {
       cats: { sicurezza: "Security", telefono: "On mobile", google: "Google", velocita: "Speed", contatti: "Contacts and rules" },
-      empty: "Type a website address, for example www.yoursite.com.",
+      empty: "Type the website address, the business name with the town, or both.",
+      ...PRES_EN,
       working: ["Opening the page…", "Checking mobile, Google and security…", "Almost done…"],
       done: "Check complete.",
       errors: {
@@ -251,7 +376,7 @@ Site.page({
       psiWait: "Google speed test running, it can take up to 30 seconds.",
       psiOk: "Speed is measured by Google PageSpeed Insights, on mobile.",
       psiFail: "Google's speed test isn't available right now: the score uses only the server checks.",
-      svc: { sito: "New site or redesign", bug: "Fix", altro: "Maintenance" },
+      svc: { sito: "New site or redesign", bug: "Fix", altro: "Maintenance", social: "Social media management" },
       msg: (url, score, list) => `Hi Simone, I ran the free check on ${url}: score ${score}/100.${list.length ? `\nThings to fix:\n- ${list.join("\n- ")}` : ""}\nCan you tell me what you'd do and how much it costs?`,
       checks: {
         https: { t: "Secure connection (HTTPS)", ok: "The site uses HTTPS: the padlock is there.", ko: "The site doesn't use HTTPS. Chrome marks it as \"Not secure\" and Google ranks it lower.", fix: "I enable the free certificate and move the whole site to HTTPS.", svc: "bug" },
@@ -285,9 +410,12 @@ Site.page({
     const C = S.CONFIG;
     const CATS = ["sicurezza", "telefono", "google", "velocita", "contatti"];
     const CAT_COLOR = { sicurezza: "var(--b)", telefono: "var(--x)", google: "var(--a)", velocita: "var(--y)", contatti: "var(--purple)" };
-    const SVC_HREF = { sito: "siti.html", bug: "bug.html", altro: "contatti.html?servizio=altro" };
+    const SVC_HREF = { sito: "siti.html", bug: "bug.html", altro: "contatti.html?servizio=altro", social: "social.html" };
+    const SOCIAL_RE = /^(https?:\/\/)?([a-z0-9-]+\.)*(facebook\.com|fb\.com|instagram\.com|tiktok\.com|linktr\.ee)(\/|$)/i;
+    let pres = null;    // { profili, scheda, haSito, soloSocial, off, named }
+    let P = null;       // modulo presenza.mjs, caricato alla prima analisi
     const $ = (id) => document.getElementById(id);
-    const form = $("scanForm"), input = $("scanUrl"), btn = $("scanBtn"), statusEl = $("scanStatus");
+    const form = $("scanForm"), input = $("scanUrl"), nameInput = $("scanName"), btn = $("scanBtn"), statusEl = $("scanStatus");
     let state = null;   // { site, checks, psi: "wait" | "ok" | "fail" }
     let run = 0, ticker = null;
 
@@ -302,6 +430,7 @@ Site.page({
     function setStatus(text, err) { statusEl.textContent = text || ""; statusEl.className = `scan-status${err ? " err" : ""}`; }
 
     function render() {
+      renderPres();
       if (!state) return;
       const T = S.t("checks");
       const checks = state.checks;
@@ -346,7 +475,50 @@ Site.page({
       const svc = total < 50 ? "sito" : (Object.entries(svcCount).sort((a, b) => b[1] - a[1])[0] || ["bug"])[0];
       const wa = $("waBtn");
       if (C.whatsapp) { wa.href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`; wa.hidden = false; }
-      $("mailBtn").href = `contatti.html?servizio=${svc}&messaggio=${encodeURIComponent(msg)}${S.lang === "en" ? "&lang=en" : ""}`;
+      void svc;
+    }
+
+    function presItem(T, R, c, full) {
+      const t = T[c.id];
+      if (!t) return "";
+      const mark = c.status === "ok" ? "✓" : c.status === "warn" ? "!" : "✕";
+      if (!full) return `<li class="problem ok"><span class="mark" aria-hidden="true">${mark}</span><h3>${S.esc(t.t)}</h3><p>${S.esc(txt(t.ok, c.data, c.status, R))}</p></li>`;
+      return `<li class="problem ${c.status}"><span class="mark" aria-hidden="true">${mark}</span>
+        <h3>${S.esc(t.t)} <span class="pts">${S.esc(S.t("pts")(c.weight - c.earned))}</span></h3>
+        <p>${S.esc(txt(t.ko, c.data, c.status, R))}</p>
+        <p class="fix"><b>${S.esc(S.t("fixLabel"))}</b> ${S.esc(t.fix)}</p>
+        <a class="svc" href="${SVC_HREF[t.svc]}">${S.esc(S.t("svc")[t.svc])}</a></li>`;
+    }
+
+    function renderPres() {
+      if (!pres || !P) return;
+      const r = P.controlliPresenza(pres);
+      pres.score = r.score;
+      const T = S.t("presChecks"), R = S.t("reti");
+      const ring = $("presRing");
+      ring.style.setProperty("--p", r.score);
+      ring.style.setProperty("--rc", r.score >= 85 ? "var(--a)" : r.score >= 65 ? "var(--x)" : r.score >= 40 ? "var(--y)" : "var(--b)");
+      $("presNum").textContent = r.score;
+      $("presVerdict").textContent = S.t("verdicts").find(([min]) => r.score >= min)[1];
+      const notes = S.t("presNote");
+      $("presNote").textContent = pres.off ? notes.off : pres.named ? notes.name : notes.noName;
+      const bad = r.checks.filter(c => c.status !== "ok").sort((a, b) => (b.weight - b.earned) - (a.weight - a.earned));
+      const good = r.checks.filter(c => c.status === "ok");
+      $("presTitle").textContent = S.t("presTitle")(bad.length);
+      $("presProblems").innerHTML = bad.map(c => presItem(T, R, c, true)).join("");
+      $("presPassedTitle").textContent = S.t("presPassedTitle")(good.length);
+      $("presPassed").innerHTML = good.map(c => presItem(T, R, c, false)).join("");
+      $("presPassedBox").hidden = !good.length;
+      pres.problems = bad.slice(0, 3).map(c => T[c.id] && T[c.id].t).filter(Boolean);
+    }
+
+    async function cercaScheda(q) {
+      try {
+        const res = await fetch(`/api/scheda-google?q=${encodeURIComponent(q)}`, { headers: { Accept: "application/json" } });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data) return { off: true };
+        return { scheda: data.scheda || null };
+      } catch (e) { return { off: true }; }
     }
 
     function showError(code, detail) {
@@ -375,45 +547,125 @@ Site.page({
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const raw = input.value.trim();
-      if (!raw) { setStatus(S.t("empty"), true); input.focus(); return; }
+      const name = nameInput.value.trim();
+      if (!raw && name.length < 3) { setStatus(S.t("empty"), true); input.focus(); return; }
       const myRun = ++run;
       btn.disabled = true;
       let step = 0;
       setStatus(S.t("working")[0]);
       clearInterval(ticker);
       ticker = setInterval(() => { step = Math.min(step + 1, 2); setStatus(S.t("working")[step]); }, 2200);
-      const psiPromise = pagespeed(fullUrl(raw), myRun).then(c => ({ ok: true, c }), () => ({ ok: false }));
-      let site;
-      try {
-        const res = await fetch(`/api/analizza?url=${encodeURIComponent(raw)}`, { headers: { Accept: "application/json" } });
-        let data = null;
-        try { data = await res.json(); } catch (err) {}
-        if (!res.ok || !data || data.error) { if (myRun === run) showError(data && data.error ? data.error : "servizio", data && data.detail); return; }
-        site = data;
-      } catch (err) {
-        if (myRun === run) showError("servizio");
-        return;
-      } finally {
-        if (myRun === run) { clearInterval(ticker); btn.disabled = false; }
+      state = null; pres = null;
+      $("risultati").hidden = true; $("presenza").hidden = true;
+      if (!P) P = await import("./assets/presenza.mjs");
+
+      let soloSocial = raw && SOCIAL_RE.test(raw) ? raw : null;
+      const schedaPromise = name.length >= 3 ? cercaScheda(name) : Promise.resolve(null);
+      const psiPromise = raw && !soloSocial ? pagespeed(fullUrl(raw), myRun).then(c => ({ ok: true, c }), () => ({ ok: false })) : null;
+      let site = null, siteError = null;
+      if (raw && !soloSocial) {
+        try {
+          const res = await fetch(`/api/analizza?url=${encodeURIComponent(raw)}`, { headers: { Accept: "application/json" } });
+          let data = null;
+          try { data = await res.json(); } catch (err) {}
+          if (!res.ok || !data || data.error) siteError = { code: data && data.error ? data.error : "servizio", detail: data && data.detail };
+          else site = data;
+        } catch (err) { siteError = { code: "servizio" }; }
+        if (siteError && siteError.code === "social") { soloSocial = raw; siteError = null; }
       }
+      const g = await schedaPromise;
+      // Solo il nome: se la scheda Google porta a un sito, analizzo anche quello
+      if (!raw && g && g.scheda && g.scheda.sito && !SOCIAL_RE.test(g.scheda.sito)) {
+        try {
+          const res = await fetch(`/api/analizza?url=${encodeURIComponent(g.scheda.sito)}`, { headers: { Accept: "application/json" } });
+          const data = await res.json().catch(() => null);
+          if (res.ok && data && !data.error) site = data;
+        } catch (err) {}
+      } else if (!raw && g && g.scheda && g.scheda.sito) soloSocial = g.scheda.sito;
       if (myRun !== run) return;
-      state = { site, checks: site.checks.slice(), psi: "wait" };
-      setStatus(S.t("done"));
-      $("risultati").hidden = false;
+      clearInterval(ticker); btn.disabled = false;
+      if (siteError && !g) { showError(siteError.code, siteError.detail); return; }
+
+      pres = {
+        haSito: !!site, soloSocial, named: !!g, off: !!(g && g.off),
+        profili: site ? site.profili || {} : null,
+        scheda: g && !g.off ? g.scheda : undefined
+      };
+      if (siteError) showError(siteError.code, siteError.detail); else setStatus(S.t("done"));
+      $("presenza").hidden = false;
       $("contatto").hidden = false;
+      $("bozza").hidden = false;
+      if (site) {
+        state = { site, checks: site.checks.slice(), psi: "wait" };
+        $("risultati").hidden = false;
+      }
       render();
-      $("risultati").scrollIntoView({ behavior: S.reduceMotion ? "auto" : "smooth", block: "start" });
-      S.burstAt($("ring"), 18);
+      const first = site ? $("risultati") : $("presenza");
+      first.scrollIntoView({ behavior: S.reduceMotion ? "auto" : "smooth", block: "start" });
+      S.burstAt(site ? $("ring") : $("presRing"), 18);
+      if (!psiPromise) return;
       const psi = await psiPromise;
-      if (myRun !== run) return;
+      if (myRun !== run || !state) return;
       if (psi.ok) state.checks.push(psi.c);
       state.psi = psi.ok ? "ok" : "fail";
       render();
     });
 
+    /* ---------- Report da scaricare: la stampa del browser, "Salva come PDF" ---------- */
+    $("printBtn").addEventListener("click", () => {
+      $("reportHead").textContent = S.t("reportHead")(new Date().toLocaleDateString(S.lang === "en" ? "en-GB" : "it-IT"));
+      window.print();
+    });
+
+    /* ---------- Richiesta della bozza gratis ---------- */
+    const lead = $("leadForm"), leadStatus = $("leadStatus"), leadBtn = $("leadBtn");
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    lead.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const L = S.t("lead");
+      const fd = new FormData(lead);
+      const siteScore = state ? score(state.checks) : "";
+      const problems = [
+        ...(state ? state.checks.filter(c => c.status !== "ok").sort((a, b) => (b.weight - b.earned) - (a.weight - a.earned)).slice(0, 3).map(c => (S.t("checks")[c.id] || {}).t) : []),
+        ...((pres && pres.problems) || [])
+      ].filter(Boolean);
+      fd.set("sito", state ? state.site.finalUrl : (pres && pres.soloSocial) || "");
+      fd.set("punteggio", String(siteScore));
+      fd.set("presenza", pres && pres.score !== undefined ? String(pres.score) : "");
+      fd.set("problemi", problems.join(" · "));
+      fd.set("ref", S.remembered("ref"));
+      fd.set("origine", S.remembered("origine") || "analisi");
+      if (!fd.get("attivita") && nameInput.value.trim()) fd.set("attivita", nameInput.value.trim());
+      leadStatus.className = "form-status";
+      const err = (m) => { leadStatus.textContent = m; leadStatus.classList.add("err"); };
+      if (!String(fd.get("nome")).trim() || !String(fd.get("email")).trim()) return err(L.missing);
+      if (!EMAIL_RE.test(String(fd.get("email")).trim())) return err(L.badEmail);
+      if (fd.get("privacy") !== "si") return err(L.privacy);
+      leadStatus.textContent = L.sending;
+      leadBtn.disabled = true;
+      const body = Object.fromEntries(fd.entries());
+      body.problemi = problems;
+      body.privacy = true;
+      body.marketing = fd.get("marketing") === "si";
+      // Due strade insieme: il modulo di Netlify (email a Simone) e il CRM, quando è collegato
+      const results = await Promise.allSettled([
+        fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() }).then(r => { if (!r.ok) throw new Error(r.status); }),
+        fetch("/api/richiesta", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(r => { if (!r.ok) throw new Error(r.status); })
+      ]);
+      leadBtn.disabled = false;
+      if (results.some(r => r.status === "fulfilled")) {
+        lead.reset();
+        leadStatus.textContent = L.sent; leadStatus.classList.add("ok");
+        S.burstAt(leadBtn, 24);
+      } else err(L.failed(C.email));
+    });
+    S.onLang(() => { $("leadPrivacy").href = S.lang === "en" ? "privacy.html?lang=en" : "privacy.html"; });
+
     // Link con l'indirizzo già scritto: analisi.html?url=www.esempio.it
     const fromUrl = new URLSearchParams(location.search).get("url");
     if (fromUrl) { input.value = fromUrl.slice(0, 300); }
+    const fromName = new URLSearchParams(location.search).get("nome");
+    if (fromName) { nameInput.value = fromName.slice(0, 120); }
     S.onLang(render);
   }
 });

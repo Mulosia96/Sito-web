@@ -81,7 +81,7 @@ button:disabled { cursor: not-allowed; }
     <h1>Informativa privacy</h1>
     <p class="updated">Ultimo aggiornamento: 27 novembre 2026</p>
 
-    <p class="summary">In breve: uso i dati che mi mandi con il modulo contatti solo per risponderti e prepararti un preventivo. Non li vendo, non li uso per pubblicità e il sito non usa cookie di profilazione o statistiche.</p>
+    <p class="summary">In breve: uso i dati che mi mandi con i moduli del sito per risponderti e prepararti un preventivo o una bozza. Ti mando consigli e novità per email solo se lo chiedi tu con l'apposita casella. Non vendo i dati e il sito non usa cookie di profilazione o statistiche.</p>
 
     <h2>Chi tratta i dati</h2>
     <p>Il titolare del trattamento è <strong class="cfg-name">Simone Mulonia</strong>, <span class="cfg-city">Milano</span>. Per qualsiasi domanda sui tuoi dati puoi scrivere a <span class="cfg-contact"></span>.</p>
@@ -89,6 +89,8 @@ button:disabled { cursor: not-allowed; }
     <h2>Quali dati raccolgo</h2>
     <ul>
       <li><strong>Dati che inserisci nel modulo contatti:</strong> nome, email, tipo di servizio, budget indicativo, il testo del messaggio e l'eventuale codice premio.</li>
+      <li><strong>Dati che inserisci nel modulo della bozza gratuita</strong> (pagina dell'analisi): nome, attività, email, telefono se lo scrivi, il risultato dell'analisi (indirizzo del sito, punteggi e principali problemi), l'eventuale codice di chi ti ha consigliato e da dove sei arrivato (per esempio un social), e le tue scelte sulle caselle.</li>
+      <li><strong>Nome dell'attività da cercare su Google:</strong> se lo scrivi nell'analisi gratuita, lo uso solo per cercare la scheda su Google Maps e mostrarti il risultato. Non conservo né la ricerca né il risultato.</li>
       <li><strong>Indirizzo del sito da analizzare:</strong> se usi l'analisi gratuita, l'indirizzo che scrivi viene usato solo per aprire quella pagina e restituirti il risultato. Non lo conservo e non conservo il risultato.</li>
       <li><strong>Dati tecnici di navigazione:</strong> il server che ospita il sito registra in automatico dati come l'indirizzo IP, il browser e l'orario della visita. Servono a far funzionare il sito e a proteggerlo da abusi.</li>
     </ul>
@@ -97,15 +99,18 @@ button:disabled { cursor: not-allowed; }
     <h2>Perché li uso e su quale base</h2>
     <ul>
       <li><strong>Rispondere alla tua richiesta e mandarti un preventivo.</strong> La base giuridica sono le misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b del GDPR). Per questo non serve una casella di consenso.</li>
+      <li><strong>Consigli e novità via email</strong>, solo se spunti la casella facoltativa. La base giuridica è il tuo consenso (art. 6, par. 1, lett. a del GDPR e art. 130 del Codice privacy): puoi ritirarlo quando vuoi con il link in fondo a ogni email o scrivendomi, senza conseguenze sulla richiesta.</li>
       <li><strong>Sicurezza del sito.</strong> La base giuridica è il legittimo interesse a proteggere il sito (art. 6, par. 1, lett. f).</li>
       <li><strong>Obblighi di legge.</strong> Se nasce una collaborazione, alcuni dati vanno conservati per obblighi fiscali e contabili (art. 6, par. 1, lett. c).</li>
     </ul>
-    <p>Non uso i tuoi dati per newsletter o pubblicità e non prendo decisioni automatizzate che ti riguardano.</p>
+    <p>Senza il tuo consenso non ti mando newsletter o pubblicità. Il punteggio dell'analisi è calcolato in automatico, ma serve solo a mostrarti il risultato: non prendo decisioni automatizzate che ti riguardano.</p>
 
     <h2>Chi altro li vede</h2>
     <p>I dati non vengono venduti né ceduti. Li trattano per mio conto solo i fornitori tecnici necessari:</p>
     <ul>
-      <li><strong>Netlify, Inc.</strong>: ospita il sito e riceve i messaggi del modulo contatti.</li>
+      <li><strong>Netlify, Inc.</strong>: ospita il sito e riceve i messaggi dei moduli.</li>
+      <li><strong>Il mio CRM</strong>, quando è collegato al sito: è il programma dove organizzo richieste e preventivi. I dati stanno nel database di Supabase (server nell'Unione europea), il programma gira su Render e le email partono con Amazon SES.</li>
+      <li><strong>Google (Places API)</strong>: solo se scrivi il nome dell'attività nell'analisi gratuita. Il sito chiede a Google la scheda di quell'attività; Google riceve il nome che hai scritto.</li>
       <li><strong>Google (Gmail)</strong>: la mia casella email, dove ricevo la notifica del messaggio e le email che mi scrivi direttamente.</li>
       <li><strong>Google (PageSpeed Insights)</strong>: solo se usi l'analisi gratuita. Il tuo browser chiede a Google di misurare la velocità del sito che hai indicato; Google riceve quell'indirizzo e i normali dati tecnici della richiesta.</li>
       <li><strong>WhatsApp (Meta)</strong>: solo se scegli di scrivermi su WhatsApp. In quel caso vale anche l'informativa di WhatsApp.</li>
@@ -114,13 +119,14 @@ button:disabled { cursor: not-allowed; }
 
     <h2>Per quanto tempo</h2>
     <ul>
-      <li>Messaggi del modulo contatti: fino a <strong>12 mesi</strong> dall'ultimo scambio, se non nasce una collaborazione.</li>
+      <li>Messaggi dei moduli: fino a <strong>12 mesi</strong> dall'ultimo scambio, se non nasce una collaborazione.</li>
+      <li>Email per consigli e novità: finché non ritiri il consenso.</li>
       <li>Se diventi cliente: per tutta la durata del lavoro e poi per il tempo richiesto dalla legge per i documenti fiscali, in genere 10 anni.</li>
       <li>Dati tecnici di navigazione: per il tempo previsto dal fornitore di hosting, di solito poche settimane.</li>
     </ul>
 
     <h2>Cookie e memoria del browser</h2>
-    <p>Il sito non usa cookie di profilazione, pubblicità o statistiche. Usa solo la memoria locale del browser (localStorage) per ricordare la lingua scelta, gli obiettivi sbloccati, le pagine già visitate e i record dei minigiochi. Queste informazioni restano sul tuo dispositivo, non mi vengono inviate e puoi cancellarle quando vuoi dalle impostazioni del browser. Trattandosi di strumenti tecnici, non serve il consenso.</p>
+    <p>Il sito non usa cookie di profilazione, pubblicità o statistiche. Usa solo la memoria locale del browser (localStorage) per ricordare la lingua scelta, gli obiettivi sbloccati, le pagine già visitate, i record dei minigiochi e, per 90 giorni, l'eventuale codice di chi ti ha consigliato il sito e da dove sei arrivato. Le altre informazioni restano sul tuo dispositivo, non mi vengono inviate; il codice e la provenienza mi arrivano solo se mandi il modulo della bozza. Puoi cancellare tutto quando vuoi dalle impostazioni del browser. Trattandosi di strumenti tecnici, non serve il consenso.</p>
 
     <h2>I tuoi diritti</h2>
     <p>Puoi chiedermi in qualsiasi momento di:</p>
@@ -142,7 +148,7 @@ button:disabled { cursor: not-allowed; }
     <h1>Privacy policy</h1>
     <p class="updated">Last updated: 27 November 2026</p>
 
-    <p class="summary">In short: I use the data you send through the contact form only to reply to you and prepare a quote. I don't sell it, I don't use it for advertising, and this site uses no profiling or analytics cookies.</p>
+    <p class="summary">In short: I use the data you send through the site's forms to reply to you and prepare a quote or a draft. I send tips and news by email only if you ask for them with the dedicated box. I don't sell your data and this site uses no profiling or analytics cookies.</p>
 
     <h2>Who handles your data</h2>
     <p>The data controller is <strong class="cfg-name">Simone Mulonia</strong>, <span class="cfg-city">Milan</span>, Italy. For any question about your data, write to <span class="cfg-contact"></span>.</p>
@@ -150,6 +156,8 @@ button:disabled { cursor: not-allowed; }
     <h2>What data I collect</h2>
     <ul>
       <li><strong>Data you enter in the contact form:</strong> name, email, type of service, rough budget, your message and any prize code.</li>
+      <li><strong>Data you enter in the free draft form</strong> (on the check page): name, business, email, phone if you add it, the result of the check (site address, scores and main problems), the code of whoever recommended me if any, where you came from (for example a social network), and your checkbox choices.</li>
+      <li><strong>Business name to look up on Google:</strong> if you type it in the free check, I use it only to find the Google Maps listing and show you the result. I don't keep the search or the result.</li>
       <li><strong>Address of the site to check:</strong> if you use the free website check, the address you type is used only to open that page and give you the result. I don't keep the address or the result.</li>
       <li><strong>Technical browsing data:</strong> the server hosting the site automatically logs data such as IP address, browser and time of visit. It's needed to run the site and protect it from abuse.</li>
     </ul>
@@ -158,15 +166,18 @@ button:disabled { cursor: not-allowed; }
     <h2>Why I use it and on what legal basis</h2>
     <ul>
       <li><strong>Replying to your request and sending a quote.</strong> The legal basis is pre-contractual steps taken at your request (Art. 6(1)(b) GDPR), so no consent checkbox is needed.</li>
+      <li><strong>Tips and news by email</strong>, only if you tick the optional box. The legal basis is your consent (Art. 6(1)(a) GDPR and Art. 130 of the Italian Privacy Code): you can withdraw it any time with the link at the bottom of every email or by writing to me, without affecting your request.</li>
       <li><strong>Site security.</strong> The legal basis is the legitimate interest in protecting the site (Art. 6(1)(f)).</li>
       <li><strong>Legal obligations.</strong> If we start working together, some data must be kept for tax and accounting purposes (Art. 6(1)(c)).</li>
     </ul>
-    <p>I don't use your data for newsletters or advertising and I don't make automated decisions about you.</p>
+    <p>Without your consent I don't send you newsletters or advertising. The check score is calculated automatically, but only to show you the result: I don't make automated decisions about you.</p>
 
     <h2>Who else sees it</h2>
     <p>Your data is never sold or handed over. Only the technical providers I need process it on my behalf:</p>
     <ul>
-      <li><strong>Netlify, Inc.</strong>: hosts the site and receives contact form messages.</li>
+      <li><strong>Netlify, Inc.</strong>: hosts the site and receives form messages.</li>
+      <li><strong>My CRM</strong>, when it is connected to the site: the software where I organise requests and quotes. Data is stored in a Supabase database (servers in the European Union), the software runs on Render and emails are sent with Amazon SES.</li>
+      <li><strong>Google (Places API)</strong>: only if you type a business name in the free check. The site asks Google for that business's listing; Google receives the name you typed.</li>
       <li><strong>Google (Gmail)</strong>: my email inbox, where I receive form notifications and the emails you send me directly.</li>
       <li><strong>Google (PageSpeed Insights)</strong>: only if you use the free website check. Your browser asks Google to measure the speed of the site you entered; Google receives that address and the usual technical data of the request.</li>
       <li><strong>WhatsApp (Meta)</strong>: only if you choose to message me on WhatsApp. In that case WhatsApp's privacy policy also applies.</li>
@@ -175,13 +186,14 @@ button:disabled { cursor: not-allowed; }
 
     <h2>How long I keep it</h2>
     <ul>
-      <li>Contact form messages: up to <strong>12 months</strong> after our last exchange, if we don't start working together.</li>
+      <li>Form messages: up to <strong>12 months</strong> after our last exchange, if we don't start working together.</li>
+      <li>Emails with tips and news: until you withdraw your consent.</li>
       <li>If you become a client: for the duration of the work and then for the period required by law for tax records, usually 10 years.</li>
       <li>Technical browsing data: for the period set by the hosting provider, usually a few weeks.</li>
     </ul>
 
     <h2>Cookies and browser storage</h2>
-    <p>This site uses no profiling, advertising or analytics cookies. It only uses your browser's local storage (localStorage) to remember your language, the achievements you unlocked, the pages you visited and your mini-game high scores. This information stays on your device, is never sent to me, and you can delete it at any time from your browser settings. Since these are technical tools, no consent is required.</p>
+    <p>This site uses no profiling, advertising or analytics cookies. It only uses your browser's local storage (localStorage) to remember your language, the achievements you unlocked, the pages you visited, your mini-game high scores and, for 90 days, the code of whoever recommended the site and where you came from. The rest stays on your device and is never sent to me; the code and the source reach me only if you send the draft form. You can delete it all at any time from your browser settings. Since these are technical tools, no consent is required.</p>
 
     <h2>Your rights</h2>
     <p>At any time you can ask me to:</p>

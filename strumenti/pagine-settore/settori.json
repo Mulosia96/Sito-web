@@ -1,0 +1,149 @@
+{
+  "citta": [],
+  "settori": [
+    {
+      "slug": "bnb",
+      "nome": "B&B e case vacanza",
+      "chi": "B&B, case vacanza e affittacamere",
+      "intro": "Le prenotazioni passano quasi tutte da Booking e Airbnb, che trattengono il 15–18%. Un sito tuo, collegato alla scheda Google e a Instagram, porta prenotazioni dirette e ospiti che tornano.",
+      "problemi": [
+        "Ogni prenotazione da Booking costa il 15–18% di commissione.",
+        "Chi ti trova su Instagram o su Google Maps non sa dove prenotare direttamente.",
+        "Le domande sono sempre le stesse (parcheggio, colazione, check-in) e rispondi a mano ogni volta."
+      ],
+      "cosa": [
+        "Un sito veloce con camere, foto, zona e prezzi indicativi.",
+        "Prenotazione diretta su WhatsApp o con un modulo, senza commissioni.",
+        "Scheda Google completa: foto, orari del check-in, link al sito.",
+        "Domande frequenti e indicazioni per arrivare, in italiano e in inglese.",
+        "Su richiesta: il CRM per gli ospiti, con l'email di benvenuto e lo sconto per chi torna."
+      ],
+      "esempio": { "href": "lavori/casa-sullo-stretto/", "nome": "Casa sullo Stretto, B&B a Reggio Calabria" },
+      "domande": [
+        ["Devo lasciare Booking?", "No. Il sito si affianca a Booking: l'obiettivo è spostare sulla prenotazione diretta una parte degli ospiti, a partire da chi torna e da chi ti trova su Instagram o Google."],
+        ["Serve un calendario delle disponibilità?", "Non per forza. Per molte strutture basta la richiesta su WhatsApp con le date: rispondi tu e confermi. Se ti serve, collego il calendario che usi già."],
+        ["Il sito sarà anche in inglese?", "Sì, se ti servono ospiti dall'estero lo preparo in italiano e in inglese."]
+      ]
+    },
+    {
+      "slug": "ristoranti",
+      "nome": "ristoranti e pizzerie",
+      "chi": "ristoranti, pizzerie e trattorie",
+      "intro": "Chi ha fame cerca su Google Maps e decide in pochi secondi: foto, recensioni, menù e un tasto per chiamare o prenotare. Se queste cose mancano, sceglie il locale accanto.",
+      "problemi": [
+        "Il menù è una foto sfocata su Facebook, oppure non c'è.",
+        "Per prenotare bisogna chiamare quando il telefono squilla in pieno servizio.",
+        "La scheda Google ha poche foto, orari vecchi o nessun link a un sito."
+      ],
+      "cosa": [
+        "Un sito con il menù sempre aggiornato, che cambi tu in un minuto.",
+        "Prenotazione su WhatsApp o con un modulo, e ordini da asporto con ritiro.",
+        "Scheda Google curata: foto dei piatti, orari, menù, link al sito.",
+        "Un QR da mettere sui tavoli per le recensioni e per il menù.",
+        "Su richiesta: tessera fedeltà e promozioni con il CRM."
+      ],
+      "esempio": { "href": "lavori/degustazione/", "nome": "Sei vini, una sera: la pagina di un evento di una cantina" },
+      "domande": [
+        ["Posso cambiare il menù da solo?", "Sì. Ti preparo un modo semplice per cambiare piatti e prezzi dal telefono, senza chiamarmi."],
+        ["Servono gli ordini online?", "Dipende dal locale. Per molti basta l'ordine su WhatsApp con ritiro; se servono pagamenti online li aggiungiamo dopo."],
+        ["E le recensioni?", "Ti preparo un QR e un breve messaggio per chiederle ai clienti contenti: sono la prima cosa che guarda chi ti cerca."]
+      ]
+    },
+    {
+      "slug": "bar-gelaterie",
+      "nome": "bar, gelaterie e pasticcerie",
+      "chi": "bar, gelaterie, pasticcerie e caffetterie",
+      "intro": "Si sceglie al volo, spesso dal telefono, guardando foto e orari. Un sito semplice con i gusti o le specialità del giorno, la scheda Google curata e Instagram collegato fanno entrare chi passa in zona.",
+      "problemi": [
+        "Orari e giorni di chiusura non aggiornati su Google.",
+        "Le specialità e le novità si vedono solo su Instagram, e non da Google.",
+        "Torte e ordini per le feste arrivano per telefono, senza un modo semplice per chiederli."
+      ],
+      "cosa": [
+        "Un sito leggero con prodotti, gusti o specialità, aggiornabile dal telefono.",
+        "Modulo per ordinare torte e vassoi per le feste, con data di ritiro.",
+        "Scheda Google con foto, orari giusti e link al sito.",
+        "Instagram collegato al sito e un calendario di post per le occasioni.",
+        "Su richiesta: tessera fedeltà digitale con il CRM."
+      ],
+      "esempio": { "href": "lavori/gelateria/", "nome": "Nuvola, gelateria artigianale" },
+      "domande": [
+        ["Mi serve davvero un sito se ho Instagram?", "Instagram fa vedere i prodotti a chi ti segue già. Il sito e la scheda Google ti fanno trovare da chi ti cerca: sono due cose diverse e lavorano insieme."],
+        ["Posso cambiare i gusti del giorno?", "Sì, dal telefono, in un minuto."],
+        ["Quanto ci vuole?", "Un sito di una pagina è pronto di solito in una settimana, da quando ho foto e testi."]
+      ]
+    },
+    {
+      "slug": "parrucchieri-estetisti",
+      "nome": "parrucchieri ed estetisti",
+      "chi": "parrucchieri, barbieri, centri estetici e nail artist",
+      "intro": "Le clienti nuove ti scoprono su Instagram e su Google Maps, poi vogliono prenotare subito. Se devono chiamare in orario di lavoro, spesso rinunciano.",
+      "problemi": [
+        "Gli appuntamenti arrivano per telefono mentre stai lavorando.",
+        "Servizi e prezzi non si trovano da nessuna parte.",
+        "Le foto dei lavori sono su Instagram, ma da Google non si arriva lì."
+      ],
+      "cosa": [
+        "Un sito con servizi, prezzi indicativi e le foto dei lavori.",
+        "Prenotazione online o su WhatsApp, con il promemoria per la cliente.",
+        "Scheda Google completa, collegata a Instagram e al sito.",
+        "Un calendario di post per Instagram, preparato per il mese.",
+        "Su richiesta: il CRM con promemoria del prossimo appuntamento e offerte per il compleanno."
+      ],
+      "esempio": { "href": "lavori/studio-verza/", "nome": "Studio Verza: il sito di uno studio con prenotazione" },
+      "domande": [
+        ["Posso usare l'agenda che ho già?", "Sì, se ha un link di prenotazione lo collego. Altrimenti partiamo con WhatsApp."],
+        ["Devo mettere i prezzi?", "Consiglio prezzi indicativi (\"da 25 €\"): riducono le domande e attirano le clienti giuste."],
+        ["Mi aiuti anche con Instagram?", "Sì: posso prepararti il calendario dei post o gestire i profili, vedi la pagina dei social."]
+      ]
+    },
+    {
+      "slug": "professionisti-salute",
+      "nome": "nutrizionisti, fisioterapisti e psicologi",
+      "chi": "nutrizionisti, fisioterapisti, psicologi e studi sanitari",
+      "intro": "Chi cerca un professionista vuole capire subito come lavori, dove sei, quanto costa una visita e come prenotare. Un sito chiaro e la scheda Google curata trasmettono fiducia prima ancora della prima telefonata.",
+      "problemi": [
+        "Il profilo su un portale ti mette accanto ai concorrenti, con le loro offerte.",
+        "Chi ti cerca per nome non trova un sito tuo con il tuo metodo.",
+        "Le richieste arrivano a orari impossibili e senza le informazioni che servono."
+      ],
+      "cosa": [
+        "Un sito professionale con presentazione, approccio, servizi e studio.",
+        "Prenotazione o richiesta di primo colloquio con un modulo semplice.",
+        "Scheda Google con orari, foto dello studio e link al sito.",
+        "Pagine e articoli sulle domande dei pazienti, per farti trovare su Google.",
+        "Informativa privacy adatta a dati delicati."
+      ],
+      "esempio": { "href": "lavori/studio-verza/", "nome": "Studio Verza, nutrizionista a Milano Isola" },
+      "domande": [
+        ["Ci sono regole sulla pubblicità sanitaria?", "Sì: niente promesse di risultati e informazioni corrette. Scrivo i testi rispettando le regole del tuo ordine professionale, e li approvi tu."],
+        ["Posso tenere anche il profilo sul portale?", "Certo. Il sito si affianca e porta le persone che ti cercano per nome o per zona."],
+        ["E i dati dei pazienti?", "Il modulo chiede solo il minimo per ricontattarti; i dati sanitari non passano dal sito."]
+      ]
+    },
+    {
+      "slug": "artigiani",
+      "nome": "artigiani e imprese",
+      "chi": "idraulici, elettricisti, imbianchini, falegnami e piccole imprese",
+      "intro": "Chi ha un guasto o un lavoro da fare cerca su Google \"idraulico\" più la sua zona e chiama il primo che sembra serio. Un sito con i lavori fatti, la zona servita e un tasto per chiamare ti mette tra quei primi.",
+      "problemi": [
+        "Su Google compaiono i portali e i concorrenti, non tu.",
+        "Non c'è un posto dove far vedere i lavori fatti e le recensioni.",
+        "Le richieste di preventivo arrivano senza foto né dettagli."
+      ],
+      "cosa": [
+        "Un sito con servizi, zona servita, lavori fatti e un tasto per chiamare.",
+        "Modulo per i preventivi con foto del lavoro da fare.",
+        "Scheda Google come attività che va dai clienti, con la zona servita.",
+        "Pagine per i servizi e i comuni dove lavori, per farti trovare su Google.",
+        "Su richiesta: il CRM per preventivi, contratti di manutenzione e promemoria."
+      ],
+      "esempio": { "href": "siti.html#demo", "nome": "Le demo dei siti" },
+      "domande": [
+        ["Non ho una sede aperta al pubblico: posso stare su Google Maps?", "Sì, come attività che va dai clienti: si indica la zona servita e l'indirizzo resta nascosto."],
+        ["Lavoro solo con il passaparola, mi serve?", "Chi ti viene consigliato ti cerca comunque su Google prima di chiamarti: un sito con i lavori fatti ti fa scegliere."],
+        ["Posso ricevere le foto del lavoro?", "Sì, il modulo dei preventivi accetta foto: arrivi al sopralluogo già preparato."]
+      ]
+    }
+  ]
+}

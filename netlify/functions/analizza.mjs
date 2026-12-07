@@ -7,6 +7,7 @@
    ========================================================= */
 import { scarica, primaRisposta, normalizzaUrl, ErroreAnalisi } from "./lib/fetch-sicuro.mjs";
 import { analizza, punteggio, isSocial } from "./lib/controlli.mjs";
+import { trovaProfili } from "../../sito/assets/presenza.mjs";
 
 export const config = { path: "/api/analizza" };
 
@@ -78,7 +79,7 @@ export async function analisiCompleta(input) {
     finalUrl: page.finalUrl, headers: page.headers, html: page.body, bytes: page.bytes,
     ms: page.ms, truncated: page.truncated, sitemap, httpRedirectsToHttps: httpsRedirect
   });
-  return { ...res, score: punteggio(res.checks), analyzedAt: new Date().toISOString() };
+  return { ...res, score: punteggio(res.checks), profili: trovaProfili(page.body, page.finalUrl), analyzedAt: new Date().toISOString() };
 }
 
 export default async (req, context) => {
