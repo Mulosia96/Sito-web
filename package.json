@@ -6,7 +6,8 @@
     "dev": "node strumenti/server-locale.mjs",
     "test": "node --test test/*.test.mjs",
     "prospezione": "node strumenti/prospezione/prospezione.mjs",
-    "pagine-settore": "node strumenti/pagine-settore/genera.mjs"
+    "pagine-settore": "node strumenti/pagine-settore/genera.mjs",
+    "post-social": "node strumenti/post-social/genera.mjs"
   },
   "engines": {
     "node": ">=20"
