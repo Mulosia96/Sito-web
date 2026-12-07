@@ -314,7 +314,7 @@ body.retro h1, body.retro h2, body.retro h3, body.retro .brand { font-family: va
 body.retro .stage, body.retro .preview, body.retro .card, body.retro .arcade, body.retro .quote-band, body.retro .demo-box { border-radius: 0; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .nav-links { display: none; }
   .menu-btn { display: inline-flex; }
 }
