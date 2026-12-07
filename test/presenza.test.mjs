@@ -114,3 +114,21 @@ test("pagine per settore: nomi, link all'analisi e sitemap", async () => {
   assert.equal((twice.match(/<!-- settori -->/g) || []).length, 1);
   assert.match(twice, /b\.html<\/loc><lastmod>2026-12-08/);
 });
+
+test("pagine per settore: pacchetto senza prezzo, suite nascosta, demo e reindirizzamenti", async () => {
+  const { pagina, redirects } = await import("../strumenti/pagine-settore/genera.mjs");
+  const s = { slug: "ristorazione", nome: "ristoranti e pizzerie", chi: "ristoranti", intro: "x", anche: ["Pizzerie"], problemi: ["a"], cosa: ["b"], pacchetto: ["Sito con menù"], suite: "App Studio", esempio: { href: "lavori/pizzeria/", nome: "Lievito Lento", cosa: "pizzeria" }, altri: [{ href: "lavori/y/", nome: "Y" }], domande: [["D?", "R."]] };
+  const html = pagina(s);
+  assert.match(html, /id="pacchetto"/);
+  assert.doesNotMatch(html, /€/, "il pacchetto non mostra prezzi");
+  assert.match(html, /<li data-suite hidden>App Studio<\/li>/);
+  assert.match(html, /contatti\.html\?servizio=pacchetto&amp;messaggio=|contatti\.html\?servizio=pacchetto&messaggio=/);
+  assert.match(html, /href="lavori\/pizzeria\/" target="_blank"/);
+  assert.match(html, /href="lavori\/y\/"/);
+  assert.match(html, /<li>Pizzerie<\/li>/);
+  const once = redirects("/a /b 301\n", { bnb: "ospitalita" });
+  const twice = redirects(once, { bnb: "ospitalita", artigiani: "attivita-locali" });
+  assert.match(twice, /^\/a \/b 301\n/);
+  assert.equal((twice.match(/# settori/g) || []).length, 1);
+  assert.match(twice, /\/siti-per-artigiani\.html  \/siti-per-attivita-locali\.html  301/);
+});

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lievito Lento — Pizzeria e cucina a Vasto</title>
+<meta name="description" content="Pizza a lunga lievitazione e cucina di mare a Vasto Marina. Menù aggiornato, prenotazione del tavolo e asporto con ritiro.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/fonts/studio-verza.css">
+<link rel="stylesheet" href="../../assets/fonts/degustazione.css">
+<style>
+  :root {
+    --crema: #FBF4E8;
+    --forno: #B23A1F;
+    --forno-deep: #8A2A14;
+    --basilico: #2F6B3A;
+    --carbone: #2A211C;
+    --carbone-soft: #66574D;
+    --farina: #EFE3CF;
+    --line: #E2D3BB;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--crema); color: var(--carbone); font-family: "DM Sans", system-ui, sans-serif; font-size: 1.08rem; line-height: 1.6; }
+  h1, h2, h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.1; margin: 0; }
+  a { color: var(--forno); }
+  :focus-visible { outline: 3px solid var(--basilico); outline-offset: 3px; }
+  .demo-note { background: var(--carbone); color: var(--crema); text-align: center; font-size: .85rem; padding: .45rem 1rem; }
+  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+  .btn { display: inline-block; background: var(--forno); color: #fff; padding: .8rem 1.4rem; border-radius: 12px; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  .btn:hover { background: var(--forno-deep); }
+  .btn-ghost { background: transparent; color: var(--carbone); border: 2px solid var(--carbone); }
+  .btn-ghost:hover { background: var(--carbone); color: #fff; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 0; flex-wrap: wrap; }
+  .logo { font-family: "Young Serif", serif; font-size: 1.5rem; color: var(--carbone); text-decoration: none; }
+  .logo span { color: var(--forno); }
+  nav.links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  nav.links a { color: var(--carbone); text-decoration: none; font-weight: 500; }
+  nav.links a:hover { color: var(--forno); }
+
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5.5rem); }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin-bottom: 1.1rem; }
+  .hero p { font-size: 1.2rem; color: var(--carbone-soft); max-width: 31rem; margin: 0 0 1.75rem; }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .open-now { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; margin-bottom: 1.25rem; padding: .35rem .8rem; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); font-size: .95rem; }
+  .open-now::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--carbone-soft); }
+  .open-now.on::before { background: #2E9E4F; }
+  .pizza { max-width: 420px; width: 100%; justify-self: center; }
+  .pizza svg { width: 100%; height: auto; display: block; }
+
+  section { padding: clamp(3rem, 8vw, 5rem) 0; }
+  h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: .75rem; }
+  .lead { color: var(--carbone-soft); max-width: 38rem; margin: 0 0 2rem; }
+
+  /* Piatto della settimana */
+  .week { background: var(--basilico); color: #fff; }
+  .week .wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: center; }
+  .week .tag { font-family: "Young Serif", serif; font-size: 1.1rem; background: #fff; color: var(--basilico); padding: .4rem .9rem; border-radius: 10px; }
+  .week h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 .3rem; }
+  .week p { margin: 0; color: #DCEBDD; }
+  .week .price { font-family: "Young Serif", serif; font-size: 2rem; }
+  .week { padding: 2rem 0; }
+
+  /* Menù */
+  .menu { background: #fff; }
+  .tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .chip { font: inherit; font-size: .95rem; padding: .5rem 1rem; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--carbone); cursor: pointer; }
+  .chip:hover { border-color: var(--forno); }
+  .chip[aria-pressed="true"] { background: var(--carbone); color: #fff; border-color: var(--carbone); }
+  .veg { display: inline-flex; gap: .5rem; align-items: center; font-size: .95rem; margin-bottom: 1.5rem; cursor: pointer; }
+  .dishes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
+  .dishes li { display: grid; grid-template-columns: 1fr auto auto; gap: .2rem 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px dashed var(--line); }
+  .dishes h3 { font-size: 1.2rem; }
+  .dishes p { margin: 0; grid-column: 1; color: var(--carbone-soft); font-size: .95rem; }
+  .dishes .eur { grid-row: 1; grid-column: 2; font-weight: 700; }
+  .dishes .add { grid-row: 1 / span 2; grid-column: 3; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 2px solid var(--forno); background: #fff; color: var(--forno); font: inherit; font-weight: 700; font-size: 1.3rem; cursor: pointer; line-height: 1; }
+  .dishes .add:hover { background: var(--forno); color: #fff; }
+  .badge { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--basilico); margin-left: .4rem; font-family: "DM Sans", sans-serif; }
+  .updated { font-size: .85rem; color: var(--carbone-soft); margin-top: 1.25rem; }
+
+  /* Ordine da asporto e prenotazione */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .box { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: clamp(1.25rem, 3vw, 1.75rem); }
+  .box h2 { font-size: 1.8rem; }
+  .cart { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .cart li { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid var(--farina); }
+  .cart button { font: inherit; border: 0; background: none; color: var(--forno); cursor: pointer; text-decoration: underline; }
+  .total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.15rem; margin-bottom: 1rem; }
+  label { display: block; font-weight: 500; margin: .8rem 0 .3rem; }
+  select, input[type="date"], input[type="number"], input[type="text"] { font: inherit; width: 100%; padding: .6rem .75rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--crema); color: var(--carbone); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .ok { background: #E3F0E4; border-radius: 12px; padding: .9rem 1rem; margin: 1rem 0 0; }
+  .muted { color: var(--carbone-soft); font-size: .95rem; }
+
+  /* Recensioni e dove */
+  .reviews { background: var(--farina); }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .quotes blockquote { margin: 0; background: #fff; border-radius: 16px; padding: 1.25rem; }
+  .quotes p { margin: 0 0 .6rem; }
+  .quotes cite { font-style: normal; font-weight: 700; font-size: .95rem; }
+  .stars { color: #C98A00; letter-spacing: .1em; }
+  .qr { display: flex; gap: 1.25rem; align-items: center; margin-top: 2rem; background: #fff; border-radius: 16px; padding: 1rem 1.25rem; max-width: 34rem; }
+  .qr svg { width: 88px; height: 88px; flex: none; }
+  .where .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .where dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.5rem; }
+  .where dt { font-weight: 700; }
+  .where dd { margin: 0; color: var(--carbone-soft); }
+  .hours-today { font-weight: 700; color: var(--forno); }
+  footer { padding: 2.5rem 0; font-size: .9rem; color: var(--carbone-soft); border-top: 1px solid var(--line); }
+
+  @media (max-width: 820px) {
+    .hero, .two, .where .wrap, .dishes { grid-template-columns: 1fr; }
+    .quotes { grid-template-columns: 1fr; }
+    .week .wrap { grid-template-columns: 1fr; gap: .75rem; }
+    nav.links { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-note">Sito dimostrativo: locale, piatti e contatti sono di fantasia.</div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">Lievito <span>Lento</span></a>
+    <nav class="links" aria-label="Sezioni">
+      <a href="#menu">Menù</a><a href="#asporto">Asporto</a><a href="#tavolo">Prenota</a><a href="#dove">Dove siamo</a>
+    </nav>
+    <a class="btn" href="#tavolo">Prenota un tavolo</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="open-now" id="openNow">Orari</p>
+      <h1>Pizza che riposa 48 ore. Tu solo una sera.</h1>
+      <p>Impasto a lunga lievitazione, forno a legna e pesce del porto di Vasto. A due passi dal lungomare.</p>
+      <div class="actions">
+        <a class="btn" href="#tavolo">Prenota un tavolo</a>
+        <a class="btn btn-ghost" href="#asporto">Ordina da asporto</a>
+      </div>
+    </div>
+    <figure class="pizza" style="margin:0">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Una pizza margherita vista dall'alto">
+        <circle cx="200" cy="200" r="190" fill="#D9A45B"/>
+        <circle cx="200" cy="200" r="168" fill="#C8472C"/>
+        <g fill="#FFF7E6">
+          <ellipse cx="140" cy="150" rx="34" ry="26"/><ellipse cx="250" cy="130" rx="30" ry="24"/>
+          <ellipse cx="270" cy="240" rx="36" ry="27"/><ellipse cx="160" cy="260" rx="32" ry="25"/>
+          <ellipse cx="210" cy="200" rx="26" ry="20"/>
+        </g>
+        <g fill="#2F6B3A">
+          <path d="M170 190c10-18 30-18 34-4-14 8-24 10-34 4z"/><path d="M240 280c4-20 24-26 32-14-10 10-20 14-32 14z"/>
+          <path d="M226 150c12-14 30-10 30 4-12 4-22 4-30-4z"/><path d="M120 220c10-16 28-14 30 0-12 6-22 6-30 0z"/>
+        </g>
+        <g fill="#8E3A22" opacity=".35"><circle cx="70" cy="180" r="6"/><circle cx="320" cy="150" r="5"/><circle cx="300" cy="330" r="7"/><circle cx="110" cy="320" r="5"/></g>
+      </svg>
+    </figure>
+  </div>
+</div>
+
+<section class="week" aria-label="Piatto della settimana">
+  <div class="wrap">
+    <span class="tag">Questa settimana</span>
+    <div>
+      <h2>Pizza fiori di zucca e alici</h2>
+      <p>Solo il venerdì e il sabato, finché dura la stagione.</p>
+    </div>
+    <span class="price">11 €</span>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>Il menù</h2>
+    <p class="lead">Sempre aggiornato: piatti e prezzi li cambiamo noi dal telefono. Premi + per aggiungere un piatto all'ordine da asporto.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Categorie del menù"></div>
+    <label class="veg"><input type="checkbox" id="vegOnly"> Solo piatti vegetariani</label>
+    <ul class="dishes" id="dishes"></ul>
+    <p class="updated">Menù aggiornato il <span id="updated"></span>. Allergeni: chiedi al personale, o guarda la scheda allergeni.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="box" id="asporto">
+      <h2>Asporto</h2>
+      <p class="muted">Componi l'ordine e scegli l'orario di ritiro. Paghi al ritiro.</p>
+      <ul class="cart" id="cart"></ul>
+      <p class="muted" id="cartEmpty">Ancora niente: aggiungi i piatti dal menù.</p>
+      <div class="total"><span>Totale</span><span id="total">0,00 €</span></div>
+      <label for="pickup">Orario di ritiro</label>
+      <select id="pickup"></select>
+      <button class="btn" type="button" id="sendOrder" style="margin-top:1rem" disabled>Invia l'ordine su WhatsApp</button>
+      <p class="ok" id="orderOk" hidden role="status"></p>
+    </div>
+
+    <div class="box" id="tavolo">
+      <h2>Prenota un tavolo</h2>
+      <p class="muted">Ti rispondiamo su WhatsApp per confermare, di solito entro mezz'ora.</p>
+      <div class="row">
+        <div><label for="day">Giorno</label><input type="date" id="day"></div>
+        <div><label for="people">Persone</label><input type="number" id="people" min="1" max="30" value="2"></div>
+      </div>
+      <label for="time">Orario</label>
+      <select id="time"><option>19:30</option><option>20:00</option><option selected>20:30</option><option>21:00</option><option>21:30</option></select>
+      <label for="note">Note (seggiolone, intolleranze, compleanno…)</label>
+      <input type="text" id="note" placeholder="Facoltativo">
+      <button class="btn" type="button" id="book" style="margin-top:1rem">Chiedi il tavolo</button>
+      <p class="ok" id="bookOk" hidden role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <h2>Dicono di noi</h2>
+    <p class="lead">4,7 su 5 con 312 recensioni su Google.</p>
+    <div class="quotes">
+      <blockquote><p class="stars" aria-label="5 stelle">★★★★★</p><p>Impasto leggerissimo, si digerisce benissimo. Il servizio è veloce anche il sabato.</p><cite>Martina R.</cite></blockquote>
+      <blockquote><p class="stars" aria-label="5 stelle">★★★★★</p><p>Abbiamo ordinato da asporto dal sito: pronto all'orario giusto, pizza ancora calda a casa.</p><cite>Luca D.</cite></blockquote>
+      <blockquote><p class="stars" aria-label="4 stelle">★★★★☆</p><p>Fritto di paranza ottimo. Conviene prenotare nel weekend, si riempie presto.</p><cite>Paola e Gianni</cite></blockquote>
+    </div>
+    <div class="qr">
+      <svg viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><path fill="#2A211C" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM9 5h2v2H9zM8 8h2v1H8zM12 8h3v1h-3zM17 8h2v2h-2zM9 10h3v2H9zM14 11h2v2h-2zM18 12h2v1h-2zM8 14h2v2H8zM11 14h3v1h-3zM15 15h2v3h-2zM10 17h2v3h-2zM13 18h1v2h-1zM18 17h2v3h-2zM1 9h2v2H1zM4 10h2v1H4z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#2A211C" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z"/></svg>
+      <p style="margin:0">Sui tavoli trovi questo QR: apre il menù e, dopo cena, la pagina per lasciare una recensione.</p>
+    </div>
+  </div>
+</section>
+
+<section class="where" id="dove">
+  <div class="wrap">
+    <div>
+      <h2>Dove siamo</h2>
+      <p class="lead">Sul lungomare di Vasto Marina, con parcheggio pubblico di fronte.</p>
+      <p>Oggi: <span class="hours-today" id="today"></span></p>
+    </div>
+    <dl>
+      <dt>Indirizzo</dt><dd>Lungomare Esempio 12, Vasto Marina</dd>
+      <dt>Orari</dt><dd>Martedì–domenica, 19–23.30<br>Sabato e domenica anche 12–15<br>Lunedì chiuso</dd>
+      <dt>Telefono</dt><dd>+39 000 000 0000</dd>
+      <dt>Social</dt><dd>Instagram e Facebook: @lievitolento</dd>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Lievito Lento, pizzeria e cucina. P.IVA 00000000000. <a href="#">Privacy</a> · <a href="#">Allergeni</a></div>
+</footer>
+
+<script>
+  const MENU = [
+    { cat: "Pizze", nome: "Margherita", desc: "Pomodoro San Marzano, fiordilatte, basilico.", eur: 7, veg: true },
+    { cat: "Pizze", nome: "Marinara del porto", desc: "Pomodoro, alici, aglio, origano, capperi.", eur: 8.5 },
+    { cat: "Pizze", nome: "Ortolana", desc: "Fiordilatte, verdure grigliate di stagione, pesto leggero.", eur: 9, veg: true },
+    { cat: "Pizze", nome: "Diavola", desc: "Pomodoro, fiordilatte, salame piccante calabrese.", eur: 9 },
+    { cat: "Pizze", nome: "Fiori di zucca e alici", desc: "La pizza della settimana.", eur: 11, nuovo: true },
+    { cat: "Cucina", nome: "Fritto di paranza", desc: "Pesce del giorno, limone, sale di Cervia.", eur: 14 },
+    { cat: "Cucina", nome: "Spaghetti alle vongole", desc: "Vongole veraci, prezzemolo, olio dell'Abruzzo.", eur: 13 },
+    { cat: "Cucina", nome: "Parmigiana di melanzane", desc: "Come la faceva la nonna, al forno a legna.", eur: 9, veg: true },
+    { cat: "Dolci", nome: "Tiramisù", desc: "Fatto ogni mattina.", eur: 5, veg: true },
+    { cat: "Dolci", nome: "Pizza dolce alla Nutella", desc: "Da dividere in due (o no).", eur: 7, veg: true },
+    { cat: "Bevande", nome: "Birra artigianale 33 cl", desc: "Birrificio della Costa dei Trabocchi.", eur: 5, veg: true },
+    { cat: "Bevande", nome: "Acqua 75 cl", desc: "Naturale o frizzante.", eur: 2, veg: true }
+  ];
+  const fmt = (n) => n.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  const state = { cat: "Pizze", veg: false, cart: new Map() };
+
+  // Categorie
+  const tabs = document.getElementById("tabs");
+  [...new Set(MENU.map(m => m.cat))].forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = c;
+    b.setAttribute("aria-pressed", String(c === state.cat));
+    b.addEventListener("click", () => { state.cat = c; tabs.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderMenu(); });
+    tabs.append(b);
+  });
+  document.getElementById("vegOnly").addEventListener("change", (e) => { state.veg = e.target.checked; renderMenu(); });
+
+  function renderMenu() {
+    const ul = document.getElementById("dishes");
+    ul.innerHTML = "";
+    MENU.filter(m => m.cat === state.cat && (!state.veg || m.veg)).forEach(m => {
+      const li = document.createElement("li");
+      li.innerHTML = `<h3></h3><span class="eur">${fmt(m.eur)}</span><button class="add" type="button">+</button><p></p>`;
+      li.querySelector("h3").textContent = m.nome;
+      if (m.veg) li.querySelector("h3").insertAdjacentHTML("beforeend", '<span class="badge">veg</span>');
+      if (m.nuovo) li.querySelector("h3").insertAdjacentHTML("beforeend", '<span class="badge">novità</span>');
+      li.querySelector("p").textContent = m.desc;
+      const add = li.querySelector(".add");
+      add.setAttribute("aria-label", `Aggiungi ${m.nome} all'ordine`);
+      add.addEventListener("click", () => { state.cart.set(m.nome, (state.cart.get(m.nome) || 0) + 1); renderCart(); });
+      ul.append(li);
+    });
+    if (!ul.children.length) ul.innerHTML = '<li><p>Nessun piatto vegetariano in questa categoria.</p></li>';
+  }
+
+  function renderCart() {
+    const ul = document.getElementById("cart");
+    ul.innerHTML = "";
+    let tot = 0;
+    state.cart.forEach((q, nome) => {
+      const m = MENU.find(x => x.nome === nome);
+      tot += m.eur * q;
+      const li = document.createElement("li");
+      li.innerHTML = `<span></span><span>${fmt(m.eur * q)} <button type="button">togli</button></span>`;
+      li.firstChild.textContent = `${q} × ${nome}`;
+      li.querySelector("button").setAttribute("aria-label", `Togli un ${nome}`);
+      li.querySelector("button").addEventListener("click", () => { q > 1 ? state.cart.set(nome, q - 1) : state.cart.delete(nome); renderCart(); });
+      ul.append(li);
+    });
+    document.getElementById("total").textContent = fmt(tot);
+    document.getElementById("cartEmpty").hidden = state.cart.size > 0;
+    document.getElementById("sendOrder").disabled = state.cart.size === 0;
+  }
+
+  // Orari di ritiro: ogni 15 minuti dalle 19 alle 22.45
+  const pickup = document.getElementById("pickup");
+  for (let h = 19; h < 23; h++) for (const m of ["00", "15", "30", "45"]) pickup.add(new Option(`${h}:${m}`));
+  pickup.value = "20:00";
+
+  document.getElementById("sendOrder").addEventListener("click", () => {
+    const righe = [...state.cart].map(([n, q]) => `${q} × ${n}`).join(", ");
+    const ok = document.getElementById("orderOk");
+    ok.textContent = `Ordine pronto per le ${pickup.value}: ${righe}. Nel sito vero si apre WhatsApp con questo messaggio già scritto, e l'ordine resta anche nel CRM del locale.`;
+    ok.hidden = false;
+  });
+
+  const day = document.getElementById("day");
+  const t = new Date(); t.setDate(t.getDate() + 1);
+  day.value = t.toISOString().slice(0, 10);
+  day.min = new Date().toISOString().slice(0, 10);
+  document.getElementById("book").addEventListener("click", () => {
+    const ok = document.getElementById("bookOk");
+    const d = new Date(day.value + "T12:00");
+    if (isNaN(d)) { ok.textContent = "Scegli un giorno."; ok.hidden = false; return; }
+    if (d.getDay() === 1) { ok.textContent = "Il lunedì siamo chiusi: scegli un altro giorno."; ok.hidden = false; return; }
+    const quando = d.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+    ok.textContent = `Richiesta per ${document.getElementById("people").value} persone, ${quando} alle ${document.getElementById("time").value}. Nel sito vero parte un messaggio WhatsApp al locale, che conferma con un clic.`;
+    ok.hidden = false;
+  });
+
+  // Aperto adesso?
+  (function hours() {
+    const now = new Date(), g = now.getDay(), min = now.getHours() * 60 + now.getMinutes();
+    const turni = g === 1 ? [] : [[19 * 60, 23 * 60 + 30], ...(g === 0 || g === 6 ? [[12 * 60, 15 * 60]] : [])];
+    const aperto = turni.some(([a, b]) => min >= a && min < b);
+    const el = document.getElementById("openNow");
+    el.textContent = aperto ? "Aperto adesso" : g === 1 ? "Oggi chiuso, riapriamo domani alle 19" : "Adesso chiuso, apriamo alle " + (turni.find(([a]) => a > min) ? (turni.find(([a]) => a > min)[0] / 60) + ":00" : "19:00");
+    el.classList.toggle("on", aperto);
+    document.getElementById("today").textContent = g === 1 ? "chiuso" : (g === 0 || g === 6) ? "12–15 e 19–23.30" : "19–23.30";
+  })();
+
+  document.getElementById("updated").textContent = new Date().toLocaleDateString("it-IT", { day: "numeric", month: "long" });
+  renderMenu(); renderCart();
+</script>
+</body>
+</html>

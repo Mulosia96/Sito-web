@@ -408,6 +408,10 @@ body.retro .bg-fx .glow { display: none; }
 @media (max-width: 960px) { .types { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 900px) { .subnav { top: 4.25rem; } }
 @media (max-width: 480px) { .types { grid-template-columns: 1fr; } .sec-icon { width: 2.8rem; height: 2.8rem; } }
+.home-sectors { grid-template-columns: repeat(3, 1fr); }
+.home-sectors a.type { color: var(--ink); text-decoration: none; }
+.home-sectors a.type:hover h3 { text-decoration: underline; }
+@media (max-width: 800px) { .home-sectors { grid-template-columns: 1fr; } }
 .band .section-head h2, .band .game-head h2, .band .about-text h2 { font-weight: 900; font-variation-settings: "wdth" 125; font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1; letter-spacing: -.025em; margin: 0; }
 
 /* =========================================================

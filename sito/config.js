@@ -29,6 +29,11 @@ window.CONFIG = {
     limiti: { base: { utenti: 3, contatti: 5000, email: 2000 }, pro: { utenti: 10, contatti: 25000, email: 10000 } }
   },
 
+  // Suite di app Studio (PDF, Immagini, Video, Documenti).
+  // Metti disponibile: true quando si può comprare: compare da sola nei pacchetti
+  // delle pagine di settore (siti-per-*.html).
+  suite: { nome: "Studio", disponibile: false },
+
   // Premio per chi sblocca tutti gli obiettivi del sito.
   // Il codice è visibile a chi legge il codice sorgente: è un gioco, non una password.
   reward: {
